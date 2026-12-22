@@ -86,7 +86,7 @@ def residuals(n,d,f,Lam,H,Fs,src,half):
         for sub in combinations(range(p+q),p):
             oth=tuple(i for i in range(p+q) if i not in sub)
             a=T.get(tuple(k[i] for i in sub),0); b=U.get(tuple(k[i] for i in oth),0)
-            if (a is 0) or (b is 0): continue
+            if (type(a) is int and a==0) or (type(b) is int and b==0): continue
             s=s+sgn(sub+oth)*a*b
         return s
     ks=lambda q: list(combinations(r,q))

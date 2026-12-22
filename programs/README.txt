@@ -1,4 +1,4 @@
-Programs for "No-go theorems for classical de Sitter solutions on group manifolds: one set of O4- or O5-planes, and higher dimensions"
+Programs for "No-go theorems for classical de Sitter solutions on group manifolds: one set of O4-, O5- or O6-planes, and higher dimensions"
 (all results: group manifolds with constant fluxes and smeared sources)
 Arhan Canli, Quantavane, preprint of 22 December 2026
 
@@ -18,6 +18,8 @@ Files
   check_p5.py            the same for the theorem for d = 4 with one set of O5/D5: the Jacobi system, the Einstein, H, F3 and dH
                          identities of the four lemmas, and the T-duality step (every equation for one O4 set is a rational
                          linear combination of the equations for one O5 set with a central direction)
+  check_p6.py            the identities of the theorem for d = 4 with one set of O6/D6 (the algebra written with one symmetric matrix Q, the exact
+                         identity for tr Q, the case det Q = 0 for rank 0, 1, 2, and F6 = 0 for det Q not 0), at random rational data
   example_d5.py          the formal zero in d = 5: Newton iteration, interval Newton (Krawczyk) existence test in ball arithmetic,
                          then its properties. This point is not a physical solution; see the paper.
   example_properties.py  used by example_d5.py: source currents, D6 planes, second variation, size (floating point)
@@ -30,6 +32,8 @@ Commands and expected last lines
   python3 identities_d4.py B            RESULT program B ok 23 bad 0
   python3 check_p5.py A                 RESULT program A ok 25 bad 0
   python3 check_p5.py B                 RESULT program B ok 25 bad 0
+  python3 check_p6.py A                    RESULT program A ok 1188 bad 0
+  python3 check_p6.py B                    RESULT program B ok 1376 bad 0
   python3 example_d5.py 18              RESULT properties computed
                                         (and, above it: RESULT formal zero, frequency ratio 18, interval test passed: True)
 

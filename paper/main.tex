@@ -9,14 +9,15 @@
 \newcommand{\La}{\Lambda}\newcommand{\Ric}{\mathrm{Ric}}\newcommand{\half}{\tfrac12}\newcommand{\g}{\mathfrak g}
 \newcommand{\tr}{\mathrm{tr}}\newcommand{\vol}{\mathrm{vol}}\newcommand{\rk}{\mathrm{rk}}
 \newcommand{\class}{on group manifolds with constant fluxes and smeared sources}
-\title{\bf No-go theorems for classical de Sitter solutions\\ on group manifolds: one set of O4- or O5-planes,\\ and higher dimensions}
+\title{\bf No-go theorems for classical de Sitter solutions\\ on group manifolds: one set of O4-, O5- or O6-planes,\\ and higher dimensions}
 \author{Arhan Canli\\ Quantavane\\ \texttt{arhan@quantavane.com}}
-\date{Preprint, 22 December 2026}
+\newcommand{\so}{\mathfrak{so}}\newcommand{\cof}{\mathrm{cof}}
+\date{Preprint, version 1.1, 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 We study de Sitter solutions of type IIA and IIB supergravity on $dS_d\times M_{10-d}$, always \class{} (O$p$-planes and D$p$-branes), with constant dilaton and no warp factor.
-In $d=4$ Andriot conjectured that there is no solution with parallel sources, that is, with one set of O$p$-planes and D$p$-branes. The open cases were $p=4,5,6$. We prove the conjecture in this ansatz for $p=4$ and $p=5$; the case $p=6$ stays open.
+In $d=4$ Andriot conjectured that there is no solution with parallel sources, that is, with one set of O$p$-planes and D$p$-branes. The open cases were $p=4,5,6$. We prove the conjecture in this ansatz for $p=4$ and $p=5$. For $p=6$ we prove it for all Lie algebras except $\so(4)$, $\so(3,1)$ and $\so(2,2)$; these three stay open.
 We also prove that there is no solution with $d\ge6$ for any source sets along the directions of one orthonormal frame, supersymmetric or not. For $d=5$ we exclude the supersymmetric source configurations left open by Andriot and Horer, and all orthogonal source sets for which the current of each set is closed.
 The proofs combine the Einstein equations along well-chosen directions with the Jacobi identity and a few flux equations; the case $p=5$ also uses T-duality to $p=4$. The polynomial identities behind them were checked in exact arithmetic with two separate programs.
 A formal zero of the smeared equations in $d=5$, which is not a physical solution, shows that the closure hypothesis cannot be dropped. For general compact manifolds and non-constant fluxes the questions stay open.
@@ -40,7 +41,8 @@ For $d\ge5$, Van Riet \cite{VR} and Andriot and Horer \cite{AH} derived strong r
 We call source sets \emph{orthogonal} if every set lies along directions of one common orthonormal frame, and we write $\vol_{\perp_I}$ for the volume form of the directions transverse to the set $I$.
 
 \begin{theorem}\label{four} In type II supergravity \class, there is no solution with $d=4$ and $\La>0$ whose sources form one set of O4-planes and D4-branes, or one set of O5-planes and D5-branes. So Conjecture 1 of \cite{open} holds in this ansatz for $p=4$ and $p=5$.\end{theorem}
-\noindent The case $p=6$ of the conjecture stays open.
+\begin{theorem}\label{osix} In type IIA supergravity \class, suppose there is a solution with $d=4$ and $\La>0$ whose sources form one set of O6-planes and D6-branes. Then the Lie algebra of the group is $\so(4)$, $\so(3,1)$ or $\so(2,2)$. In the second case the directions along the O6-planes form the subalgebra $\mathfrak{sl}(2,\mathbb R)$. In all three cases $F_6=0$.\end{theorem}
+\noindent So Conjecture 1 holds in this ansatz for $p=6$ whenever the algebra is not semisimple, in particular for all nilpotent and solvable algebras. For the three algebras of the theorem it stays open.
 \begin{theorem}\label{six} In type II supergravity \class, there is no solution with $d\ge6$ and $\La>0$ for any orthogonal source sets, supersymmetric or not.\end{theorem}
 \begin{theorem}\label{five} In type II supergravity \class, there is no solution with $d=5$ and $\La>0$ in each of the following cases.
 \begin{itemize}\setlength{\itemsep}{0pt}
@@ -51,10 +53,10 @@ We call source sets \emph{orthogonal} if every set lies along directions of one 
 
 \paragraph{What stays open.} Andriot and Horer did not restrict themselves to group manifolds or constant fluxes \cite[Section 2.1]{AH}. Their general question, on arbitrary compact manifolds and with fluxes that vary, stays open. Our theorems answer it only \class.
 The rows of their tables with O8/D8 are excluded here only in a trivial way: a constant $F_0$ forces every 8-brane contribution to vanish. Solutions with O8-planes in the sense of \cite{AH} need a non-constant $F_0$, and we say nothing about them.
-Conjecture 1 stays open for $p=6$, and for all $p$ outside this ansatz where it was open before. We also do not treat branes at angles to the O-planes, NS5-branes, Kaluza--Klein monopoles, warping or a varying dilaton.
+Conjecture 1 stays open for $p=6$ on the algebras $\so(4)$, $\so(3,1)$ and $\so(2,2)$, and for all $p$ outside this ansatz where it was open before. We also do not treat branes at angles to the O-planes, NS5-branes, Kaluza--Klein monopoles, warping or a varying dilaton.
 
 \paragraph{Relation to earlier work.} For $d=6$ with one set of O6/D6 the outcome was known: Dibitetto, Fern\'andez-Melgarejo and Nozawa \cite{DFN} scanned the corresponding six-dimensional gauged supergravity and found only Minkowski critical points.
-New here are the short proof and the extension to sources that are not mutually supersymmetric. For $d=5$, and for $d=4$ with one set of O4/D4 or O5/D5, we found no earlier proof.
+New here are the short proof and the extension to sources that are not mutually supersymmetric. For $d=5$, and for $d=4$ with one set of O4/D4 or O5/D5, we found no earlier proof. For $d=4$ with one set of O6/D6 the vacua with $SO(3)$ symmetry were classified in \cite{DGR}, with no de Sitter point, and the bounds $0<\lambda<1$ of \cite{newc,open} were known; we found no earlier proof of Theorem \ref{osix}.
 
 \paragraph{A formal example.} In Section \ref{example} we show that the closure hypothesis in Theorem \ref{five}(b) cannot be dropped. There we give a formal zero of the smeared equations in $d=5$. It is not a de Sitter solution of string theory, for the reasons listed there.
 
@@ -188,6 +190,79 @@ $A^m=x\wedge b^m+\alpha_m{*_3w}$ is not zero and has no leg along $w$, and $N_v\
 If $m|_\Pi$ is nilpotent, $m=\hat zk^T$ with a unit vector $\hat z\in\Pi$, $k\perp w$, $k\perp\hat z$, $k\ne0$. Let $n=k/|k|$, so $W'=\langle w,\hat z\rangle$. Then $n_aW'=0$, $a^a\in W'$, $n_an\in W'$, $c_v\in W'$. For $e$ with $\alpha_e\ne0$, $k\,(\hat z\cdot b^e)=\alpha_e\,c_m\times w$; the scalar product with $k\times w$ gives $0=c_m\cdot k$. So Lemma \ref{l4} applies. Contradiction. This covers all cases. \qed
 
 
+\section{Proof of Theorem \ref{osix}: O6-planes}\label{sec6}
+\subsection{Set-up}
+As $4\La=t-\sum|F_q|^2$ by (\ref{L1}), an O6-plane is present. Its projection makes $\g=\g_0\oplus\g_1$ graded, $\dim\g_0=\dim\g_1=3$, with $[Y,X]=N_YX$ for $Y\in\g_0$, $X\in\g_1$, and leaves $F_0$, $F_6$, and
+\[H\in\Lambda^3\g_1^*\oplus(\g_1^*\wedge\Lambda^2\g_0^*),\qquad F_2\in\g_1^*\wedge\g_0^*,\qquad F_4\in\Lambda^2\g_1^*\wedge\Lambda^2\g_0^* .\]
+The unknowns are the $9+27+9$ structure constants of $[\g_0,\g_0]$, $N$, $[\g_1,\g_1]$, the $10+1+9+9+1$ components of $H,F_0,F_2,F_4,F_6$, and $t$: $76$ numbers.
+Write $H=h\,\vol_\perp+H'$. The trace equations are
+\begin{equation}t=10\La+|H|^2+|F_2|^2+2|F_4|^2+3|F_6|^2,\qquad F_0^2=6\La+|H|^2+|F_4|^2+2|F_6|^2,\label{o6tr}\end{equation}
+so $t>0$ and $F_0\neq0$. The Bianchi identities are $dH=0$, $dF_2-F_0H=t\,\vol_\perp$ (the sign is a choice of orientation of the RR fields) and $dF_4=H\wedge F_2$. The Einstein equations give, for unit vectors $X\in\g_1$, $Y\in\g_0$,
+\begin{equation}\Ric(X,X)\le-4\La,\qquad \Ric(Y,Y)\ge\La .\label{o6E}\end{equation}
+Indeed (\ref{o6tr}) turns the right side of the Einstein equation into $\Ric(X,X)=-4\La-\half(|H'|^2-|\iota_XH'|^2)-\half(|F_2|^2-|\iota_XF_2|^2)-\half(2|F_4|^2-|\iota_XF_4|^2)-|F_6|^2$ and
+$\Ric(Y,Y)=\La+\half|\iota_YH|^2+\half\sum_q|\iota_YF_q|^2$. Summing over $\g_1$,
+\begin{equation}\textstyle\sum_{\g_1}\Ric=-12\La-|H'|^2-|F_2|^2-2|F_4|^2-3|F_6|^2 .\label{o6sum1}\end{equation}
+
+\subsection{The algebra}
+\emph{Unimodularity.} Apply $d$ to the $F_2$ Bianchi identity: $t\,d\,\vol_\perp=0$, so $\tr N_Y=0$ for all $Y\in\g_0$, and then $\g_0$ is unimodular because $\g$ is.
+For a unit vector $Y\in\g_0$ the Ricci formula of a unimodular algebra gives
+\begin{equation}\Ric(Y,Y)=\Ric_{\g_0}(Y,Y)+\half|A^Y|^2-|S(N_Y)|^2,\qquad A^Y(X,X')=\langle[X,X'],Y\rangle .\label{o6R0}\end{equation}
+\begin{lemma}\label{o6full} $[\g_1,\g_1]=\g_0$.\end{lemma}
+\begin{proof} $\mathfrak i=[\g_1,\g_1]$ is an ideal of $\g_0$. If $Y\perp\mathfrak i$, then $A^Y=0$, so (\ref{o6E}), (\ref{o6R0}) give $\Ric_{\g_0}(Y,Y)\ge\La>0$.
+If $\mathfrak i=0$, then $\g=\g_0\ltimes\g_1$ with $\g_1$ abelian, and $\sum_{\g_1}\Ric=\sum_a\sum_X(\half|N_a^TX|^2-\half|N_aX|^2)=0$, against (\ref{o6E}).
+If $\dim\mathfrak i$ is $1$ or $2$, then $\g_0$ is not simple, so it is abelian, Heisenberg, $\mathfrak e(2)$ or $\mathfrak e(1,1)$. By Milnor \cite{Mi} there is an orthonormal basis with $[Y_2,Y_3]=\lambda_1Y_1$, $[Y_3,Y_1]=\lambda_2Y_2$, $[Y_1,Y_2]=0$, and $\Ric_{\g_0}$ is diagonal with entries $\half(\lambda_1^2-\lambda_2^2)$, $-\half(\lambda_1^2-\lambda_2^2)$, $-\half(\lambda_1-\lambda_2)^2$.
+At most one entry is positive, so $\Ric_{\g_0}$ is not positive definite on a two-dimensional space; this excludes $\dim\mathfrak i=1$. If $\dim\mathfrak i=2$, then $\g_0/\mathfrak i$ is abelian and $\mathfrak i\supset[\g_0,\g_0]$. For $\lambda_1\lambda_2\neq0$ this forces $Y=\pm Y_3$; for $\lambda_1\ne0=\lambda_2$ it forces $Y\perp Y_1$; in both cases, and for $\lambda_1=\lambda_2=0$, $\Ric_{\g_0}(Y,Y)\le0$. Contradiction.\end{proof}
+\begin{lemma} There is a symmetric matrix $Q$ such that
+\begin{equation}[e_i,e_j]=\varepsilon_{ijk}E^k,\qquad [E^k,e_l]=\varepsilon^{kmp}Q_{pl}\,e_m,\qquad [E^k,E^l]=-\varepsilon^{klp}Q_{pn}E^n .\label{o6alg}\end{equation}\end{lemma}
+\begin{proof} By Lemma \ref{o6full} the elements $E^k=\half\varepsilon^{kij}[e_i,e_j]$ are a basis of $\g_0$, where $e_1,e_2,e_3$ is an orthonormal basis of $\g_1$. Write $[E^k,e_i]=N^k{}_i{}^me_m$. Since $E^k$ acts on $\half\varepsilon^{lij}[e_i,e_j]$ as a derivation and $\tr N^k=0$, $[E^k,E^l]=-N^k{}_n{}^lE^n$. Antisymmetry in $k,l$ gives $N^k{}_n{}^l=\varepsilon^{klp}Q_{pn}$.
+The Jacobi identity of $e_1,e_2,e_3$ is $\sum_k[E^k,e_k]=0$, that is $\varepsilon^{kmp}Q_{pk}=0$: $Q$ is symmetric. Conversely (\ref{o6alg}) satisfies all Jacobi identities and is unimodular.\end{proof}
+The Killing form of $\g$ is $4Q$ on $\g_1$ and $-4\,\cof\,Q$ on $\g_0$ (in the basis $E^k$). So $Q$ changes as a symmetric bilinear form when the basis $e$ is changed, and $\g$ depends only on the signature of $Q$.
+
+Put $P^{kl}=\langle E^k,E^l\rangle$, a positive matrix. Let $\varepsilon_k$ be the basis dual to $E^k$, ${*\varepsilon^r}=\half\varepsilon^{rab}\varepsilon_a\varepsilon_b$, ${*e_n}=\half\varepsilon_{nab}e^ae^b$, $\vol_0=\varepsilon_1\varepsilon_2\varepsilon_3$, and
+\[F_2=\phi_{ik}\,e^i\varepsilon_k,\quad H=h\,\vol_\perp+\mathcal H_{jn}\,e^j\,{*\varepsilon^n},\quad F_4=\chi_{nr}\,{*e_n}\,{*\varepsilon^r},\quad F_6=f\,\vol_\perp\vol_0 .\]
+The Bianchi identities are
+\begin{equation}F_0\mathcal H=\tr\phi\;Q-\phi Q-Q\phi^T,\qquad \tr\phi-F_0h=t,\qquad Q\chi-\mathcal H\phi^T\ \text{symmetric} .\label{o6BI}\end{equation}
+\begin{lemma}\label{o6neg} Let $\omega=P_{ik}\,e^i\varepsilon_k$. Every solution satisfies
+\begin{equation}-2\,\tr Q=2\La+|F_2-\omega|^2+(F_0+h)^2+|F_4|^2+|F_6|^2 .\label{o6bps}\end{equation}
+In particular $\tr Q<0$ if $\La>0$.\end{lemma}
+\begin{proof} Here $\sum_{\g_1}\Ric=-\tr P-2\tr Q$, so (\ref{o6sum1}) reads
+$\tr P+2\tr Q=12\La+|H'|^2+|F_2|^2+2|F_4|^2+3|F_6|^2$.
+Also $|\omega|^2=\tr P$ and $\langle F_2,\omega\rangle=\tr\phi=t+F_0h$ by (\ref{o6BI}), so $\tr P=|F_2-\omega|^2-|F_2|^2+2t+2F_0h$. Insert $t$ and $2F_0h=(F_0+h)^2-F_0^2-h^2$ from (\ref{o6tr}).\end{proof}
+\noindent The ratio $\lambda$ of structure constants used by Andriot is $\lambda=-2\,\tr Q/\tr P$ for these algebras. So $\tr Q<0$ is his condition $\lambda>0$, and (\ref{o6sum1}) gives his condition $\lambda<1$ \cite{newc,open}. New here is that (\ref{o6bps}) is an equality.
+
+\subsection{The case $\det Q=0$}
+\begin{proposition}\label{o6sing} Let $\g$ be one of the algebras (\ref{o6alg}) with $\det Q=0$. Then there is no solution with $\La\neq0$, $t\ne0$ and $F_0\neq0$.\end{proposition}
+\noindent This is not a statement about all $AdS_4$ solutions: for $\La<0$ the algebra need not have the form (\ref{o6alg}).
+\begin{proof} Let $\Pi$ be the orthogonal projector of $\g_1$ onto $\ker Q$, $k=\dim\ker Q$ and $L=\Pi/k$, so $LQ=0$, $\tr L=1$. The linear map $\delta$ with $\delta e=Le$ on $\g_1$ and $\delta=1-L$ on $\g_0$ in the basis $E^k$ is a derivation of $\g$: on $[e_i,e_j]$ by definition of $E^k$, on the other brackets because $LQ=0$. It is a diagonal grading of $\g$ when $e_i$ are eigenvectors of $Q$. Two consequences:
+
+(a) $\tr(\delta\,\Ric)=0$, because $\g$ is unimodular: the first variation of the scalar curvature of a left-invariant metric is then given by $-\Ric$, and the scalar curvature does not change along the automorphisms $e^{s\delta}$.
+
+(b) $\delta$ acts on forms as a derivation and commutes with $d$. Let $\hat D$ be $\delta-1$ on $H$ and $\delta-\frac q2$ on $F_q$. We claim that there are a two-form $\beta$ and a three-form $C$, of the parity of $B$ and $C_3$, with
+\begin{equation}\hat DH=d\beta,\quad \hat DF_2=F_0\beta,\quad \hat DF_4=\beta\wedge F_2+dC,\quad \hat DF_6=\beta\wedge F_4-H\wedge C .\label{o6var}\end{equation}
+Take $\beta=\hat DF_2/F_0$. The form $\vol_\perp$ has weight $\tr L=1$, so applying $\delta-1$ to $dF_2-F_0H=t\,\vol_\perp$ gives $d\hat DF_2=F_0\hat DH$, that is $\hat DH=d\beta$. Put $b=F_2/F_0$ and
+\[F_4=\half\,b\wedge F_2+\chi^0,\qquad F_6=\tfrac16\,b\wedge b\wedge F_2+b\wedge\chi^0+f^0 .\]
+As $F_2$ and $\beta$ have one leg in $\g_1$, $\hat DF_4-\beta\wedge F_2=\hat D\chi^0$. The form $f^0$ has weight $\tr\delta=1+2=3$, so $\hat Df^0=0$ and $\hat DF_6=\beta\wedge F_4+b\wedge\hat D\chi^0$. The coefficient matrix of $\chi^0$ satisfies $Q\chi^0=(Q\chi^0)^T$ by (\ref{o6BI}), and $\hat D\chi^0=\chi^0L-L\chi^0$, since ${*e_n}$ has weight $1-l_n$ and ${*\varepsilon^r}$ has weight $1+l_r$ for the eigenvalues $l$ of $L$.
+If $r$ is in the kernel and $n$ is not, symmetry of $Q\chi^0$ gives $\chi^0_{nr}=0$. So $\hat D\chi^0=-\frac1k\Pi\chi^0(1-\Pi)$. For $C=c_{ik}\,{*e_i}\,\varepsilon_k$ one has $dC=(c^TQ+cQ-\tr(cQ))_{nr}\,{*e_n}\,{*\varepsilon^r}$, and
+\[c=-\tfrac1{2k}\big(\Pi\chi^0Q^{+}+(\Pi\chi^0Q^{+})^T\big),\qquad Q^+\text{ the pseudo-inverse},\]
+gives $dC=\hat D\chi^0$. Finally $d(b\wedge C)=0$ because $\g$ is unimodular, so $b\wedge dC=-db\wedge C=-H\wedge C$, as $db-H$ is a multiple of $\vol_\perp$ and $\vol_\perp\wedge C=0$. This proves (\ref{o6var}).
+
+The right sides of (\ref{o6var}) are the variations of the fluxes under $\delta B=\beta$, $\delta C_3=C$. So the flux equations say $\langle\hat DH,H\rangle+\sum_q\langle\hat DF_q,F_q\rangle=0$, that is
+\begin{equation}\langle\delta H,H\rangle+\sum_q\langle\delta F_q,F_q\rangle=|H|^2+|F_2|^2+2|F_4|^2+3|F_6|^2=t-10\La .\label{o6w}\end{equation}
+Now contract the internal Einstein equation (polarised) with $\delta$. We have $\tr\delta=3$ and $\tr_{\g_0}\delta=2$, and $\sum_q|F_q|^2=t-4\La$. By (a) and (\ref{o6w})
+\[0=\half(t-10\La)+\half\,t\cdot2-\tfrac14(2t-4\La)\cdot3=-2\La .\qedhere\]
+\end{proof}
+\noindent The whole computation is one identity between the equations, valid off the solution set:
+\[\tr(\delta\,\mathcal E)=2\La-\half\big(\langle\text{$H$ eq.},\beta\rangle+\langle\text{$F_4$ eq.},C\rangle\big),\]
+where $\mathcal E$ is left minus right side of the Einstein equation with (\ref{o6tr}) inserted. 
+
+\subsection{The case $\det Q\neq0$}
+\begin{proposition} If $\det Q\neq0$, $t\neq0$ and $F_0\ne0$, then $F_6=0$.\end{proposition}
+\begin{proof} The $F_4$ equation is $\langle dC,F_4\rangle-\langle H\wedge C,F_6\rangle=0$ for all even three-forms $C$. Subtract the equation for $C=\sum_{ik}(Q^{-1})_{ik}{*e_i}\,\varepsilon_k$ from the one for $C=\vol_0$. We have $d\,\vol_0=-\sum_n{*e_n}{*\varepsilon^n}$, and the $dC$ of the first is $(2-3)\sum_n{*e_n}{*\varepsilon^n}$, the same. What remains is $f\,|\vol_0|^2\,(\tr(\mathcal HQ^{-1})-h)=0$. By (\ref{o6BI}) $F_0\tr(\mathcal HQ^{-1})=(3-2)\tr\phi$, so the bracket is $t/F_0\neq0$.\end{proof}
+\subsection{End of the proof}
+We have shown (\ref{o6alg}) with $\det Q\neq0$, $\tr Q<0$ and $F_6=0$. The signature $(+,+,+)$, that is $\so(3,1)$ with compact $\g_0$, is excluded by Lemma \ref{o6neg}, so already by the known condition $\lambda>0$. For the other three the Killing form has signature $(0,6)$, $(3,3)$ and $(4,2)$. \qed
+
+\begin{remark} The three remaining algebras carry de Sitter points when there are four intersecting sets of O6-planes and an additional orbifold projection \cite{DHKSVW}. With one set, Dibitetto, Guarino and Roest \cite{DGR} classified all vacua that are invariant under $SO(3)$ and found no de Sitter point. This settles the point of $\so(4)$ where $Q$, $P$ and all fluxes are multiples of the identity. It does not cover squashed $\so(4)$, and it cannot cover $\so(3,1)$ with $\g_0=\mathfrak{sl}(2,\mathbb R)$ or $\so(2,2)$, where $Q$ is indefinite. We searched numerically in all three algebras and found no solution, but we have no proof.\end{remark}
+
 \section{Proof of Theorem \ref{six}}
 By Lemma \ref{facts}(iii), 8-branes play no role.
 
@@ -295,6 +370,7 @@ Both are also satisfied by known solutions: to the digits given, by three $dS_4$
 The three $dS_4$ points have $F_5=F_6=0$. The $AdS_4$ point of \cite{chart} has $F_5\ne0$, and the equations fail when the sign of $F_5$ is reversed. The nearly K\"ahler solution has $H$, $F_0$, $F_2$, $F_4$ and $F_6$ all non-zero, and of the eight sign choices for $H$, $F_4$, $F_6$ only one solves the equations.
 
 The polynomial identities used above were verified in exact rational arithmetic with the equations of either program. These are the Jacobi systems, (\ref{L1})--(\ref{p5}), (\ref{R0}), the contracted Einstein and flux equations of the proofs, (\ref{final}), (\ref{UW}), (\ref{tr}), the identities in Lemmas \ref{l3} and \ref{l4}, and the statement on linear combinations in Lemma \ref{l2}.
+For Theorem \ref{osix} they are the Jacobi identities of (\ref{o6alg}), the Bianchi identities (\ref{o6BI}), the identity (\ref{o6bps}), the identity for $\tr(\delta\,\mathcal E)$ at the end of the proof of Proposition \ref{o6sing} for each rank of $Q$, and the last identity of Section \ref{sec6}. These were checked at random rational data (program \texttt{check\_p6.py}).
 The case distinctions, the parity arguments and the inequalities were done by hand and are given in full above. The programs are in the folder \texttt{programs} of \url{https://github.com/arhancanli/quantavane-classical-de-sitter}.
 
 \section*{Use of AI tools}
@@ -313,5 +389,8 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{DFN} G.~Dibitetto, J.~J.~Fern\'andez-Melgarejo and M.~Nozawa, \emph{6D (1,1) gauged supergravities from orientifold compactifications}, JHEP 05 (2020) 015, \href{https://arxiv.org/abs/1912.04142}{arXiv:1912.04142}.
 \bibitem{BC} K.~Behrndt and M.~Cveti\v{c}, \emph{General $\mathcal N=1$ supersymmetric flux vacua of (massive) type IIA string theory}, Phys.\ Rev.\ Lett.\ 95 (2005) 021601, \href{https://arxiv.org/abs/hep-th/0403049}{hep-th/0403049}.
 \bibitem{LT} D.~L\"ust and D.~Tsimpis, \emph{Supersymmetric $AdS_4$ compactifications of IIA supergravity}, JHEP 02 (2005) 027, \href{https://arxiv.org/abs/hep-th/0412250}{hep-th/0412250}.
+\bibitem{Mi} J.~Milnor, \emph{Curvatures of left invariant metrics on Lie groups}, Adv.\ Math.\ 21 (1976) 293.
+\bibitem{DGR} G.~Dibitetto, A.~Guarino and D.~Roest, \emph{Charting the landscape of $N=4$ flux compactifications}, JHEP 03 (2011) 137, \href{https://arxiv.org/abs/1102.0239}{arXiv:1102.0239}.
+\bibitem{DHKSVW} U.~H.~Danielsson, S.~S.~Haque, P.~Koerber, G.~Shiu, T.~Van Riet and T.~Wrase, \emph{De Sitter hunting in a classical landscape}, Fortschr.\ Phys.\ 59 (2011) 897, \href{https://arxiv.org/abs/1103.4858}{arXiv:1103.4858}.
 \end{thebibliography}
 \end{document}

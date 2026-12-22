@@ -1,4 +1,4 @@
-# No classical de Sitter solution from one set of O4- or O5-planes
+# No classical de Sitter solution from one set of O4-, O5- or O6-planes, up to three cases
 
 **Arhan Canli** (Quantavane). Preprint, 22 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
@@ -7,14 +7,14 @@ Can string theory give a universe that expands in an accelerated way, as ours do
 
 **All results here are for one class of spaces:** type IIA and IIB supergravity on group manifolds with constant fluxes and smeared sources, constant dilaton and no warping.
 
-1. **Four dimensions.** The conjecture holds in this class for p = 4 and p = 5. The case p = 6 stays open.
+1. **Four dimensions.** The conjecture holds in this class for p = 4 and p = 5. For p = 6 it holds for every Lie algebra except so(4), so(3,1) and so(2,2). These three stay open; a numerical search there found no solution.
 2. **Six dimensions and more.** No de Sitter solution for any orthogonal sources, supersymmetric or not.
 3. **Five dimensions.** None for the supersymmetric source configurations that Andriot and Horer ([arXiv 2208.14462](https://arxiv.org/abs/2208.14462)) had left open, and none for any orthogonal sources whose currents are closed one by one.
 
-**What was known.** For six dimensions with one set of O6-planes a scan of gauged supergravity (Dibitetto, Fernández-Melgarejo, Nozawa, arXiv 1912.04142) had already found no de Sitter point. For the other cases we found no earlier proof. If you know
+**What was known.** For six dimensions with one set of O6-planes a scan of gauged supergravity (Dibitetto, Fernández-Melgarejo, Nozawa, arXiv 1912.04142) had already found no de Sitter point. For p = 6 the SO(3)-symmetric vacua were classified before (Dibitetto, Guarino, Roest, arXiv 1102.0239), and one of our conditions is Andriot's. For the other cases we found no earlier proof. If you know
 one, please open an issue and it will be credited.
 
-**What stays open.** General compact manifolds, fluxes that vary, warping, p = 6. The paper also contains a formal zero of the smeared equations in five dimensions. It is **not** a de Sitter solution of string theory: its "branes" cannot lie
+**What stays open.** p = 6 for the three algebras named above, general compact manifolds, fluxes that vary, and warping. The paper also contains a formal zero of the smeared equations in five dimensions. It is **not** a de Sitter solution of string theory: its "branes" cannot lie
 anywhere, it has a tachyon, and it is not in the classical regime. It only shows that one hypothesis cannot be dropped.
 
 ## Check it
@@ -24,6 +24,7 @@ cd programs
 python3 check_equations.py      # the equations, tested on published solutions
 python3 check_p5.py A           # p = 5; second program: check_p5.py B
 python3 identities_d4.py A      # p = 4; second program: identities_d4.py B
+python3 check_p6.py A           # p = 6; second program: check_p6.py B
 ```
 `programs/README.txt` lists all commands and the last line each one must print. Each runs in a few seconds.
 
