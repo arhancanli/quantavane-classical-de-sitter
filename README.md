@@ -19,6 +19,19 @@ anywhere, it has a tachyon, and it is not in the classical regime. It only shows
 
 **Two source sets.** The related conjecture for two intersecting source sets is treated in [quantavane-two-source-de-sitter](https://github.com/arhancanli/quantavane-two-source-de-sitter). There de Sitter solutions of the smeared equations do exist, on compact quotients of SL(2,R) x SL(2,R).
 
+## Partly checked by Lean
+These parts are proved in Lean 4 with Mathlib, with the three standard axioms only (folder `lean`; [public build](https://github.com/arhancanli/quantavane-classical-de-sitter/actions/workflows/lean.yml)):
+
+| Statement | Lean name |
+|---|---|
+| no de Sitter solution in six or more dimensions, any orthogonal source sets | `QGdS.no_deSitter_d_ge_six` |
+| four dimensions, one set of O4/D4 (p = 4) | `QGdS.no_deSitter_O4` |
+| five dimensions, type IIB part | `QGdS.no_deSitter_d5_IIB` |
+| p = 6: the identity for the curvature, and no solution if the trace of the Killing form over the transverse directions is not negative | `QGdS.o6_identity`, `QGdS.no_deSitter_O6_of_killing` |
+| the equations do have solutions: a flat one on the torus with one O4-plane set | `QGdS.minkowski_O4` |
+
+Not in Lean: p = 5, five dimensions in type IIA, the rest of p = 6, and the Z2 x Z2 certificate. What Lean cannot check is whether the definitions say what they should: see `Config`, `Core` and `IsSolution` in `lean/QGdSDef.lean`, which follow Section 2 of the paper.
+
 ## Check it
 The case distinctions are done by hand in the paper. The polynomial identities behind them are checked in exact arithmetic by two programs that share no code. The Z2 x Z2 theorem for p = 6 also needs a certificate that is too long to check by hand; two more programs without shared code check it. Python 3; `pip install numpy python-flint`.
 ```sh
