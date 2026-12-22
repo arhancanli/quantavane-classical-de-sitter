@@ -1,6 +1,6 @@
 # No classical de Sitter solution from one set of O4-, O5- or O6-planes, up to three cases
 
-**Arhan Canli** (Quantavane). Preprint, version 1.3, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.4, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Can string theory give a universe that expands in an accelerated way, as ours does, already at the classical level? Andriot conjectured in 2019
 ([arXiv 1902.10093](https://arxiv.org/abs/1902.10093), Conjecture 1) that the simplest set-ups, with one family of parallel orientifold planes and D-branes, never do. The open cases were p = 4, 5, 6.
@@ -27,10 +27,10 @@ These parts are proved in Lean 4 with Mathlib, with the three standard axioms on
 | no de Sitter solution in six or more dimensions, any orthogonal source sets | `QGdS.no_deSitter_d_ge_six` |
 | four dimensions, one set of O4/D4 (p = 4) | `QGdS.no_deSitter_O4` |
 | five dimensions, type IIB part | `QGdS.no_deSitter_d5_IIB` |
-| p = 6: the identity for the curvature, and no solution if the trace of the Killing form over the transverse directions is not negative | `QGdS.o6_identity`, `QGdS.no_deSitter_O6_of_killing` |
+| four dimensions, one set of O6/D6 (p = 6): a de Sitter solution needs a nondegenerate Killing form, with 0, 3 or 4 plus signs, and F6 = 0; so the algebra is semisimple | `QGdS.osix`, `QGdS.osix_normal_form`, `QGdS.osix_signature`, `QGdS.osix_F6` |
 | the equations do have solutions: a flat one on the torus with one O4-plane set | `QGdS.minkowski_O4` |
 
-Not in Lean: p = 5, five dimensions in type IIA, the rest of p = 6, and the Z2 x Z2 certificate. What Lean cannot check is whether the definitions say what they should: see `Config`, `Core` and `IsSolution` in `lean/QGdSDef.lean`, which follow Section 2 of the paper.
+Not in Lean: p = 5, five dimensions in type IIA, and the Z2 x Z2 certificate. What Lean cannot check is whether the definitions say what they should: see `Config`, `Core` and `IsSolution` in `lean/QGdSDef.lean`, which follow Section 2 of the paper.
 
 ## Check it
 The case distinctions are done by hand in the paper. The polynomial identities behind them are checked in exact arithmetic by two programs that share no code. The Z2 x Z2 theorem for p = 6 also needs a certificate that is too long to check by hand; two more programs without shared code check it. Python 3; `pip install numpy python-flint`.

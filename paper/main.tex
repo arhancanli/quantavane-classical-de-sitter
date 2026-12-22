@@ -12,7 +12,7 @@
 \title{\bf No-go theorems for classical de Sitter solutions\\ on group manifolds: one set of O4-, O5- or O6-planes,\\ and higher dimensions}
 \author{Arhan Canli\\ Quantavane\\ \texttt{arhan@quantavane.com}}
 \newcommand{\so}{\mathfrak{so}}\newcommand{\cof}{\mathrm{cof}}
-\date{Preprint, version 1.3, 23 December 2026}
+\date{Preprint, version 1.4, 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -435,6 +435,12 @@ The polynomial identities used above were verified in exact rational arithmetic 
 For Theorem \ref{osix} they are the Jacobi identities of (\ref{o6alg}), the Bianchi identities (\ref{o6BI}), the identity (\ref{o6bps}), the identity for $\tr(\delta\,\mathcal E)$ at the end of the proof of Proposition \ref{o6sing} for each rank of $Q$, and the last identity of Section \ref{sec6}. These were checked at random rational data (program \texttt{check\_p6.py}).
 For Theorem \ref{diag} the program \texttt{check\_p6\_diag.py} computes all equations for diagonal data as polynomials, with the equations of either program, and shows that they span the same space as the $14$ equations (\ref{z1})--(\ref{z4}). It also checks the formulas in the proof of Lemma \ref{o6align} at random rational data. The certificate of Lemma \ref{o6cert} is checked by \texttt{verify\_p6\_diag\_1.py} and \texttt{verify\_p6\_diag\_2.py}. It is too long to be checked by hand, so Theorem \ref{diag} is the only theorem of this paper whose proof depends on a computer calculation.
 The case distinctions, the parity arguments and the inequalities were done by hand and are given in full above. The programs are in the folder \texttt{programs} of \url{https://github.com/arhancanli/quantavane-classical-de-sitter}.
+
+\section{Parts checked in Lean}\label{lean}
+Four parts are formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib, with the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only and with nothing assumed: the case $p=4$ of Theorem \ref{four} (\texttt{QGdS.no\_deSitter\_O4}); Theorem \ref{osix} (\texttt{QGdS.osix}, \texttt{osix\_normal\_form}, \texttt{osix\_signature}, \texttt{osix\_F6});
+Theorem \ref{six} (\texttt{QGdS.no\_deSitter\_d\_ge\_six}); and the type IIB part of Theorem \ref{five} (\texttt{QGdS.no\_deSitter\_d5\_IIB}). Theorem \ref{osix} is stated there as follows: the Killing form of a solution with $\La>0$ is nondegenerate and has $0$, $3$ or $4$ plus signs, and $F_6=0$. The identification with $\so(4)$, $\so(3,1)$, $\so(2,2)$ is by the classification of semisimple algebras.
+The proof for $\det Q=0$ in Lean treats all ranks of $Q$ at once, in a basis in which $Q$ is diagonal. The definitions follow Section \ref{setting}. That they are not contradictory is also proved: there is a solution with $\La=0$ on the torus with one set of O4-planes (\texttt{QGdS.minkowski\_O4}), and in \cite{two} a solution with $\La>0$ and two source sets.
+Not in Lean: the case $p=5$, the type IIA part of $d=5$, and Theorem \ref{diag}. The files and a public log of a build from the sources, with a replay through Lean's kernel, are in the repository.
 
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
