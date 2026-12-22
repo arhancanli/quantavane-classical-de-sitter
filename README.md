@@ -1,6 +1,6 @@
 # No classical de Sitter solution from one set of O4-, O5- or O6-planes, up to three cases
 
-**Arhan Canli** (Quantavane). Preprint, 22 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.2, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Can string theory give a universe that expands in an accelerated way, as ours does, already at the classical level? Andriot conjectured in 2019
 ([arXiv 1902.10093](https://arxiv.org/abs/1902.10093), Conjecture 1) that the simplest set-ups, with one family of parallel orientifold planes and D-branes, never do. The open cases were p = 4, 5, 6.
@@ -16,6 +16,8 @@ one, please open an issue and it will be credited.
 
 **What stays open.** p = 6 for the three algebras named above, general compact manifolds, fluxes that vary, and warping. The paper also contains a formal zero of the smeared equations in five dimensions. It is **not** a de Sitter solution of string theory: its "branes" cannot lie
 anywhere, it has a tachyon, and it is not in the classical regime. It only shows that one hypothesis cannot be dropped.
+
+**Two source sets.** The related conjecture for two intersecting source sets is treated in [quantavane-two-source-de-sitter](https://github.com/arhancanli/quantavane-two-source-de-sitter). There de Sitter solutions of the smeared equations do exist, on compact quotients of SL(2,R) x SL(2,R).
 
 ## Check it
 The case distinctions are done by hand in the paper. The polynomial identities behind them are checked in exact arithmetic by two programs that share no code. Python 3; `pip install numpy python-flint`.
