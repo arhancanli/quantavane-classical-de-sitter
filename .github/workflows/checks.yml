@@ -1,0 +1,32 @@
+name: Checks
+on: [push, workflow_dispatch]
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {cmd: 'check_equations.py', last: 'different 0'}
+          - {cmd: 'identities_d4.py A', last: 'bad 0'}
+          - {cmd: 'identities_d4.py B', last: 'bad 0'}
+          - {cmd: 'check_p5.py A', last: 'bad 0'}
+          - {cmd: 'check_p5.py B', last: 'bad 0'}
+          - {cmd: 'check_p6.py A', last: 'bad 0'}
+          - {cmd: 'check_p6.py B', last: 'bad 0'}
+          - {cmd: 'identities_d5_d6.py A', last: 'bad 0'}
+          - {cmd: 'identities_d5_d6.py B', last: 'bad 0'}
+          - {cmd: 'check_p6_diag.py A', last: 'bad 0'}
+          - {cmd: 'check_p6_diag.py B', last: 'bad 0'}
+          - {cmd: 'verify_p6_diag_1.py', last: 'certificate valid'}
+          - {cmd: 'verify_p6_diag_2.py', last: 'certificate confirmed'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy python-flint
+      - run: |
+          cd programs
+          python ${{ matrix.cmd }} | tee out.txt
+          tail -1 out.txt | grep -q '${{ matrix.last }}'

@@ -12,14 +12,14 @@
 \title{\bf No-go theorems for classical de Sitter solutions\\ on group manifolds: one set of O4-, O5- or O6-planes,\\ and higher dimensions}
 \author{Arhan Canli\\ Quantavane\\ \texttt{arhan@quantavane.com}}
 \newcommand{\so}{\mathfrak{so}}\newcommand{\cof}{\mathrm{cof}}
-\date{Preprint, version 1.2, 23 December 2026}
+\date{Preprint, version 1.3, 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 We study de Sitter solutions of type IIA and IIB supergravity on $dS_d\times M_{10-d}$, always \class{} (O$p$-planes and D$p$-branes), with constant dilaton and no warp factor.
-In $d=4$ Andriot conjectured that there is no solution with parallel sources, that is, with one set of O$p$-planes and D$p$-branes. The open cases were $p=4,5,6$. We prove the conjecture in this ansatz for $p=4$ and $p=5$. For $p=6$ we prove it for all Lie algebras except $\so(4)$, $\so(3,1)$ and $\so(2,2)$; these three stay open.
+In $d=4$ Andriot conjectured that there is no solution with parallel sources, that is, with one set of O$p$-planes and D$p$-branes. The open cases were $p=4,5,6$. We prove the conjecture in this ansatz for $p=4$ and $p=5$. For $p=6$ we prove it for all Lie algebras except $\so(4)$, $\so(3,1)$ and $\so(2,2)$. For these three we exclude, with a computer-assisted proof, all solutions whose brackets, metric and fluxes are invariant under the orbifold group $\mathbb Z_2\times\mathbb Z_2$; the general case stays open.
 We also prove that there is no solution with $d\ge6$ for any source sets along the directions of one orthonormal frame, supersymmetric or not. For $d=5$ we exclude the supersymmetric source configurations left open by Andriot and Horer, and all orthogonal source sets for which the current of each set is closed.
-The proofs combine the Einstein equations along well-chosen directions with the Jacobi identity and a few flux equations; the case $p=5$ also uses T-duality to $p=4$. The polynomial identities behind them were checked in exact arithmetic with two separate programs.
+The proofs combine the Einstein equations along well-chosen directions with the Jacobi identity and a few flux equations; the case $p=5$ also uses T-duality to $p=4$. The polynomial identities behind them were checked in exact arithmetic with two separate programs. The computer-assisted part is an exact sum-of-squares certificate, also checked with two independent programs.
 A formal zero of the smeared equations in $d=5$, which is not a physical solution, shows that the closure hypothesis cannot be dropped. For general compact manifolds and non-constant fluxes the questions stay open.
 \end{abstract}
 
@@ -42,7 +42,7 @@ We call source sets \emph{orthogonal} if every set lies along directions of one 
 
 \begin{theorem}\label{four} In type II supergravity \class, there is no solution with $d=4$ and $\La>0$ whose sources form one set of O4-planes and D4-branes, or one set of O5-planes and D5-branes. So Conjecture 1 of \cite{open} holds in this ansatz for $p=4$ and $p=5$.\end{theorem}
 \begin{theorem}\label{osix} In type IIA supergravity \class, suppose there is a solution with $d=4$ and $\La>0$ whose sources form one set of O6-planes and D6-branes. Then the Lie algebra of the group is $\so(4)$, $\so(3,1)$ or $\so(2,2)$. In the second case the directions along the O6-planes form the subalgebra $\mathfrak{sl}(2,\mathbb R)$. In all three cases $F_6=0$.\end{theorem}
-\noindent So Conjecture 1 holds in this ansatz for $p=6$ whenever the algebra is not semisimple, in particular for all nilpotent and solvable algebras. For the three algebras of the theorem it stays open.
+\noindent So Conjecture 1 holds in this ansatz for $p=6$ whenever the algebra is not semisimple, in particular for all nilpotent and solvable algebras. For the three algebras of the theorem it stays open in general; Theorem \ref{diag} below settles a symmetric case.
 \begin{theorem}\label{six} In type II supergravity \class, there is no solution with $d\ge6$ and $\La>0$ for any orthogonal source sets, supersymmetric or not.\end{theorem}
 \begin{theorem}\label{five} In type II supergravity \class, there is no solution with $d=5$ and $\La>0$ in each of the following cases.
 \begin{itemize}\setlength{\itemsep}{0pt}
@@ -51,12 +51,17 @@ We call source sets \emph{orthogonal} if every set lies along directions of one 
 \end{itemize}\end{theorem}
 \noindent Condition (b) says that the smeared current of each set is conserved on its own. This holds for a smeared family of closed branes.
 
+\noindent The last theorem treats a symmetric case of what Theorem \ref{osix} leaves open. Let $e_1,\dots,e_6$ be an orthonormal frame with $e_1,e_2,e_3$ transverse to the O6-planes and $e_4,e_5,e_6$ along them. The sign changes $(s_1,s_2,s_3,s_1,s_2,s_3)$ of this frame, with $s_i=\pm1$ and $s_1s_2s_3=1$, form the group $\mathbb Z_2\times\mathbb Z_2$ that is used in toroidal orbifolds.
+\begin{theorem}\label{diag} In type IIA supergravity \class, there is no solution with $d=4$ and $\La>0$ whose sources form one set of O6-planes and D6-branes and which is invariant (brackets, metric and fluxes) under the orbifold group $\mathbb Z_2\times\mathbb Z_2$ of such a frame.\end{theorem}
+\noindent The proof, in Section \ref{secdiag}, is computer-assisted: it uses an exact sum-of-squares certificate, which was checked with two independent programs. It also uses Theorem \ref{osix}. Every metric is invariant under the sign changes of its own orthonormal frame; the condition is that the brackets and the fluxes are invariant too.
+On the three algebras of Theorem \ref{osix} this means that the principal axes of the metric are aligned with the axes of the algebra and that $F_4=0$ (Lemma \ref{o6align}). The lengths of the axes are arbitrary.
+
 \paragraph{What stays open.} Andriot and Horer did not restrict themselves to group manifolds or constant fluxes \cite[Section 2.1]{AH}. Their general question, on arbitrary compact manifolds and with fluxes that vary, stays open. Our theorems answer it only \class.
 The rows of their tables with O8/D8 are excluded here only in a trivial way: a constant $F_0$ forces every 8-brane contribution to vanish. Solutions with O8-planes in the sense of \cite{AH} need a non-constant $F_0$, and we say nothing about them.
-Conjecture 1 stays open for $p=6$ on the algebras $\so(4)$, $\so(3,1)$ and $\so(2,2)$, and for all $p$ outside this ansatz where it was open before. We also do not treat branes at angles to the O-planes, NS5-branes, Kaluza--Klein monopoles, warping or a varying dilaton.
+Conjecture 1 stays open for $p=6$ on the algebras $\so(4)$, $\so(3,1)$ and $\so(2,2)$, namely for metrics that are not aligned with the algebra and for aligned metrics with $F_4\neq0$. It also stays open for all $p$ outside this ansatz where it was open before. We also do not treat branes at angles to the O-planes, NS5-branes, Kaluza--Klein monopoles, warping or a varying dilaton.
 
 \paragraph{Relation to earlier work.} For $d=6$ with one set of O6/D6 the outcome was known: Dibitetto, Fern\'andez-Melgarejo and Nozawa \cite{DFN} scanned the corresponding six-dimensional gauged supergravity and found only Minkowski critical points.
-New here are the short proof and the extension to sources that are not mutually supersymmetric. For $d=5$, and for $d=4$ with one set of O4/D4 or O5/D5, we found no earlier proof. For $d=4$ with one set of O6/D6 the vacua with $SO(3)$ symmetry were classified in \cite{DGR}, with no de Sitter point, and the bounds $0<\lambda<1$ of \cite{newc,open} were known; we found no earlier proof of Theorem \ref{osix}.
+New here are the short proof and the extension to sources that are not mutually supersymmetric. For $d=5$, and for $d=4$ with one set of O4/D4 or O5/D5, we found no earlier proof. For $d=4$ with one set of O6/D6 the vacua with $SO(3)$ symmetry were classified in \cite{DGR}, with no de Sitter point, and the bounds $0<\lambda<1$ of \cite{newc,open} were known; we found no earlier proof of Theorem \ref{osix}. The $SO(3)$-symmetric case of Theorem \ref{diag} is contained in \cite{DGR}.
 
 \paragraph{A formal example.} In Section \ref{example} we show that the closure hypothesis in Theorem \ref{five}(b) cannot be dropped. There we give a formal zero of the smeared equations in $d=5$. It is not a de Sitter solution of string theory, for the reasons listed there.
 
@@ -261,7 +266,64 @@ where $\mathcal E$ is left minus right side of the Einstein equation with (\ref{
 \subsection{End of the proof}
 We have shown (\ref{o6alg}) with $\det Q\neq0$, $\tr Q<0$ and $F_6=0$. The signature $(+,+,+)$, that is $\so(3,1)$ with compact $\g_0$, is excluded by Lemma \ref{o6neg}, so already by the known condition $\lambda>0$. For the other three the Killing form has signature $(0,6)$, $(3,3)$ and $(4,2)$. \qed
 
-\begin{remark} The three remaining algebras carry de Sitter points when there are four intersecting sets of O6-planes and an additional orbifold projection \cite{DHKSVW}. With one set, Dibitetto, Guarino and Roest \cite{DGR} classified all vacua that are invariant under $SO(3)$ and found no de Sitter point. This settles the point of $\so(4)$ where $Q$, $P$ and all fluxes are multiples of the identity. It does not cover squashed $\so(4)$, and it cannot cover $\so(3,1)$ with $\g_0=\mathfrak{sl}(2,\mathbb R)$ or $\so(2,2)$, where $Q$ is indefinite. We searched numerically in all three algebras and found no solution, but we have no proof.\end{remark}
+\begin{remark} Dibitetto, Guarino and Roest \cite{DGR} classified all vacua with one set that are invariant under $SO(3)$ and found no de Sitter point. This settles the point of $\so(4)$ where $Q$, $P$ and all fluxes are multiples of the identity. It does not cover squashed $\so(4)$, and it cannot cover $\so(3,1)$ with $\g_0=\mathfrak{sl}(2,\mathbb R)$ or $\so(2,2)$, where $Q$ is indefinite. Theorem \ref{diag} covers a larger symmetric case in all three algebras. Without any symmetry we searched numerically in all three algebras and found no solution, but we have no proof.\end{remark}
+
+\section{Proof of Theorem \ref{diag}: $\mathbb Z_2\times\mathbb Z_2$ symmetry}\label{secdiag}
+We keep the notation of Section \ref{sec6} and use its results: by Theorem \ref{osix} and its proof, a solution with $\La>0$ has the algebra (\ref{o6alg}) with $\det Q\neq0$, and $F_6=0$, $t>0$, $F_0\neq0$.
+
+\subsection{Symmetry and alignment}
+Let $V_4=\{\mathrm{diag}(s_1,s_2,s_3):s_i=\pm1,\ s_1s_2s_3=1\}$ act on $\g_1$, and on $\g_0$ by $E^k\mapsto s_kE^k$; this fits the definition of $E^k$ because $s_is_j=s_k$ for different $i,j,k$. If a solution is invariant in the sense of Theorem \ref{diag}, then $[e_i,e_j]\in\g_0$ is multiplied by $s_is_j=s_k$, so it is a multiple of $e_{k+3}$, and the two actions agree.
+Hence the metric is invariant if and only if $P$ is diagonal, the brackets if and only if $Q$ is diagonal, and the fluxes if and only if $\phi,\mathcal H,\chi$ are diagonal.
+\begin{lemma}\label{o6align} For a solution as in Theorem \ref{osix} the following are equivalent.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(a)] There is an orthonormal basis $e_1,e_2,e_3$ of $\g_1$ in which $P,\phi,\mathcal H,\chi$ are diagonal.
+\item[(b)] There is an orthonormal basis $e_1,e_2,e_3$ of $\g_1$ in which $P,\phi,\mathcal H,\chi$ and $Q$ are diagonal.
+\item[(c)] $QP=PQ$ and $F_4=0$.
+\end{itemize}\end{lemma}
+\noindent So in Theorem \ref{diag} it is enough to assume that the metric and the fluxes are invariant under $V_4$. The invariance of the brackets then follows.
+\begin{proof} We need two flux equations. As $F_6=0$, the $F_4$ equation is $\langle dC,F_4\rangle=0$ for all $C=c_{ik}\,{*e_i}\,\varepsilon_k$ and for $C=\vol_0$, and with $dC$ from the proof of Proposition \ref{o6sing} it reads
+\begin{equation}YQ+(YQ)^T=\tr(Y)\,Q,\qquad Y=\chi P/\det P .\label{o6F4}\end{equation}
+Multiply by $Q^{-1}$ and take the trace: $2\,\tr Y=3\,\tr Y$. So $\tr Y=0$ and $YQ$ is antisymmetric. The $H$ equation is $\langle d\beta,H\rangle+F_0\langle\beta,F_2\rangle+\langle\beta\wedge F_2,F_4\rangle=0$ for all $\beta=b_{ik}\,e^i\varepsilon_k$, where
+\[d\beta=\tr b\,\vol_\perp+(\tr b\;Q-bQ-Qb^T)_{jn}\,e^j\,{*\varepsilon^n} .\]
+When $P=\mathrm{diag}(p_1,p_2,p_3)$, the forms $e^i\varepsilon_k$ are orthogonal with $|e^i\varepsilon_k|^2=1/p_k$, and the forms $e^j\,{*\varepsilon^n}$ are orthogonal with norm squared $p_n/\det P$.
+
+(b)$\Rightarrow$(c): $YQ$ is diagonal and antisymmetric, so $YQ=0$ and $\chi=0$.
+
+(c)$\Rightarrow$(b): Choose $e_i$ so that $Q$ and $P$ are both diagonal. Let $\phi'$ and $\mathcal H'$ be the off-diagonal parts of $\phi$ and $\mathcal H$, and take $b=\phi'/F_0$. By (\ref{o6BI}) $d\beta$ is the part of $H$ with coefficients $\mathcal H'$. Diagonal and off-diagonal parts are orthogonal, so the $H$ equation says that the sum of the squared norms of the off-diagonal parts of $H$ and $F_2$ is zero.
+
+(a)$\Rightarrow$(b): Suppose that $P,\phi,\mathcal H,\chi$ are diagonal, with entries $p_i,\phi_i,\mathcal H_i,\chi_i$, and that $Q_{12}\neq0$. The other off-diagonal entries of $Q$ are treated in the same way.
+The $12$ entries of (\ref{o6BI}) give $\phi_3Q_{12}=0$ and $Q_{12}(\chi_2-\chi_1)=0$, and $YQ$ antisymmetric gives $(y_1+y_2)Q_{12}=0$ with $y_i=\chi_ip_i/\det P$. So $\phi_3=0$, $\chi_1=\chi_2$ and $\chi_1(p_1+p_2)=0$. Hence $\chi_1=\chi_2=0$, then $y_3=\tr Y=0$, and $F_4=0$.
+The $H$ equation for $\beta=e^1\varepsilon_2$ and for $\beta=e^2\varepsilon_1$ is $Q_{12}\mathcal H_1=0$ and $Q_{12}\mathcal H_2=0$, so $\mathcal H_1=\mathcal H_2=0$. For $\beta=e^i\varepsilon_i$, $i=1,2,3$, it is, with $c=p_3/\det P$,
+\[\frac{F_0\phi_1}{p_1}+h+c\,Q_{33}\mathcal H_3=0,\qquad \frac{F_0\phi_2}{p_2}+h+c\,Q_{33}\mathcal H_3=0,\qquad h-c\,Q_{33}\mathcal H_3=0 .\]
+By (\ref{o6BI}) $F_0\mathcal H_3=(\phi_1+\phi_2)Q_{33}$. So $\phi_i=-\kappa\,p_i\,(\phi_1+\phi_2)$ for $i=1,2$, with $\kappa=2c\,Q_{33}^2/F_0^2\ge0$. The sum of the two equations is $(\phi_1+\phi_2)\big(1+\kappa(p_1+p_2)\big)=0$. So $\phi_1+\phi_2=0$, then $\phi=0$, $\mathcal H_3=0$ and $h=0$, and $t=\tr\phi-F_0h=0$. This contradicts $t>0$. So $Q$ is diagonal. (b)$\Rightarrow$(a) is clear.\end{proof}
+
+\subsection{Fourteen polynomial equations}
+Let the data be diagonal as in (b), with $Q=\mathrm{diag}(q_1,q_2,q_3)$ and $F_4=0$. Put $m_i=\sqrt{p_i}>0$, $w_0=1$, $w_i=q_i/(m_jm_k)$, $f_i=\phi_i/m_i$, $a_i=\mathcal H_i/(m_jm_k)$ and $a_0=-h$. So $f_i$, $a_i$ and $-a_0$ are the components of $F_2$ and $H$ in the orthonormal frame. Here and below $(i,j,k)$ is a cyclic permutation of $(1,2,3)$. The equations are
+\begin{align}
+&F_0^2=6\La+a_0^2+\textstyle\sum a_i^2,\qquad F_0a_0+w_0\sum f_im_i=10\La+a_0^2+\sum a_i^2+\sum f_i^2,\label{z1}\\
+&F_0a_i=w_i(f_jm_j+f_km_k-f_im_i),\qquad F_0f_i=m_i(w_0a_0+w_ia_i-w_ja_j-w_ka_k),\label{z2}\\
+&\big(\textstyle\sum_{\alpha=0}^3w_\alpha^2\big)m_i^2+2m_im_j(w_0w_k-w_iw_j)+2m_im_k(w_0w_j-w_iw_k)-f_i^2=6\La,\label{z3}\\
+&w_i^2\textstyle\sum_lm_l^2+2w_i(w_0m_jm_k-w_jm_im_j-w_km_im_k)+a_i^2=2\La .\label{z4}
+\end{align}
+(\ref{z1}) are the trace equations (\ref{o6tr}) with $t=F_0a_0+\sum f_im_i$ inserted; (\ref{z2}) are the Bianchi identity of $F_2$ and the $H$ equation; (\ref{z3}) and (\ref{z4}) are linear combinations of the diagonal Einstein equations. All other equations of Section \ref{setting} hold identically.
+
+\subsection{The certificate}
+Let $z$ be the vector of the $20$ quantities $F_0$, $f_i$, $a_0$, $a_i$, $w_\alpha m_i$ ($\alpha=0,\dots,3$, $i=1,2,3$). We treat $w_0$ as a variable. Let $I$ be the ideal generated by the $14$ equations in the ring of polynomials in $F_0,f_i,a_\alpha,w_\alpha,m_i,\La$ with rational coefficients. The permutations of the three axes, which act on the indices $1,2,3$ of $f,a,w,m$ at the same time, permute the equations. So the average over these six permutations, written $\langle\,\cdot\,\rangle$, maps $I$ to $I$.
+\begin{lemma}\label{o6cert} There are explicit positive definite rational matrices $G_1,\dots,G_{20}$ and vectors $v_1,\dots,v_{20}$ of polynomials in $z$ and $\La$ with integer coefficients such that
+\begin{equation}\La\,|z|^4+\Big\langle\sum_{b\le10}v_b^TG_bv_b+\La\sum_{b>10}v_b^TG_bv_b\Big\rangle\in I .\label{o6sos}\end{equation}\end{lemma}
+\begin{proof}\sloppy The matrices are in the file \texttt{p6\_diag\_certificate.txt} and the vectors in \texttt{p6\_diag\_basis.txt}, in the folder of the programs. The sizes of the $G_b$ are 58, 49, 23, 12, 33, 21, 12, 31, 54, 42 and 9, 2, 9, 17, 9, 11, 7, 5, 1, 6. Two programs without shared code check the statement in exact or rigorous arithmetic.
+The first one (\texttt{verify\_p6\_diag\_1.py}) proves positive definiteness by integer elimination with a bound for the rounding, and reduces the polynomial (\ref{o6sos}) to $0$ by subtracting rational multiples of products of a monomial and an equation. The second one (\texttt{verify\_p6\_diag\_2.py}) proves positive definiteness by an $LDL^T$ factorisation in ball arithmetic, computes rational multipliers for $8132$ such products, and expands the resulting identity again from the equations: no term is left.
+In tests both programs rejected certificates in which one entry had been changed.\end{proof}
+\noindent The certificate was found by semidefinite programming and then made rational. How it was found plays no role in the proof.
+\begin{proof}[Proof of Theorem \ref{diag}] An invariant solution gives a real zero of (\ref{z1})--(\ref{z4}) with $\La>0$. Its images under the permutations of the axes are zeros too. At these points the element (\ref{o6sos}) of $I$ vanishes, and all its terms are $\ge0$. So $\La\,|z|^4=0$ and $z=0$. But $F_0$ is an entry of $z$, and $F_0^2\ge6\La>0$. Contradiction.\end{proof}
+\begin{remark} The identity (\ref{o6sos}) does not use $\det Q\neq0$, the sign of $Q$, or $t>0$. These enter only in the reduction to diagonal data with $F_4=F_6=0$. The theorem says nothing about $\La<0$, where solutions exist \cite{DGR}.
+For $\La>0$ two cases stay open: metrics that are tilted against the algebra, $QP\neq PQ$, and aligned metrics, $QP=PQ$, with $F_4\neq0$. Of the nine parameters of $(Q,P)$ up to rotations the aligned metrics have six. So Conjecture 1 of \cite{open} stays open for $p=6$.\end{remark}
+
+\subsection{O6-planes in four directions}
+The algebras $\so(4)$, $\so(3,1)$ and $\so(2,2)$ do carry de Sitter points in the standard $\mathbb Z_2\times\mathbb Z_2$ orientifold of \cite[Section 5.1]{DHKSVW}, where the brackets, the metric and the fluxes are invariant under $\mathbb Z_2\times\mathbb Z_2$. The products of the orientifold involution with the elements of the orbifold group are again orientifold involutions, so these models have O6-planes in four directions. About orbifolds of this kind it is said in \cite[Section 4.1]{DHKSVW}: ``Any dS critical point we find is then also a dS critical point of the parent $\mathcal N=4$ theory.''
+Theorem \ref{diag} restricts how this sentence can be read. After the projections, smeared sources enter the equations only through the net charge $t_I$ of each direction. If the net charges of the three further directions were all zero, the equations would be those of one set, and a de Sitter point would be an invariant solution with one set. This is impossible. So at every de Sitter point of these $\mathbb Z_2\times\mathbb Z_2$ models at least one of the three further net charges is not zero. Such a charge breaks $\mathcal N=4$ supersymmetry \cite{DGR}. So the parent theory cannot be the $\mathcal N=4$ theory of a single set of O6-planes and D6-branes.
+
+Numerically we find more. On $\so(4)$, with $SO(3)$ symmetry and the same net charge $t'$ in the three further directions, we found eight de Sitter points. All of them have $t'<0$: in the three further directions the D6-branes outweigh the O6-planes. This is a numerical observation and not a proof, and it is not part of the programs that accompany this paper.
 
 \section{Proof of Theorem \ref{six}}
 By Lemma \ref{facts}(iii), 8-branes play no role.
@@ -371,6 +433,7 @@ The three $dS_4$ points have $F_5=F_6=0$. The $AdS_4$ point of \cite{chart} has 
 
 The polynomial identities used above were verified in exact rational arithmetic with the equations of either program. These are the Jacobi systems, (\ref{L1})--(\ref{p5}), (\ref{R0}), the contracted Einstein and flux equations of the proofs, (\ref{final}), (\ref{UW}), (\ref{tr}), the identities in Lemmas \ref{l3} and \ref{l4}, and the statement on linear combinations in Lemma \ref{l2}.
 For Theorem \ref{osix} they are the Jacobi identities of (\ref{o6alg}), the Bianchi identities (\ref{o6BI}), the identity (\ref{o6bps}), the identity for $\tr(\delta\,\mathcal E)$ at the end of the proof of Proposition \ref{o6sing} for each rank of $Q$, and the last identity of Section \ref{sec6}. These were checked at random rational data (program \texttt{check\_p6.py}).
+For Theorem \ref{diag} the program \texttt{check\_p6\_diag.py} computes all equations for diagonal data as polynomials, with the equations of either program, and shows that they span the same space as the $14$ equations (\ref{z1})--(\ref{z4}). It also checks the formulas in the proof of Lemma \ref{o6align} at random rational data. The certificate of Lemma \ref{o6cert} is checked by \texttt{verify\_p6\_diag\_1.py} and \texttt{verify\_p6\_diag\_2.py}. It is too long to be checked by hand, so Theorem \ref{diag} is the only theorem of this paper whose proof depends on a computer calculation.
 The case distinctions, the parity arguments and the inequalities were done by hand and are given in full above. The programs are in the folder \texttt{programs} of \url{https://github.com/arhancanli/quantavane-classical-de-sitter}.
 
 \section*{Use of AI tools}
