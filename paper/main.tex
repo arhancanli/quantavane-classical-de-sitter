@@ -1,0 +1,317 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\La}{\Lambda}\newcommand{\Ric}{\mathrm{Ric}}\newcommand{\half}{\tfrac12}\newcommand{\g}{\mathfrak g}
+\newcommand{\tr}{\mathrm{tr}}\newcommand{\vol}{\mathrm{vol}}\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\class}{on group manifolds with constant fluxes and smeared sources}
+\title{\bf No-go theorems for classical de Sitter solutions\\ on group manifolds: one set of O4- or O5-planes,\\ and higher dimensions}
+\author{Arhan Canli\\ Quantavane\\ \texttt{arhan@quantavane.com}}
+\date{Preprint, 22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study de Sitter solutions of type IIA and IIB supergravity on $dS_d\times M_{10-d}$, always \class{} (O$p$-planes and D$p$-branes), with constant dilaton and no warp factor.
+In $d=4$ Andriot conjectured that there is no solution with parallel sources, that is, with one set of O$p$-planes and D$p$-branes. The open cases were $p=4,5,6$. We prove the conjecture in this ansatz for $p=4$ and $p=5$; the case $p=6$ stays open.
+We also prove that there is no solution with $d\ge6$ for any source sets along the directions of one orthonormal frame, supersymmetric or not. For $d=5$ we exclude the supersymmetric source configurations left open by Andriot and Horer, and all orthogonal source sets for which the current of each set is closed.
+The proofs combine the Einstein equations along well-chosen directions with the Jacobi identity and a few flux equations; the case $p=5$ also uses T-duality to $p=4$. The polynomial identities behind them were checked in exact arithmetic with two separate programs.
+A formal zero of the smeared equations in $d=5$, which is not a physical solution, shows that the closure hypothesis cannot be dropped. For general compact manifolds and non-constant fluxes the questions stay open.
+\end{abstract}
+
+\section{Introduction}
+Does string theory have solutions in which space expands in an accelerated way, as ours does? The simplest version of this question is classical. One takes ten-dimensional type IIA or IIB supergravity, adds orientifold planes and D-branes,
+and looks for a product of a $d$-dimensional de Sitter space and a small compact space $M_{10-d}$. For $d=4$ such solutions of the supergravity equations are known, but none is known to be stable and safely within the classical regime. Many no-go theorems, such as the one of \cite{MN}, restrict the possible ingredients. The recent review \cite{review} describes the state of the subject.
+
+A large part of this work uses a common ansatz: $M_{10-d}$ is a group manifold (a compact quotient of a Lie group), all fluxes are constant in a left-invariant frame, the dilaton is constant, there is no warp factor, and the sources are smeared.
+Then the equations become polynomial equations for finitely many numbers, and existence is a well-defined algebraic question. In \cite{open} Andriot stated the following conjecture, with $d=4$ and with this ansatz in mind for a proof.
+
+\medskip\noindent\textbf{Conjecture 1 of \cite{open}.} ``There is no classical de Sitter solution with parallel sources.''\medskip
+
+\noindent Parallel sources means one set of O$p$/D$p$ with a single $p$. Earlier no-go theorems, in particular those of Andriot and Bl{\aa}b\"ack \cite{AB}, exclude $p=3,7,8$ and strongly constrain $p=4,5,6$; for these three values de Sitter had been excluded only outside a window for one ratio of structure constants \cite{newc,open}.
+A numerical search for solutions with O5-planes found none with a single set \cite{AMW}. A related conjecture says that two intersecting sets are not enough either \cite{chart}. The review \cite{review} of March 2026 lists both conjectures as unproven and reports that an attempt to decide them by linearisation did not reach a conclusion.
+
+For $d\ge5$, Van Riet \cite{VR} and Andriot and Horer \cite{AH} derived strong restrictions. Andriot and Horer excluded $d\ge8$, $d=7$ in type IIB, and $d=7$ in type IIA for supersymmetric source configurations. For such configurations they reduced $d=6$ and $d=5$ to the few configurations of their Tables 1, 2 and 3. They expected no solution there but had no proof.
+
+\paragraph{Results.} Every result below is about compactifications \class; the precise setting is given in Section \ref{setting}. $\La$ is defined by $R_{\mu\nu}=\La g_{\mu\nu}$, so de Sitter means $\La>0$.
+We call source sets \emph{orthogonal} if every set lies along directions of one common orthonormal frame, and we write $\vol_{\perp_I}$ for the volume form of the directions transverse to the set $I$.
+
+\begin{theorem}\label{four} In type II supergravity \class, there is no solution with $d=4$ and $\La>0$ whose sources form one set of O4-planes and D4-branes, or one set of O5-planes and D5-branes. So Conjecture 1 of \cite{open} holds in this ansatz for $p=4$ and $p=5$.\end{theorem}
+\noindent The case $p=6$ of the conjecture stays open.
+\begin{theorem}\label{six} In type II supergravity \class, there is no solution with $d\ge6$ and $\La>0$ for any orthogonal source sets, supersymmetric or not.\end{theorem}
+\begin{theorem}\label{five} In type II supergravity \class, there is no solution with $d=5$ and $\La>0$ in each of the following cases.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(a)] The source configurations of Tables 2 and 3 of \cite{AH}: one or two sets of O6/D6, one set of O6/D6 with O8/D8, one set of O5/D5 with or without a set of O7/D7.
+\item[(b)] Any orthogonal source sets, supersymmetric or not, for which $d\,\vol_{\perp_I}=0$ for every set $I$ that contributes.
+\end{itemize}\end{theorem}
+\noindent Condition (b) says that the smeared current of each set is conserved on its own. This holds for a smeared family of closed branes.
+
+\paragraph{What stays open.} Andriot and Horer did not restrict themselves to group manifolds or constant fluxes \cite[Section 2.1]{AH}. Their general question, on arbitrary compact manifolds and with fluxes that vary, stays open. Our theorems answer it only \class.
+The rows of their tables with O8/D8 are excluded here only in a trivial way: a constant $F_0$ forces every 8-brane contribution to vanish. Solutions with O8-planes in the sense of \cite{AH} need a non-constant $F_0$, and we say nothing about them.
+Conjecture 1 stays open for $p=6$, and for all $p$ outside this ansatz where it was open before. We also do not treat branes at angles to the O-planes, NS5-branes, Kaluza--Klein monopoles, warping or a varying dilaton.
+
+\paragraph{Relation to earlier work.} For $d=6$ with one set of O6/D6 the outcome was known: Dibitetto, Fern\'andez-Melgarejo and Nozawa \cite{DFN} scanned the corresponding six-dimensional gauged supergravity and found only Minkowski critical points.
+New here are the short proof and the extension to sources that are not mutually supersymmetric. For $d=5$, and for $d=4$ with one set of O4/D4 or O5/D5, we found no earlier proof.
+
+\paragraph{A formal example.} In Section \ref{example} we show that the closure hypothesis in Theorem \ref{five}(b) cannot be dropped. There we give a formal zero of the smeared equations in $d=5$. It is not a de Sitter solution of string theory, for the reasons listed there.
+
+\section{Setting and equations}\label{setting}
+\paragraph{Ansatz.} $M$ is a compact quotient of a Lie group of dimension $n=10-d$, $d\ge4$, with left-invariant orthonormal coframe $e^a$, dual frame $e_a$ and $de^a=-\half f^a{}_{bc}\,e^b\wedge e^c$, i.e.\ $[e_b,e_c]=f^a{}_{bc}e_a$. Compactness implies that the group is unimodular, $f^a{}_{ab}=0$.
+The fluxes $H$ and $F_q$ are internal, with constant components; $g_s$ is absorbed in $F_q$. There is no external flux beyond the duals of internal ones, and $H$ has no external part for $d\geq4$.
+The sources fill the $d$-dimensional space and come in sets $I$ of dimension $p_I$. We write $t_I=g_sT_{10}^{(p_I)I}/(p_I+1)$ in the notation of \cite{AH}. O-planes contribute positively to $t_I$ and D-branes negatively, so $t_I\le0$ for a set without O-planes. As in \cite{AH}, tadpole cancellation gives $T^{(9)}_{10}=0$.
+There are no NS5 or Kaluza--Klein sources: $dH=0$ and the Jacobi identity holds.
+
+\paragraph{O-plane projections.} Let $\sigma$ reflect the $9-p$ directions transverse to a set that contains an O$p$-plane. Then the structure constants are even under $\sigma$, $H$ is odd, and $F_{8-p-2j}$ has parity $(-1)^{9-p+j}$. Components of the wrong parity vanish. Further O-planes only remove further components.
+
+\paragraph{Equations.} The Bianchi identities are $dH=0$ and
+\begin{equation}dF_{8-p}-H\wedge F_{6-p}=\sum_{I:\,p_I=p}\pm\,t_I\,\vol_{\perp_I},\label{BI}\end{equation}
+with a sign that depends only on orientation conventions. The flux equations say that $\half|H+dB|^2+\half\sum_q|F_q+B\wedge F_{q-2}+\dots|^2$ is stationary under left-invariant variations of the potentials. The dilaton equation, the $d$-dimensional Einstein equation and the ten-dimensional Einstein trace, equations (2.11)--(2.13) of \cite{AH}, give two relations that do not contain curvature:
+\begin{align}4\La&=\sum_It_I-\sum_q|F_q|^2,\label{L1}\\ 0&=\sum_I(p_I-3)\,t_I+2|H|^2-\sum_q(5-q)|F_q|^2.\label{L2}\end{align}
+Using the dilaton equation, the internal Einstein equation for a unit vector $X$ is
+\begin{equation}\Ric(X,X)=\half|\iota_XH|^2+\half\sum_q|\iota_XF_q|^2+\half\sum_It_I|X_{\parallel_I}|^2-\tfrac14\Big(\sum_It_I+\sum_q|F_q|^2\Big),\label{Ein}\end{equation}
+where $X_{\parallel_I}$ is the part of $X$ along the set $I$, and the polarised form holds for two vectors. Here $|\cdot|^2$ of a form is the sum over ordered components.
+
+\paragraph{Useful special cases.} If only 6-branes contribute, (\ref{L1}) and (\ref{L2}) are equivalent to
+\begin{equation}\sum_It_I=10\La+|H|^2+|F_2|^2+2|F_4|^2+3|F_6|^2,\qquad F_0^2=6\La+|H|^2+|F_4|^2+2|F_6|^2.\label{p6}\end{equation}
+In IIB with 5- and 7-branes they are equivalent to
+\begin{equation}\sum t^{(5)}_I=8\La+|H|^2+|F_3|^2+2|F_5|^2,\qquad |F_1|^2=4\La+|H|^2+|F_5|^2+\sum t^{(7)}_I.\label{p5}\end{equation}
+
+\paragraph{Curvature.} A set with an O-plane makes $\g=\g_0\oplus\g_1$ a $\mathbb Z_2$-graded Lie algebra, with $\g_0$ parallel and $\g_1$ transverse to the set. We write, for $e_a\in\g_0$ and $X,Y\in\g_1$,
+\[[e_a,X]=N_aX\in\g_1,\qquad [X,Y]=\sum_aA^a(X,Y)\,e_a\in\g_0 .\]
+The standard formula for the Ricci tensor of a unimodular Lie algebra gives, for $X\in\g_1$,
+\begin{equation}\Ric(X,X)=\sum_aA^a(X,N_aX)-\half\sum_a|N_aX|^2-\half\sum_a|A^a(X,\cdot)|^2+\half\sum_a|N_a^TX|^2 .\label{R1}\end{equation}
+For $Y\in\g_0$ put $A^Y=\sum_aY_aA^a$, $|A|^2=\sum_{i<j}A_{ij}^2$, and let $S(N_Y)$ be the symmetric part of $N_Y$. If $\g_0$ has dimension one, or dimension two with $[e_4,e_5]=q\,e_4$, then for a unit vector $Y$
+\begin{equation}\Ric(Y,Y)=\half|A^Y|^2-|S(N_Y)|^2-q^2Y_5^2\ \le\ \half|A^Y|^2,\label{R0}\end{equation}
+where the term with $q$ is the contribution of $\g_0$ itself and is absent in dimension one.
+
+We also use two simple facts.
+\begin{lemma}\label{facts}
+(i) If $\g=\mathbb R x\ltimes\mathfrak h$ with an abelian ideal $\mathfrak h\perp x$, then $\sum\Ric(V,V)=0$, summed over an orthonormal basis of $\mathfrak h$.
+(ii) If $t_I\ne0$, then $\vol_{\perp_I}$ has the parity of $F_{8-p_I}$ under every O-plane projection present.
+(iii) All contributions $t^{(8)}_I$ of 8-branes vanish.
+\end{lemma}
+\begin{proof}(i) Unimodularity makes $D=\mathrm{ad}_x|_{\mathfrak h}$ traceless, and then $\Ric|_{\mathfrak h}=\half[D,D^T]$. (ii) The left side of (\ref{BI}) has this parity, and the forms $\vol_{\perp_I}$ of different orthogonal sets are linearly independent.
+(iii) $dF_0=\sum\pm t^{(8)}_Ie^{\perp_I}$ and $F_0$ is constant.\end{proof}
+\begin{remark} In (iii) it is enough that the $t^{(8)}_I$ are constant: $F_0$ then has a maximum on the compact manifold $M$, where $dF_0=0$, so all $t^{(8)}_I$ vanish and $F_0$ is constant.\end{remark}
+
+\section{Proof of Theorem \ref{four} for O4-planes}\label{sec4}
+Let $E$ be the unit vector along the O4-planes, so $\g_0=\langle E\rangle$ and $\g_1=\mathbb R^5$. We write $N=N_E$ and $A=A^E$; unimodularity gives $\tr N=0$. (Without an O4-plane, $t\le0$ contradicts (\ref{L1}).) The projection leaves
+\[H\in\Lambda^3\g_1,\qquad F_2=\omega\in\Lambda^2\g_1,\qquad F_4=\Omega\wedge E,\ \ \Omega\in\Lambda^3\g_1,\qquad F_0=F_6=0 .\]
+Equations (\ref{L1}), (\ref{L2}) become $t=6\La+|H|^2+|\Omega|^2$ and $|\omega|^2=2\La+|H|^2$, and (\ref{Ein}) becomes
+\begin{align}\Ric(E,E)&=\La+\half|\Omega|^2,\label{4E}\\ \Ric(Z,Z)&=-2\La-\half|H|^2-\half|\Omega|^2+\half|\iota_ZH|^2+\half|\iota_Z\Omega|^2+\half|\iota_Z\omega|^2\qquad(Z\in\g_1).\label{4Z}\end{align}
+By (\ref{R0}) and (\ref{4E}), $A\ne0$. The Jacobi identity for three vectors of $\g_1$ is
+\begin{equation}A(X,Y)NZ+A(Y,Z)NX+A(Z,X)NY=0 .\label{jac}\end{equation}
+
+\emph{Step 1: $N\ne0$ and $\rk A=2$.} Suppose $\rk A=4$. For any $Z$, the restriction of $A$ to $\{X:A(X,Z)=0\}$ has rank at least two, so there are $X,Y$ in it with $A(X,Y)\ne0$, and (\ref{jac}) gives $NZ=0$. So $N=0$.
+But if $N=0$, then (\ref{R0}) and (\ref{4E}) give $|A|^2=2\La+|\Omega|^2$, and (\ref{BI}) reads $\pm t=\Omega\wedge A\pm H\wedge\omega$. So
+\[t\le|\Omega||A|+|H||\omega|\le(|\Omega|^2+\La)+(|H|^2+\La)<6\La+|H|^2+|\Omega|^2=t,\]
+a contradiction. Here we used $\sqrt{s(s+2\La)}\le s+\La$.
+
+\emph{Step 2: the algebra.} Let $K=\ker A\subset\g_1$, so $\dim K=3$. By (\ref{jac}) with $Z\in K$ and $A(X,Y)\neq0$, $NK=0$. For a unit vector $Z\in K$, (\ref{R1}) gives $\Ric(Z,Z)=\half|N^TZ|^2$, so by (\ref{4Z})
+\begin{equation}|\iota_Z\omega|^2\ge4\La .\label{big}\end{equation}
+View $\omega$ as an antisymmetric matrix. The Bianchi identity $d\omega=0$ is $N^T\omega+\omega N=0$; applied to $Z\in K$ it gives $N^T(\omega Z)=0$.
+If $\omega$ vanished on $K\times K$, then $Z\mapsto\omega Z$ would map $K$ injectively, by (\ref{big}), into the two-dimensional space $K^\perp$; impossible. So $\omega|_{K\times K}\ne0$. It has a kernel, spanned by a unit vector $z_0$, and we complete it to an orthonormal basis $z_0,z_1,z_2$ of $K$, with $w=z_1\cdot\omega z_2\ne0$.
+The vector $\omega z_0$ is non-zero and lies in $K^\perp$; let $x$ be the unit vector along it and $y\in K^\perp$ a unit vector orthogonal to $x$. Then $N^Tx=0$, so $x\cdot Nx=0$, and $\tr N=0$ gives $y\cdot Ny=0$.
+Write $Nx=n\,y+\sum_\kappa c_\kappa z_\kappa$ and $c'_\kappa=y\cdot\omega z_\kappa$, so $c'_0=0$. The $y$- and $x$-components of $N^T(\omega z_1)=0=N^T(\omega z_2)$ are
+\[z_1\cdot Ny=z_2\cdot Ny=0,\qquad n\,c'_1=w\,c_2,\qquad n\,c'_2=-w\,c_1 .\]
+So $Ny=c\,z_0$. The $(x,y)$ component of $N^T\omega+\omega N=0$ is $c\,|\omega z_0|=\sum_\kappa c_\kappa c'_\kappa$ up to sign. The right side vanishes: if $n\ne0$ by the two relations above, and if $n=0$ because then $c_1=c_2=0$. So $Ny=0$. Altogether, with $P=x^\perp\subset\g_1$,
+\begin{equation}[E,x]=\mu\,m,\qquad [x,V]=(a\cdot V)\,E\quad(V\in P),\qquad\mu\neq0,\label{red}\end{equation}
+where $m\in P$ is a unit vector, $a\in P$, and all other brackets vanish. In particular $\mathfrak h=P\oplus\langle E\rangle$ is an abelian ideal.
+
+\emph{Step 3: the contradiction.} Let $Q=P\cap m^\perp$, so $\dim Q=3$. For the algebra (\ref{red}), $dH=0$, $d\omega=0$ and the $F_4$ equation say $H(m,Q,Q)=0$, $\omega(m,Q)=0$, $\Omega(x,Q,Q)=0$. So we can write, with $*u=\iota_u\vol_Q$ for $u\in Q$,
+\begin{gather*}H=h\,\vol_Q+x\wedge m\wedge\eta+x\wedge{*\xi},\qquad \omega={*u}+x\wedge(\omega_mm+\rho),\\ \Omega=\Omega_0\vol_Q+m\wedge{*\zeta}+x\wedge m\wedge\sigma,\end{gather*}
+with $\eta,\xi,u,\rho,\zeta,\sigma\in Q$. By Lemma \ref{facts}(i) the sum of (\ref{4E}) and of (\ref{4Z}) over a basis of $P$ vanishes. With $|\omega|^2=2\La+|H|^2$ this gives
+\[h^2=10\La+|\sigma|^2+\omega_m^2+|\rho|^2,\qquad |u|^2=12\La+|\sigma|^2+|\eta|^2+|\xi|^2 .\]
+On $Q$, (\ref{R1}) gives $\Ric=-\half a_Qa_Q^T$, where $a_Q$ is the part of $a$ in $Q$. Inserting the decomposition and the value of $|u|^2$ into (\ref{4Z}) gives the equation of symmetric matrices on $Q$
+\begin{equation}a_Qa_Q^T+(8\La+|\xi|^2)\,\mathbf 1+\eta\eta^T+\rho\rho^T+\sigma\sigma^T=\xi\xi^T+\zeta\zeta^T+uu^T .\label{final}\end{equation}
+Since $\dim Q=3$, there is a unit vector $V\in Q$ orthogonal to $\zeta$ and $u$. On $V$ the left side is at least $8\La+|\xi|^2$, and the right side is $(\xi\cdot V)^2\le|\xi|^2$. So $\La\le0$. \qed
+
+\section{Proof of Theorem \ref{four} for O5-planes}\label{sec5}
+\subsection{Set-up}
+Now $\g_0=\langle E_5,E_6\rangle$ is spanned by unit vectors along the O5-planes, and $\g_1=\mathbb R^4$ is transverse. We use the brackets $N_a$, $A^a$ of Section \ref{setting}, with $a=5,6$. By (\ref{L1}) an O5 is present. Its projection leaves
+\[H=\iota_\eta\vol_4+\kappa\wedge E^{56},\quad F_1=\varphi,\quad F_3=\omega^5\wedge E^5+\omega^6\wedge E^6,\quad F_5=\iota_\psi\vol_4\wedge E^{56},\]
+with $\eta,\kappa,\varphi,\psi\in\g_1$ and $\omega^a\in\Lambda^2\g_1$.
+Equations (\ref{p5}) are
+\begin{equation}t=8\La+|\eta|^2+|\kappa|^2+|F_3|^2+2|\psi|^2,\qquad |\varphi|^2=4\La+|\eta|^2+|\kappa|^2+|\psi|^2 .\label{p5tr}\end{equation}
+\emph{The algebra $\g_0$ is abelian.} Apply $d$ to $dF_3-H\wedge F_1=\pm t\,\vol_4$. With $dH=0$, $dF_1=0$ and $t\ne0$, $d\,\vol_4=0$, so $\tr N_a=0$. Unimodularity of $\g$ then makes the two-dimensional algebra $\g_0$ unimodular, so abelian.
+
+$dF_1=0$ means $N_a^T\varphi=0$, and $\varphi\ne0$. Let $x=\varphi/|\varphi|$, $P=x^\perp\subset\g_1$ ($\dim P=3$). So $N_a$ maps $\g_1$ into $P$. Write $c_a=N_ax\in P$, $n_a=N_a|_P$ (traceless), $A^a(x,Z)=b^a\cdot Z$, $A^a(Z,Z')=a^a\cdot(Z\times Z')$ for $Z,Z'\in P$. The Jacobi identity is equivalent to
+\begin{gather}[n_5,n_6]=0,\quad n_5c_6=n_6c_5,\quad n_aa^e=0,\quad n_a^Tb^e=c_a\times a^e,\label{p5J1}\\ \sum_a\big[c_a\,(a^a\cdot Z)+n_a(Z\times b^a)\big]=0\quad(Z\in P).\label{p5J3}\end{gather}
+These hold in every orthonormal frame of $\g_0$. The Einstein equations give, for unit $V\in P$ and unit $Y\in\g_0$,
+\begin{equation}\Ric(V,V)\le-3\La,\qquad \Ric(Y,Y)\ge\La,\qquad\text{and}\quad \Ric(Y,Y)=\half|A^Y|^2-|S(N_Y)|^2,\label{p5E}\end{equation}
+the last by (\ref{R0}). So $A^Y\ne0$ for every $Y\ne0$ in $\g_0$. We also use two flux equations: $dH=0$ gives
+\begin{equation}{*}(N_5\eta)\pm\kappa\wedge A^6=0,\qquad {*}(N_6\eta)\pm\kappa\wedge A^5=0,\label{p5dH}\end{equation}
+and with $\omega^a|_{P\times P}={*_3}\sigma^a$, the $P\wedge P\wedge E^{56}$ part of the $F_3$ Bianchi identity is $n_5\sigma^6=n_6\sigma^5$.
+
+\subsection{Four lemmas}
+\begin{lemma}\label{l1} No non-zero $V\in P$ is central in $\g$.\end{lemma}
+\begin{proof} For central $V$, $\Ric(V,V)=\half\sum_a|N_a^TV|^2\ge0$, against (\ref{p5E}).\end{proof}
+\begin{lemma}\label{l2} No non-zero $Y\in\g_0$ is central in $\g$.\end{lemma}
+\begin{proof} Rotate the frame of $\g_0$ so that $E_6$ is central. Then $E_6$ generates an isometry of the metric that preserves all left-invariant fluxes, and we can T-dualise along this one direction. Since $f^a{}_{6b}=0$ for all $a,b$, the dual has no non-geometric flux: it is again a group manifold with constant fluxes.
+Its sources form one O4 set along $E_5$, smeared along $E_6$, and its transverse space is $\g_1\oplus\langle E_6\rangle$. Explicitly, keep $N_5$ and $A^5$, add $\kappa_iE_6$ to $[e_i,E_5]$, drop $A^6$ from the brackets, keep $E_6$ central, and put
+\begin{gather*}H'=\iota_\eta\vol_4+A^6\wedge E^6,\qquad F_2'=\omega^6+\varphi\wedge E^6,\\ F_4'=\omega^5\wedge E^{56}+\iota_\psi\vol_4\wedge E^5,\qquad F_0'=F_6'=0,\end{gather*}
+with the same $t$ and $\La$, where $A^6$ in $H'$ is the two-form $\sum_{i<j}A^6_{ij}e^{ij}$. The new Jacobi identity is the old $dH=0$ together with the Jacobi identity of the quotient by $E_6$, and the new $dH'=0$ is the old Jacobi identity for $A^6$ and the old $dH=0$.
+One does not have to rely on the T-duality rules: every equation of the O4 system, including the Jacobi identity and unimodularity, is a rational linear combination of the equations of the O5 system, as we checked by program. So we would have a solution for one O4 set. The proof in Section \ref{sec4} uses only these equations and unimodularity, not the existence of a lattice. This is a contradiction.\end{proof}
+\begin{lemma}[pair lemma]\label{l3} Let $V\in P$, $Y\in\g_0$ be unit vectors with $[x,V]\in\mathbb RY$, $[Y,x]\in\mathbb RV$ and all other brackets of $V$ and $Y$ zero. Then $\kappa\cdot V=0$ and $\omega^Y(V,P)=0$ cannot both hold.\end{lemma}
+\begin{proof} Suppose they do. Put $\rho=\omega^Y(x,V)$ and let $Y'\in\g_0$ be orthogonal to $Y$. The sum of the Einstein equations along $V$ and $Y$ is $\rho^2=4\La+|U|^2+(\eta\cdot V)^2+(\psi\cdot V)^2$, where $U$ collects $a^Y\cdot V$, the two components of $b^Y$ orthogonal to $V$, the three components of $N_{Y'}^TV$, and the three components of $\omega^{Y'}$ without a leg along $V$.
+The $H$ equation for $B=V\wedge Y$ is $\varphi\cdot x\,\rho=\pm U\cdot W$ after a linear isometry of the $U$-space, where $W$ collects the components of $\eta,\kappa,\psi$ orthogonal to $V$. By (\ref{p5tr}) $|\varphi|^2\ge4\La+|W|^2$. So $|\varphi|^2\rho^2\le|U|^2|W|^2\le(\rho^2-4\La)(|\varphi|^2-4\La)<|\varphi|^2\rho^2$, a contradiction.\end{proof}
+\begin{lemma}\label{l4} There is no unit $n\in P$ with $W'=P\cap n^\perp$ such that $n_aW'=0$, $a^a\in W'$, $c_a\in W'$ and $n_an\in W'$ for $a=5,6$. (In that case $W'\oplus\g_0$ is an abelian ideal.)\end{lemma}
+\begin{proof} The quotient of $\g$ by the abelian ideal $\mathfrak h=W'\oplus\g_0$ is two-dimensional, spanned by $x$ and $n$, so Lemma \ref{facts}(i) does not apply directly. On $\mathfrak h$ the commutator terms of $\mathrm{ad}_x$ and $\mathrm{ad}_n$ are traceless, and the bracket $[x,n]=\sum_a(b^a\cdot n)E_a$ contributes to $\Ric$, so $\sum\Ric(X,X)=\half\sum_a(b^a\cdot n)^2\ge0$, summed over an orthonormal basis of $\mathfrak h$.
+Let $\sigma_a$ be the component of $\omega^a$ on $W'\times W'$. With (\ref{Ein}) and (\ref{p5tr}) this trace gives
+\[|\kappa_{W'}|^2+\sigma_5^2+\sigma_6^2=8\La+\sum_a(b^a\cdot n)^2+\sum_a\omega^a(x,n)^2+|\eta_{W'}|^2+|\psi_{W'}|^2\ \ge\ 8\La .\] If $\kappa_{W'}\ne0$, (\ref{p5dH}) makes the functionals $A^a(x,\cdot)$ and $A^a(n,\cdot)$ on $W'$ parallel to $\kappa_{W'}$; then a non-zero $V\in W'$ orthogonal to $\kappa_{W'}$ is central, against Lemma \ref{l1}.
+So $\kappa_{W'}=0$ and $(\sigma_5,\sigma_6)\ne0$. The Bianchi identity of $F_3$ then gives $\sigma_5N_6=\sigma_6N_5$. So $\sigma_5E_6-\sigma_6E_5$ is central, against Lemma \ref{l2}.\end{proof}
+
+\subsection{The cases}
+\emph{Case 1: $a^5=a^6=0$.} Then $A^Y=x\wedge b^Y\ne0$ for all $Y$, so $b^5,b^6$ are independent, and $n_a^Tb^e=0$. So the image of $n_a$ lies in the line $\mathbb Rm$ orthogonal to $b^5,b^6$, and $\tr n_a=0$ gives $n_am=0$. Hence $m$ is central, against Lemma \ref{l1}.
+
+\emph{Case 2: $a^5,a^6$ are independent.} Let $n\in P$ be a unit vector orthogonal to both. Then $n_an^\perp=0$, and $\tr n_a=0$ gives $n_an\perp n$; so $n_a^Tb^e\parallel n$, and (\ref{p5J1}) gives $c_a\cdot(a^5\times a^6)=0$. All hypotheses of Lemma \ref{l4} hold. Contradiction.
+
+\emph{Case 3: $a^5,a^6$ span a line $\mathbb Rw$, $|w|=1$.} Then $n_aw=0$. Choose the frame with $a^6=0$, $a^5=\alpha w$, $\alpha\ne0$. Then $b^6\ne0$ and $n_a^Tb^6=0$. For $Z\in P$, $[Z,w]=0$.
+
+\emph{Case 3a: $b^6\cdot w=0$.} Then $[x,w]=\beta E_5$ with $\beta=b^5\cdot w$, and $\beta\neq0$ by Lemma \ref{l1}. Take a right-handed frame $w,z,\hat b$ of $P$, $b^6=b\,\hat b$. Since $n_aw=0$, $\hat b\cdot n_a=0$ and $\tr n_a=0$: $n_az=r_aw$, $n_a\hat b=p_aw+s_az$. Now (\ref{p5J3}) for $Z=w$ reads
+$\alpha c_5=(b^5_{\hat b}r_5-b^5_zp_5+b\,r_6)\,w-b^5_zs_5\,z$, so $c_5\cdot\hat b=0$. The $z$ and $\hat b$ components of $n_5^Tb^5=\alpha c_5\times w$ give $\beta r_5=0$ and $\beta p_5+s_5b^5_z=-\alpha c_{5,z}=b^5_zs_5$, so $r_5=p_5=0$. (\ref{p5J3}) for $Z=z$ gives $\beta s_5=0$. So $n_5=0$ and $\alpha c_5=b\,r_6\,w$.
+If $r_6=0$, $E_5$ is central, against Lemma \ref{l2}. So $r_6\ne0$ and $c_5=\gamma w$, $\gamma\ne0$.
+
+If $s_6\ne0$, use Lemma \ref{l3} with $V=w$, $Y=E_5$. The bracket hypotheses hold. The first equation of (\ref{p5dH}) has $N_5\eta\parallel w$, and ${*w}$ and $A^6=b\,x\wedge\hat b$ have no leg along $w$, so $\kappa\cdot w=0$. From $n_5=0$, $n_6\sigma^5=0$, and $\ker n_6=\mathbb Rw$, so $\sigma^5\parallel w$, that is $\omega^5(w,P)=0$. Contradiction.
+
+If $s_6=0$, then $n_6=wk^T$ with $k=r_6z+p_6\hat b$. The equation $n_6^Tb^5=\alpha c_6\times w$ gives $\alpha c_{6,\hat b}=r_6\beta$, $\alpha c_{6,z}=-p_6\beta$, so $c_6\cdot k=0$. Lemma \ref{l4} applies with $n=k/|k|$. Contradiction.
+
+\emph{Case 3b: $b^6\cdot w\ne0$.} Let $\Pi=(b^6)^\perp\subset P$; so $w\notin\Pi$, $P=\mathbb Rw\oplus\Pi$, $n_aP\subset\Pi$. The $n_a|_\Pi$ are commuting traceless $2\times2$ matrices, hence proportional. If both vanish, (\ref{p5J3}) gives $\alpha c_5=0$, so $E_5$ is central, against Lemma \ref{l2}.
+Otherwise there is an orthonormal frame $E_v,E_m$ of $\g_0$ with $n_v=0$, $n_m=:m\ne0$. Write $a^v=\alpha_vw$, $a^m=\alpha_mw$, not both zero. By (\ref{p5J1}) $c_v\times a^e=n_v^Tb^e=0$, so $c_v=c\,w$, and $c\ne0$ by Lemma \ref{l2}.
+
+If $m|_\Pi$ is invertible, then $\ker m=\mathbb Rw$, and (\ref{p5J3}) for $Z\perp w$ gives $m(Z\times b^m)=0$, so $Z\times b^m\parallel w$ for all $Z\perp w$, so $b^m\perp w$. Use Lemma \ref{l3} with $V=w$, $Y=E_v$: $[x,w]=(b^v\cdot w)E_v$, $[E_v,x]=c\,w$, and the other brackets vanish.
+$A^m=x\wedge b^m+\alpha_m{*_3w}$ is not zero and has no leg along $w$, and $N_v\eta\parallel w$; so (\ref{p5dH}) gives $\kappa\cdot w=0$. And $n_v=0$ gives $m\sigma^v=0$, so $\sigma^v\parallel w$ and $\omega^v(w,P)=0$. Contradiction.
+
+If $m|_\Pi$ is nilpotent, $m=\hat zk^T$ with a unit vector $\hat z\in\Pi$, $k\perp w$, $k\perp\hat z$, $k\ne0$. Let $n=k/|k|$, so $W'=\langle w,\hat z\rangle$. Then $n_aW'=0$, $a^a\in W'$, $n_an\in W'$, $c_v\in W'$. For $e$ with $\alpha_e\ne0$, $k\,(\hat z\cdot b^e)=\alpha_e\,c_m\times w$; the scalar product with $k\times w$ gives $0=c_m\cdot k$. So Lemma \ref{l4} applies. Contradiction. This covers all cases. \qed
+
+
+\section{Proof of Theorem \ref{six}}
+By Lemma \ref{facts}(iii), 8-branes play no role.
+
+\emph{$d\ge7$, IIA.} If no 6-brane contributes, (\ref{L1}) gives $4\La=-\sum|F_q|^2$. Otherwise $d=7$, and (\ref{p6}) gives $t>0$, so an O6 is present. It reflects all three internal directions, so $f=0$ and $F_2=0$. Then (\ref{BI}) gives $t=|F_0h|$ with $H=h\,\vol_3$, and $F_0^2=6\La+h^2$ by (\ref{p6}).
+So $t\le h^2+3\La<10\La+h^2=t$, a contradiction.
+
+\emph{$d\ge7$, IIB.} Only 7-branes contribute, and (\ref{p5}) gives $0=8\La+|H|^2+|F_3|^2$.
+
+\emph{$d=6$, IIB.} By (\ref{p5}) the 5-branes have $\sum t^{(5)}>0$, so an O5 is present. It reflects all four internal directions, so $f=0$ and $F_3=0$. Then $dF_1=0$, so all 7-brane contributions vanish by Lemma \ref{facts}(ii) and (\ref{BI}). So $|F_1|^2=4\La+|H|^2$ and
+$t=|H\wedge F_1|\le|H|^2+2\La$, against $t=8\La+|H|^2$.
+
+\emph{$d=6$, IIA.} By (\ref{p6}) some O6 set has $t>0$. Say it lies along $e_4$, with $\g_1=\langle e_1,e_2,e_3\rangle$. An O6 set along another frame direction shares exactly two transverse directions with it, so $\vol_\perp$ of the first set is even under the second projection, but $F_2$ is odd. By Lemma \ref{facts}(ii) this is excluded. In the same way, D6 sets along $e_1,e_2,e_3$ do not contribute. So one set contributes. The projection leaves
+\[f^4{}_{ij}=\epsilon_{ijk}a_k,\quad [e_i,e_4]=\pm Me_i,\quad H=h\,e^{123},\quad F_2=f_i\,e^{i4},\quad F_0,\quad F_4=0,\]
+with a real $3\times3$ matrix $M$, traceless by unimodularity. The Jacobi identity is $Ma=0$. By (\ref{Ein}) and (\ref{p6}), on $\g_1$,
+\begin{equation}\Ric_{ij}=-(4\La+\half|f|^2)\,\delta_{ij}+\half f_if_j .\label{6E}\end{equation}
+Contract with $a_ia_j$. In (\ref{R1}) the first and third terms vanish because $A(a,\cdot)=0$, and $Ma=0$; so the left side is $\half|M^Ta|^2\ge0$. The right side is at most $-4\La|a|^2$. So $a=0$. Then $\g=\mathbb Re_4\ltimes\mathbb R^3$ and the trace of $\Ric$ over $\g_1$ vanishes by Lemma \ref{facts}(i),
+while the trace of the right side of (\ref{6E}) is $-12\La-|f|^2$. So $\La\le0$. \qed
+
+\section{Proof of Theorem \ref{five} in type IIA}
+\subsection{Which sources contribute}
+By (\ref{L1}) some $t_I$ is positive, so an O4 or O6 is present. Suppose an O4 is present. It reflects all five internal directions, so $f=0$ and $F_0=F_4=0$. Then $dF_2-H\wedge F_0=0$, so 6-branes do not contribute, and (\ref{L1}), (\ref{L2}) give $t=6\La+|H|^2$, $|F_2|^2=2\La+|H|^2$.
+But (\ref{BI}) gives $t=|H\wedge F_2|\le|H|^2+\La$, a contradiction.
+
+So there is no O4, and an O6 set with $t>0$ is present. D4-branes have $\vol_\perp=\vol_5$, which has the wrong parity under this O6, so they do not contribute. The transverse directions of another contributing 6-brane set must meet those of this O6 in an odd number of directions, that is, in one direction. An O6 set for which this number is even would forbid the contribution of the first set, so it is absent. Two cases remain.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] One O6 set along $e_4,e_5$, and D6 sets, labelled by $\alpha$, transverse to $e_4$, $e_5$ and to a unit vector $d_\alpha\in\g_1=\langle e_1,e_2,e_3\rangle$; the $d_\alpha$ are orthonormal and $t_\alpha\le0$.
+\item[(ii)] Two O6 sets, along $e_1,e_2$ and along $e_3,e_4$. Every other 6-brane set then has the wrong parity under one of the two projections.
+\end{itemize}
+
+\subsection{Case (i)}
+The projection leaves
+\[H=h\,e^{123}+k_i\,e^{i45},\quad F_2=f_{ia}\,e^{ia},\quad F_4=g_i\,({*_3e^i})\wedge e^{45},\quad F_0\qquad(i=1,2,3;\ a=4,5).\]
+We write $A^a(X,Y)=a^a\cdot(X\times Y)$ with $a^4,a^5\in\g_1$, and choose the frame of $\g_0$ so that $[e_4,e_5]=q\,e_4$. Using $(NX)\times Y+X\times(NY)=(\tr N-N^T)(X\times Y)$, unimodularity and the Jacobi identity are equivalent to
+\begin{gather}\tr N_4=0,\qquad \tr N_5=q,\qquad [N_4,N_5]=qN_4,\nonumber\\ N_4a^4=-q\,a^5,\qquad N_4a^5=0,\qquad N_5a^4=2q\,a^4,\qquad N_5a^5=q\,a^5 .\label{J5}\end{gather}
+By (\ref{Ein}), (\ref{p6}) and $t_\alpha\le0$, $\Ric(Y,Y)\ge\La$ for unit $Y\in\g_0$. By (\ref{R0}) $a^4$ and $a^5$ are then linearly independent. Let $P=\langle a^4,a^5\rangle\subset\g_1$.
+
+\paragraph{The case $q\ne0$, with at most one D6 set.} Here $\g$ is $sl_2\ltimes\mathbb R^2$. Choose the frame of $\g_1$ so that $a^5=\beta e_3$, $a^4=\alpha e_2+\gamma e_3$, $\alpha\beta\ne0$, and put $q=\alpha s$. Then (\ref{J5}) gives, with real $w$ and $v$,
+\begin{align*}N_4e_1&=-\tfrac14\beta w\,e_3,&N_4e_2&=-s\beta\,e_3,&N_4e_3&=0,\\ N_5e_1&=-2q\,e_1+\alpha w\,e_2+v\,e_3,&N_5e_2&=2q\,e_2+s\gamma\,e_3,&N_5e_3&=q\,e_3 .\end{align*}
+From $dH=0$ we get $\beta k_3=0$, so $k_3=0$. If a D6 set with vector $d$ contributes, apply the exterior derivative to (\ref{BI}). Since $dH=0$ and $F_0$ is constant, $d$ of the right side vanishes, and its $e^{1234}$ component is proportional to $t_d\,(d\cdot a^5)$. So $d\perp e_3$.
+Now the sum of (\ref{Ein}) for $X=e_3$ and $X=e_4$, the $H$ equation for the variation $B=e^{34}$, and the second equation of (\ref{p6}) are
+\begin{equation}\begin{aligned}f_{34}^2&=6\La+g_3^2+U\cdot U,&\quad U&=(\gamma,\,v,\,s\gamma,\,f_{15},\,f_{25}),\\ F_0f_{34}&=U\cdot W,&W&=(-h,\,k_1,\,k_2,\,g_2,\,-g_1),\\ F_0^2&=6\La+g_3^2+W\cdot W.\end{aligned}\label{UW}\end{equation}
+All source terms cancel in the first line. By the Cauchy--Schwarz inequality,
+\[F_0^2f_{34}^2\le(U\cdot U)(W\cdot W)\le(f_{34}^2-6\La)(F_0^2-6\La)<F_0^2f_{34}^2,\]
+because both $f_{34}^2$ and $F_0^2$ are at least $6\La>0$. This is a contradiction.
+
+\paragraph{The case $q=0$, with any number of D6 sets.} By (\ref{J5}) $N_a$ vanishes on $P$ and is traceless, so $N_a=u_an^T$ with a unit vector $n\perp P$ and $u_a\in P$. So $\g=\mathbb Rn\ltimes(P\oplus\g_0)$ with an abelian ideal. Write $k_P$, $g_P$, $d_{\alpha,P}$ for the parts in $P$. The equation $dH=0$ gives $k\cdot a^4=k\cdot a^5=0$, so $k_P=0$.
+By Lemma \ref{facts}(i), the sum of (\ref{Ein}) over the ideal is, using (\ref{p6}),
+\begin{equation}0=6\La-\half|k_P|^2+\half\sum_a f_{na}^2+\half|g_P|^2+\half\sum_\alpha t_\alpha|d_{\alpha,P}|^2 .\label{tr}\end{equation}
+The $e^{i45}$ components of (\ref{BI}) are $F_0k_i+\sum_\alpha(\pm t_\alpha)\,d_{\alpha,i}=\pm\big(N_4^Tf_{\cdot5}-N_5^Tf_{\cdot4}\big)_i$, and the right side is proportional to $n$. With $k_P=0$, $\sum_\alpha\pm t_\alpha d_{\alpha,P}=0$.
+If there is at most one D6 set, then $t_d\,d_P=0$ and (\ref{tr}) gives $0\ge6\La$, a contradiction.
+
+This finishes part (a) for one O6 set with at most one D6 set. For part (b), closure of $e^{123}$ means $\tr N_5=q=0$, and closure of $d_\alpha\wedge e^{45}$ means $d_\alpha\cdot a^4=d_\alpha\cdot a^5=0$. So $d_{\alpha,P}=0$ for every contributing set and (\ref{tr}) is again a contradiction.
+
+\subsection{Case (ii)}
+The two projections leave, with $a=1,2$ and $i=3,4$,
+\begin{gather*}[e_a,e_i]=c_{ai}e_5,\quad[e_5,e_a]=C_{ia}e_i,\quad[e_5,e_i]=B_{ai}e_a,\\ H=h_1e^{345}+h_2e^{125},\quad F_2=p\,e^{13}+q\,e^{14}+r\,e^{23}+s\,e^{24},\quad F_4=g\,e^{1234},\quad F_0.\end{gather*}
+The sum of (\ref{Ein}) over $e_1,\dots,e_4$ is $|c|^2-\tr(cC)+\tr(cB^T)=6\La$, so $c\ne0$. The Jacobi identity contains $c_{1i}C_{j2}=c_{2i}C_{j1}$ and $c_{a3}B_{b4}=c_{a4}B_{b3}$.
+
+If $\rk c=2$, then $B=C=0$ and $\Ric(e_5,e_5)=\half|c|^2>0$. But (\ref{Ein}) and (\ref{p6}) give $\Ric(e_5,e_5)=-4\La-\half|F_2|^2-g^2$, a contradiction.
+
+If $\rk c=1$, rotations in the planes $(e_1,e_2)$ and $(e_3,e_4)$ bring $c$ to the form where only $c_{13}=\kappa\ne0$. Then only $C_{31}=w_1$, $C_{41}=w_2$, $B_{13}=z_1$, $B_{23}=z_2$ can be non-zero. The $F_2$ and $F_4$ equations contain $\kappa p=0$ and $\kappa g=0$.
+The sum of (\ref{Ein}) for $e_2$ and $e_4$, the $H$ equation for $B=e^{24}$, and (\ref{p6}) are
+\[z_2^2+w_2^2=s^2-6\La,\qquad F_0s=z_2h_1-w_2h_2,\qquad F_0^2=6\La+h_1^2+h_2^2 .\]
+So $F_0^2s^2\le(s^2-6\La)(F_0^2-6\La)<F_0^2s^2$, a contradiction. No closure hypothesis was used. \qed
+
+\section{Proof of Theorem \ref{five} in type IIB}
+By (\ref{p5}), $\sum t^{(5)}\ge8\La>0$, so an O5 set with $t>0$ is present, say along $e_5$, with $\g_1=\langle e_1,\dots,e_4\rangle$. Its projection sets $F_5=0$, so the term $|F_5|^2$ in (\ref{p5}) is absent. By Lemma \ref{facts}(ii) no other 5-brane set contributes, and a second O5 projection is excluded.
+The only contributing 7-brane sets are transverse to $e_5$ and to a unit vector $d_\alpha\in\g_1$; we write $t_\alpha$ for them and make no assumption on their signs. The projection leaves $H\in\Lambda^3\g_1$, $H=\iota_{\mathsf h}\vol_4$, $F_1=\varphi\in\g_1$, $F_3=\omega\wedge e^5$ with $\omega\in\Lambda^2\g_1$, one antisymmetric matrix $A$ and one traceless matrix $N$.
+Equations (\ref{Ein}), (\ref{p5}) and (\ref{BI}) give, for unit $Z\in\g_1$,
+\begin{align}\Ric(Z,Z)&=-3\La-\half\big(|\omega|^2-|\omega Z|^2\big)-\half(\mathsf h\cdot Z)^2+\half(\varphi\cdot Z)^2-\half\sum_\alpha t_\alpha(d_\alpha\cdot Z)^2,\label{BZ}\\
+\Ric(e_5,e_5)&=\La-\half\sum_\alpha t_\alpha+\half|\omega|^2,\qquad N^T\varphi=\sum_\alpha\pm t_\alpha d_\alpha,\nonumber\end{align}
+and the Jacobi identity contains (\ref{jac}). Note $|\omega Z|\le|\omega|$. There are three cases.
+
+\emph{$A=0$.} Then $\g=\mathbb Re_5\ltimes\mathbb R^4$, and by Lemma \ref{facts}(i) the trace of (\ref{BZ}) over $\g_1$ vanishes. With (\ref{p5}) this reads $0=-10\La-|\omega|^2$, a contradiction.
+
+\emph{$\rk A=4$.} As in Section \ref{sec4}, (\ref{jac}) gives $N=0$. So all $t_\alpha=0$, $|A|^2=2\La+|\omega|^2$ and $|\varphi|^2=4\La+|H|^2$. The $F_3$ Bianchi identity gives $t\le|\omega||A|+|H||\varphi|\le|\omega|^2+|H|^2+3\La$, against $t=8\La+|H|^2+|\omega|^2$.
+
+\emph{$\rk A=2$.} Let $K=\ker A$, $\dim K=2$. By (\ref{jac}) $NK=0$, so $\Ric(Z,Z)=\half|N^TZ|^2\ge0$ for $Z\in K$ by (\ref{R1}), and $N^T\varphi\in K^\perp$. Choose a unit $Z\in K$ with $Z\perp\varphi$. If $d_\alpha\in K^\perp$ for all contributing sets, (\ref{BZ}) gives $\Ric(Z,Z)\le-3\La$, a contradiction.
+In part (a) there is at most one 7-brane set, and $\pm t_dd=N^T\varphi\in K^\perp$. In part (b), closure of $d_\alpha\wedge e^5$ means $d_\alpha\wedge A=0$, so $d_\alpha\in K^\perp$. \qed
+
+\medskip
+Without the closure hypothesis, the IIB case with two or more 7-brane sets is not decided by this argument.
+
+\section{The closure hypothesis cannot be dropped}\label{example}
+\begin{proposition}\label{formal} The smeared equations of Section \ref{setting} for $d=5$ in type IIA have a zero with $\La=1$ and the following sources: one O6 set with $t>0$, and two orthogonal D6 sets with $t=-12$ each, whose forms $\vol_\perp$ are not closed separately; only their signed sum is closed.\end{proposition}
+The proof is computer-assisted. Take $\g=\mathbb Rn\ltimes\mathbb R^4$ with $[n,X_i]=B_{ai}Y_a$, $[n,Y_a]=C_{ia}X_i$. The O6 set lies along $Y_1,Y_2$, and the D6 sets are transverse to $(n\pm X_2)/\sqrt2,\,Y_1,\,Y_2$. The fluxes are $F_0$, $F_2=f_{ia}X_i\wedge Y_a$, $F_4=g\,X_1X_2Y_1Y_2$ and $H=n\wedge(h\,X_1X_2+k\,Y_1Y_2)$.
+In this ansatz all equations are rational linear combinations of 15 independent polynomials in 18 unknowns; one unknown stands for $12\sqrt2$. We add the condition that $\mathrm{ad}_n$, whose eigenvalues are $\pm i\omega_1,\pm i\omega_2$, has frequency ratio $18$. An interval Newton (Krawczyk) test in 200-bit ball arithmetic then proves that there is an exact zero within $2^{-40}$ of the point computed by the program \texttt{example\_d5.py}, which rounds to
+\begin{center}\small\begin{tabular}{l}
+$B=\begin{pmatrix}16.493041&-11.969365\\-7.752208&13.521427\end{pmatrix},\quad C=\begin{pmatrix}-13.999508&10.115263\\13.827713&-10.635057\end{pmatrix},\quad f=\begin{pmatrix}1.216797&-0.286084\\0.625684&-1.094864\end{pmatrix}$,\\[3mm]
+$F_0=2.498921,\quad g=-0.465659,\quad h=-0.149863,\quad k=-0.072868,\quad t_{\rm O6}=37.614093 .$\end{tabular}\end{center}
+Since $\omega_2/\omega_1=18$, $\exp(\tfrac{2\pi}{\omega_1}\mathrm{ad}_n)=1$ and the group has a cocompact lattice, compatible with the O6 involution.
+
+This point should \emph{not} be read as a de Sitter solution in five dimensions.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{No branes lie along the D6 planes.} For each D6 set $|d\,\vol_\perp|=11.7$. The commutator of the two wrapped directions has a component of length $12.9$ outside the plane they span. So the plane field is not integrable, and no surface is tangent to it. The two ``sets'' describe a stress and a charge that no family of D6-branes along these planes produces.
+\item \emph{It is unstable.} The $d$-dimensional potential, as a function of the nine metric moduli allowed by the O6 projection and of the dilaton, has a negative second variation in one direction, so there is a tachyon.
+\item \emph{There is no classical control.} At this point, with eight O6-planes, the largest number this geometry allows, and at least one quantum of $F_0$, the area of the torus along $X_1,X_2$ is at most $9.2\,\alpha'$, i.e.\ a radius of about half a string length. We did not scan the rest of the family of zeros to which this point belongs.
+\end{itemize}
+What the proposition does show is that the smeared equations alone do not imply Theorem \ref{five}(b): the closure condition is used and is needed. It is worth checking this condition whenever several smeared sets without O-planes appear. As a computed fact, sets 3 and 4 of the point $s_{66}^+1$ published in \cite{chart} have the same property: with the five digits given there, each has $|d\,\vol_\perp|=0.386$, while a signed sum of the two forms is closed.
+For the point $s_{6666}^+1$ of the same paper all four forms are closed. We make no further claim about these points.
+
+\section{Computer calculations}
+The equations were programmed twice, without shared code. Program A uses the ten-dimensional equations and exterior algebra. Program B takes the first variation of the $d$-dimensional potential with explicit tensors. The two agree on random data that do not solve the equations, for $d=4,5,6$ and with all internal fluxes switched on.
+Both are also satisfied by known solutions: to the digits given, by three $dS_4$ points and one $AdS_4$ point published in \cite{chart}, and to machine precision by the nearly K\"ahler $AdS_4$ solution of massive IIA supergravity on $SU(2)\times SU(2)$ \cite{BC,LT}.
+The three $dS_4$ points have $F_5=F_6=0$. The $AdS_4$ point of \cite{chart} has $F_5\ne0$, and the equations fail when the sign of $F_5$ is reversed. The nearly K\"ahler solution has $H$, $F_0$, $F_2$, $F_4$ and $F_6$ all non-zero, and of the eight sign choices for $H$, $F_4$, $F_6$ only one solves the equations.
+
+The polynomial identities used above were verified in exact rational arithmetic with the equations of either program. These are the Jacobi systems, (\ref{L1})--(\ref{p5}), (\ref{R0}), the contracted Einstein and flux equations of the proofs, (\ref{final}), (\ref{UW}), (\ref{tr}), the identities in Lemmas \ref{l3} and \ref{l4}, and the statement on linear combinations in Lemma \ref{l2}.
+The case distinctions, the parity arguments and the inequalities were done by hand and are given in full above. The programs are in the folder \texttt{programs} of \url{https://github.com/arhancanli/quantavane-classical-de-sitter}.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{MN} J.~Maldacena and C.~Nu\~nez, \emph{Supergravity description of field theories on curved manifolds and a no go theorem}, Int.\ J.\ Mod.\ Phys.\ A 16 (2001) 822, \href{https://arxiv.org/abs/hep-th/0007018}{hep-th/0007018}.
+\bibitem{review} D.~Andriot, \emph{Dark energy from string theory: an introductory review}, \href{https://arxiv.org/abs/2603.25797}{arXiv:2603.25797}.
+\bibitem{AB} D.~Andriot and J.~Bl{\aa}b\"ack, \emph{Refining the boundaries of the classical de Sitter landscape}, JHEP 03 (2017) 102, \href{https://arxiv.org/abs/1609.00385}{arXiv:1609.00385}.
+\bibitem{open} D.~Andriot, \emph{Open problems on classical de Sitter solutions}, Fortsch.\ Phys.\ 67 (2019) 1900026, \href{https://arxiv.org/abs/1902.10093}{arXiv:1902.10093}.
+\bibitem{newc} D.~Andriot, \emph{New constraints on classical de Sitter: flirting with the swampland}, Fortsch.\ Phys.\ 67 (2019) 1800103, \href{https://arxiv.org/abs/1807.09698}{arXiv:1807.09698}.
+\bibitem{chart} D.~Andriot, L.~Horer and P.~Marconnet, \emph{Charting the landscape of (anti-) de Sitter and Minkowski solutions of 10d supergravities}, JHEP 06 (2022) 131, \href{https://arxiv.org/abs/2201.04152}{arXiv:2201.04152}.
+\bibitem{AMW} D.~Andriot, P.~Marconnet and T.~Wrase, \emph{New de Sitter solutions of 10d type IIB supergravity}, \href{https://arxiv.org/abs/2005.12930}{arXiv:2005.12930}.
+\bibitem{VR} T.~Van Riet, \emph{On classical de Sitter solutions in higher dimensions}, Class.\ Quant.\ Grav.\ 29 (2012) 055001, \href{https://arxiv.org/abs/1111.3154}{arXiv:1111.3154}.
+\bibitem{AH} D.~Andriot and L.~Horer, \emph{(Quasi-) de Sitter solutions across dimensions and the TCC bound}, JHEP 01 (2023) 020, \href{https://arxiv.org/abs/2208.14462}{arXiv:2208.14462}.
+\bibitem{DFN} G.~Dibitetto, J.~J.~Fern\'andez-Melgarejo and M.~Nozawa, \emph{6D (1,1) gauged supergravities from orientifold compactifications}, JHEP 05 (2020) 015, \href{https://arxiv.org/abs/1912.04142}{arXiv:1912.04142}.
+\bibitem{BC} K.~Behrndt and M.~Cveti\v{c}, \emph{General $\mathcal N=1$ supersymmetric flux vacua of (massive) type IIA string theory}, Phys.\ Rev.\ Lett.\ 95 (2005) 021601, \href{https://arxiv.org/abs/hep-th/0403049}{hep-th/0403049}.
+\bibitem{LT} D.~L\"ust and D.~Tsimpis, \emph{Supersymmetric $AdS_4$ compactifications of IIA supergravity}, JHEP 02 (2005) 027, \href{https://arxiv.org/abs/hep-th/0412250}{hep-th/0412250}.
+\end{thebibliography}
+\end{document}
