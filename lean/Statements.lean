@@ -26,3 +26,5 @@ import QGdSOsixMore
 #print axioms QGdS.no_deSitter_d_ge_six
 #print axioms QGdS.minkowski_O4
 #print axioms QGdS.minkowski_O6_d5
+#check @QGdS.osix_not_pos
+#print axioms QGdS.osix_not_pos

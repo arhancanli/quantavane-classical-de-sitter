@@ -1,6 +1,6 @@
 # No classical de Sitter solution from one set of O4-, O5- or O6-planes, up to three cases
 
-**Arhan Canli** (Quantavane). Preprint, version 1.5, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.6, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Can string theory give a universe that expands in an accelerated way, as ours does, already at the classical level? Andriot conjectured in 2019
 ([arXiv 1902.10093](https://arxiv.org/abs/1902.10093), Conjecture 1) that the simplest set-ups, with one family of parallel orientifold planes and D-branes, never do. The open cases were p = 4, 5, 6.
@@ -20,18 +20,18 @@ anywhere, it has a tachyon, and it is not in the classical regime. It only shows
 **Two source sets.** The related conjecture for two intersecting source sets is treated in [quantavane-two-source-de-sitter](https://github.com/arhancanli/quantavane-two-source-de-sitter). There de Sitter solutions of the smeared equations do exist, one of them on a six-torus with O4-planes and D6-branes.
 
 ## Checked by Lean
-All theorems of the paper except the Z2 x Z2 certificate are proved in Lean 4 with Mathlib, with nothing assumed and only the three standard axioms (folder `lean`; [public build](https://github.com/arhancanli/quantavane-classical-de-sitter/actions/workflows/lean.yml)):
+All theorems of the paper except the Z2 x Z2 theorem are proved in Lean 4 with Mathlib, with nothing assumed and only the three standard axioms (folder `lean`; [public build](https://github.com/arhancanli/quantavane-classical-de-sitter/actions/workflows/lean.yml)):
 
 | Statement | Lean name |
 |---|---|
 | four dimensions, one set of O4/D4 (p = 4) | `QGdS.no_deSitter_O4` |
 | four dimensions, one set of O5/D5 (p = 5) | `QGdS.no_deSitter_O5` |
-| four dimensions, one set of O6/D6 (p = 6): a de Sitter solution needs a nondegenerate Killing form, with 0, 3 or 4 plus signs, and F6 = 0; so the algebra is semisimple | `QGdS.osix`, `QGdS.osix_normal_form`, `QGdS.osix_signature`, `QGdS.osix_F6` |
+| four dimensions, one set of O6/D6 (p = 6): a de Sitter solution needs a nondegenerate Killing form, with 0, 3 or 4 plus signs, and F6 = 0; so the algebra is semisimple | `QGdS.osix`, `QGdS.osix_normal_form`, `QGdS.osix_signature`, `QGdS.osix_F6`, `QGdS.osix_not_pos` |
 | five dimensions | `QGdS.no_deSitter_d5` |
 | six or more dimensions, any orthogonal source sets | `QGdS.no_deSitter_d_ge_six` |
 | the hypotheses are not contradictory: flat solutions on tori | `QGdS.minkowski_O4`, `QGdS.minkowski_O6_d5` |
 
-Not in Lean: the Z2 x Z2 certificate, which two separately written programs check. What Lean cannot check is whether the definitions say what they should: see `Config`, `Core` and `IsSolution` in `lean/QGdSDef.lean`, which follow Section 2 of the paper.
+Not in Lean: the Z2 x Z2 theorem (the reduction to fourteen equations and the certificate, which two separately written programs check), the step from the Killing form to the names so(4), so(3,1), so(2,2), and the formal zero in five dimensions. What Lean cannot check is whether the definitions say what they should: see `Config`, `Core` and `IsSolution` in `lean/QGdSDef.lean`, which follow Section 2 of the paper.
 
 ## Check it
 The case distinctions are done by hand in the paper. The polynomial identities behind them are checked in exact arithmetic by two programs that share no code. The Z2 x Z2 theorem for p = 6 also needs a certificate that is too long to check by hand; two more programs without shared code check it. Python 3; `pip install numpy python-flint`.

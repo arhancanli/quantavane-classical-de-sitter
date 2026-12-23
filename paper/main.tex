@@ -12,7 +12,7 @@
 \title{\bf No-go theorems for classical de Sitter solutions\\ on group manifolds: one set of O4-, O5- or O6-planes,\\ and higher dimensions}
 \author{Arhan Canli\\ Quantavane\\ \texttt{arhan@quantavane.com}}
 \newcommand{\so}{\mathfrak{so}}\newcommand{\cof}{\mathrm{cof}}
-\date{Preprint, version 1.5, 23 December 2026}
+\date{Preprint, version 1.6, 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -438,13 +438,13 @@ The case distinctions, the parity arguments and the inequalities were done by ha
 
 \section{Formal proof in Lean}\label{lean}
 Theorems \ref{four}, \ref{osix}, \ref{six} and \ref{five} are formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib, with the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only and with nothing assumed. The names, in the name space \texttt{QGdS}, are:
-\texttt{no\_deSitter\_O4} and \texttt{no\_deSitter\_O5} (Theorem \ref{four}, $p=4$ and $p=5$); \texttt{osix}, \texttt{osix\_normal\_form}, \texttt{osix\_signature}, \texttt{osix\_F6} (Theorem \ref{osix}); \texttt{no\_deSitter\_d\_ge\_six} (Theorem \ref{six}); \texttt{no\_deSitter\_d5} (Theorem \ref{five}).
-Theorem \ref{osix} is stated there as follows: the Killing form of a solution with $\La>0$ is nondegenerate and has $0$, $3$ or $4$ plus signs, and $F_6=0$. The identification with $\so(4)$, $\so(3,1)$, $\so(2,2)$ is by the classification of semisimple algebras. In Theorem \ref{five} the hypothesis (a) is replaced by a weaker one: at most two sets of 6-branes and at most one set of 7-branes contribute.
+\texttt{no\_deSitter\_O4} and \texttt{no\_deSitter\_O5} (Theorem \ref{four}, $p=4$ and $p=5$); \texttt{osix}, \texttt{osix\_normal\_form}, \texttt{osix\_signature}, \texttt{osix\_F6}, \texttt{osix\_not\_pos} (Theorem \ref{osix}); \texttt{no\_deSitter\_d\_ge\_six} (Theorem \ref{six}); \texttt{no\_deSitter\_d5} (Theorem \ref{five}).
+Theorem \ref{osix} is stated there as follows: the Killing form of a solution with $\La>0$ is nondegenerate and has $0$, $3$ or $4$ plus signs, and $F_6=0$. The identification with $\so(4)$, $\so(3,1)$, $\so(2,2)$ is by the classification of semisimple algebras. \texttt{osix\_not\_pos} excludes $q_1,q_2,q_3>0$ in the normal form; so for three plus signs the directions along the O6-planes form $\mathfrak{sl}(2,\mathbb R)$, again by the classification. In Theorem \ref{five} the hypothesis (a) is replaced by a weaker one: at most two sets of 6-branes and at most one set of 7-branes contribute.
 
 Some proofs in Lean are shorter than ours. For $\det Q=0$ all ranks of $Q$ are treated at once, in a basis in which $Q$ is diagonal, and the step $[\g_1,\g_1]=\g_0$ needs no classification of three-dimensional algebras. For $p=5$ the T-dual data are shown to satisfy the equations of the case $p=4$.
 
 The definitions follow Section \ref{setting}. That the hypotheses are not contradictory is also proved: there are solutions with $\La=0$ on tori (\texttt{minkowski\_O4}, \texttt{minkowski\_O6\_d5}), and with the same definitions there are solutions with $\La>0$ and two source sets \cite{two}.
-Theorem \ref{diag} is not in Lean. It rests on the certificate of Section \ref{secdiag}. The files and a public log of a build from the sources, with a replay through Lean's kernel, are in the repository.
+Theorem \ref{diag} is not in Lean; it rests on the reduction and the certificate of Section \ref{secdiag}. Proposition \ref{formal} is not in Lean either, nor Proposition \ref{o6sing} for $\La<0$. The files and a public log of a build from the sources, with a replay through Lean's kernel, are in the repository.
 
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
