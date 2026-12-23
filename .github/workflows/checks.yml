@@ -32,3 +32,22 @@ jobs:
           cd programs
           python ${{ matrix.cmd }} | tee out.txt
           tail -1 out.txt | grep -q '${{ matrix.last }}'
+  transverse:
+    name: spaces homogeneous transverse to the sources (Section 13)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Set A, formulas of the paper at random rational points, with controls
+        working-directory: programs/transverse/set_a
+        run: |
+          for f in p4 p5 p6 consequences; do ../run_and_check.sh python3 $f.py; done
+      - name: Set B, structure equations with letters, with controls
+        working-directory: programs/transverse/set_b
+        run: |
+          for f in p4 p5 p6 k3; do ../run_and_check.sh python3 $f.py; done
