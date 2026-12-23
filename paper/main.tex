@@ -12,7 +12,7 @@
 \title{\bf No-go theorems for classical de Sitter solutions\\ on group manifolds: one set of O4-, O5- or O6-planes,\\ and higher dimensions}
 \author{Arhan Canli\\ Quantavane\\ \texttt{arhan@quantavane.com}}
 \newcommand{\so}{\mathfrak{so}}\newcommand{\cof}{\mathrm{cof}}
-\date{Preprint, version 1.4, 23 December 2026}
+\date{Preprint, version 1.5, 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -20,7 +20,7 @@ We study de Sitter solutions of type IIA and IIB supergravity on $dS_d\times M_{
 In $d=4$ Andriot conjectured that there is no solution with parallel sources, that is, with one set of O$p$-planes and D$p$-branes. The open cases were $p=4,5,6$. We prove the conjecture in this ansatz for $p=4$ and $p=5$. For $p=6$ we prove it for all Lie algebras except $\so(4)$, $\so(3,1)$ and $\so(2,2)$. For these three we exclude, with a computer-assisted proof, all solutions whose brackets, metric and fluxes are invariant under the orbifold group $\mathbb Z_2\times\mathbb Z_2$; the general case stays open.
 We also prove that there is no solution with $d\ge6$ for any source sets along the directions of one orthonormal frame, supersymmetric or not. For $d=5$ we exclude the supersymmetric source configurations left open by Andriot and Horer, and all orthogonal source sets for which the current of each set is closed.
 The proofs combine the Einstein equations along well-chosen directions with the Jacobi identity and a few flux equations; the case $p=5$ also uses T-duality to $p=4$. The polynomial identities behind them were checked in exact arithmetic with two separate programs. The computer-assisted part is an exact sum-of-squares certificate, also checked with two independent programs.
-A formal zero of the smeared equations in $d=5$, which is not a physical solution, shows that the closure hypothesis cannot be dropped. For general compact manifolds and non-constant fluxes the questions stay open.
+A formal zero of the smeared equations in $d=5$, which is not a physical solution, shows that the closure hypothesis cannot be dropped. For general compact manifolds and non-constant fluxes the questions stay open. All theorems except the one on this symmetric case are also proved in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -33,7 +33,7 @@ Then the equations become polynomial equations for finitely many numbers, and ex
 \medskip\noindent\textbf{Conjecture 1 of \cite{open}.} ``There is no classical de Sitter solution with parallel sources.''\medskip
 
 \noindent Parallel sources means one set of O$p$/D$p$ with a single $p$. Earlier no-go theorems, in particular those of Andriot and Bl{\aa}b\"ack \cite{AB}, exclude $p=3,7,8$ and strongly constrain $p=4,5,6$; for these three values de Sitter had been excluded only outside a window for one ratio of structure constants \cite{newc,open}.
-A numerical search for solutions with O5-planes found none with a single set \cite{AMW}. A related conjecture says that two intersecting sets are not enough either \cite{chart}. The review \cite{review} of March 2026 lists both conjectures as unproven and reports that an attempt to decide them by linearisation did not reach a conclusion. The conjecture for two sets turns out to be false for the smeared equations if compact quotients of $\mathrm{SL}(2,\mathbb R)\times\mathrm{SL}(2,\mathbb R)$ are admitted \cite{two}. The solutions there have two source sets, so they do not affect Conjecture 1 or the theorems of this paper.
+A numerical search for solutions with O5-planes found none with a single set \cite{AMW}. A related conjecture says that two intersecting sets are not enough either \cite{chart}. The review \cite{review} of March 2026 lists both conjectures as unproven and reports that an attempt to decide them by linearisation did not reach a conclusion. The conjecture for two sets turns out to be false for the smeared equations: there is a solution on a six-torus with one set of O4-planes and one set of D6-branes, and there are others \cite{two}. They have two source sets, so they do not affect Conjecture 1 or the theorems of this paper.
 
 For $d\ge5$, Van Riet \cite{VR} and Andriot and Horer \cite{AH} derived strong restrictions. Andriot and Horer excluded $d\ge8$, $d=7$ in type IIB, and $d=7$ in type IIA for supersymmetric source configurations. For such configurations they reduced $d=6$ and $d=5$ to the few configurations of their Tables 1, 2 and 3. They expected no solution there but had no proof.
 
@@ -436,11 +436,15 @@ For Theorem \ref{osix} they are the Jacobi identities of (\ref{o6alg}), the Bian
 For Theorem \ref{diag} the program \texttt{check\_p6\_diag.py} computes all equations for diagonal data as polynomials, with the equations of either program, and shows that they span the same space as the $14$ equations (\ref{z1})--(\ref{z4}). It also checks the formulas in the proof of Lemma \ref{o6align} at random rational data. The certificate of Lemma \ref{o6cert} is checked by \texttt{verify\_p6\_diag\_1.py} and \texttt{verify\_p6\_diag\_2.py}. It is too long to be checked by hand, so Theorem \ref{diag} is the only theorem of this paper whose proof depends on a computer calculation.
 The case distinctions, the parity arguments and the inequalities were done by hand and are given in full above. The programs are in the folder \texttt{programs} of \url{https://github.com/arhancanli/quantavane-classical-de-sitter}.
 
-\section{Parts checked in Lean}\label{lean}
-Four parts are formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib, with the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only and with nothing assumed: the case $p=4$ of Theorem \ref{four} (\texttt{QGdS.no\_deSitter\_O4}); Theorem \ref{osix} (\texttt{QGdS.osix}, \texttt{osix\_normal\_form}, \texttt{osix\_signature}, \texttt{osix\_F6});
-Theorem \ref{six} (\texttt{QGdS.no\_deSitter\_d\_ge\_six}); and the type IIB part of Theorem \ref{five} (\texttt{QGdS.no\_deSitter\_d5\_IIB}). Theorem \ref{osix} is stated there as follows: the Killing form of a solution with $\La>0$ is nondegenerate and has $0$, $3$ or $4$ plus signs, and $F_6=0$. The identification with $\so(4)$, $\so(3,1)$, $\so(2,2)$ is by the classification of semisimple algebras.
-The proof for $\det Q=0$ in Lean treats all ranks of $Q$ at once, in a basis in which $Q$ is diagonal. The definitions follow Section \ref{setting}. That they are not contradictory is also proved: there is a solution with $\La=0$ on the torus with one set of O4-planes (\texttt{QGdS.minkowski\_O4}), and in \cite{two} a solution with $\La>0$ and two source sets.
-Not in Lean: the case $p=5$, the type IIA part of $d=5$, and Theorem \ref{diag}. The files and a public log of a build from the sources, with a replay through Lean's kernel, are in the repository.
+\section{Formal proof in Lean}\label{lean}
+Theorems \ref{four}, \ref{osix}, \ref{six} and \ref{five} are formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib, with the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only and with nothing assumed. The names, in the name space \texttt{QGdS}, are:
+\texttt{no\_deSitter\_O4} and \texttt{no\_deSitter\_O5} (Theorem \ref{four}, $p=4$ and $p=5$); \texttt{osix}, \texttt{osix\_normal\_form}, \texttt{osix\_signature}, \texttt{osix\_F6} (Theorem \ref{osix}); \texttt{no\_deSitter\_d\_ge\_six} (Theorem \ref{six}); \texttt{no\_deSitter\_d5} (Theorem \ref{five}).
+Theorem \ref{osix} is stated there as follows: the Killing form of a solution with $\La>0$ is nondegenerate and has $0$, $3$ or $4$ plus signs, and $F_6=0$. The identification with $\so(4)$, $\so(3,1)$, $\so(2,2)$ is by the classification of semisimple algebras. In Theorem \ref{five} the hypothesis (a) is replaced by a weaker one: at most two sets of 6-branes and at most one set of 7-branes contribute.
+
+Some proofs in Lean are shorter than ours. For $\det Q=0$ all ranks of $Q$ are treated at once, in a basis in which $Q$ is diagonal, and the step $[\g_1,\g_1]=\g_0$ needs no classification of three-dimensional algebras. For $p=5$ the T-dual data are shown to satisfy the equations of the case $p=4$.
+
+The definitions follow Section \ref{setting}. That the hypotheses are not contradictory is also proved: there are solutions with $\La=0$ on tori (\texttt{minkowski\_O4}, \texttt{minkowski\_O6\_d5}), and with the same definitions there are solutions with $\La>0$ and two source sets \cite{two}.
+Theorem \ref{diag} is not in Lean. It rests on the certificate of Section \ref{secdiag}. The files and a public log of a build from the sources, with a replay through Lean's kernel, are in the repository.
 
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
@@ -452,7 +456,7 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{open} D.~Andriot, \emph{Open problems on classical de Sitter solutions}, Fortsch.\ Phys.\ 67 (2019) 1900026, \href{https://arxiv.org/abs/1902.10093}{arXiv:1902.10093}.
 \bibitem{newc} D.~Andriot, \emph{New constraints on classical de Sitter: flirting with the swampland}, Fortsch.\ Phys.\ 67 (2019) 1800103, \href{https://arxiv.org/abs/1807.09698}{arXiv:1807.09698}.
 \bibitem{chart} D.~Andriot, L.~Horer and P.~Marconnet, \emph{Charting the landscape of (anti-) de Sitter and Minkowski solutions of 10d supergravities}, JHEP 06 (2022) 131, \href{https://arxiv.org/abs/2201.04152}{arXiv:2201.04152}.
-\bibitem{two} A.~Canli, \emph{De Sitter solutions of the smeared type II equations with two intersecting sets of orientifold planes}, preprint, version 1.0 (2026), \url{https://github.com/arhancanli/quantavane-two-source-de-sitter}.
+\bibitem{two} A.~Canli, \emph{De Sitter solutions of the smeared type II equations with two intersecting source sets}, preprint, version 2.1 (2026), \url{https://github.com/arhancanli/quantavane-two-source-de-sitter}.
 \bibitem{AMW} D.~Andriot, P.~Marconnet and T.~Wrase, \emph{New de Sitter solutions of 10d type IIB supergravity}, \href{https://arxiv.org/abs/2005.12930}{arXiv:2005.12930}.
 \bibitem{VR} T.~Van Riet, \emph{On classical de Sitter solutions in higher dimensions}, Class.\ Quant.\ Grav.\ 29 (2012) 055001, \href{https://arxiv.org/abs/1111.3154}{arXiv:1111.3154}.
 \bibitem{AH} D.~Andriot and L.~Horer, \emph{(Quasi-) de Sitter solutions across dimensions and the TCC bound}, JHEP 01 (2023) 020, \href{https://arxiv.org/abs/2208.14462}{arXiv:2208.14462}.
