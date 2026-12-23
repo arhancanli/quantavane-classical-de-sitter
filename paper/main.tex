@@ -5,22 +5,43 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{maintheorem}{Main Theorem}
+\newcommand{\dd}{\mathsf d}
 \theoremstyle{remark}\newtheorem*{remark}{Remark}
 \newcommand{\La}{\Lambda}\newcommand{\Ric}{\mathrm{Ric}}\newcommand{\half}{\tfrac12}\newcommand{\g}{\mathfrak g}
-\newcommand{\tr}{\mathrm{tr}}\newcommand{\vol}{\mathrm{vol}}\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\vol}{\mathrm{vol}}\newcommand{\rk}{\mathrm{rk}}
 \newcommand{\class}{on group manifolds with constant fluxes and smeared sources}
-\title{\bf No-go theorems for classical de Sitter solutions\\ on group manifolds: one set of O4-, O5- or O6-planes,\\ and higher dimensions}
+\title{\bf There are no classical de Sitter solutions\\ with parallel sources on group manifolds\\ with constant fluxes,\\ and no-go theorems in higher dimensions}
 \author{Arhan Canli\\ Quantavane\\ \texttt{arhan@quantavane.com}}
-\newcommand{\so}{\mathfrak{so}}\newcommand{\cof}{\mathrm{cof}}
-\date{Preprint, version 1.6, 23 December 2026}
+\newcommand{\so}{\mathfrak{so}}\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\versiondate}{23 December 2026}
+\date{Preprint, version 2.0, \versiondate}
+% Numbers of boxes and times of the workflow "One set of O6-planes".
+\usepackage{xcolor}
+\makeatletter
+\newcommand{\CertRun}[1]{\@ifundefined{CertRun@#1}{\textcolor{red}{\textbf{[run: #1]}}}{\csname CertRun@#1\endcsname}}
+\newcommand{\SetCertRun}[2]{\@namedef{CertRun@#1}{#2}}
+\makeatother
+\SetCertRun{P1}{$524$}        % first program, region P
+\SetCertRun{P2}{$536$}          % second program, region P
+\SetCertRun{M11}{$2028$}         % first program, region M1 (sum of the parts)
+\SetCertRun{M12}{$2002$}         % second program, region M1
+\SetCertRun{M21}{$2952$}         % first program, region M2
+\SetCertRun{M22}{$2844$}         % second program, region M2
+\SetCertRun{N1}{$950$}          % first program, region N
+\SetCertRun{N2}{$970$}          % second program, region N
+\SetCertRun{time1}{about two and a half minutes} % first program, all regions together
+\SetCertRun{time2}{about $14$ minutes} % second program, all regions together
+% ===== END =====
 \begin{document}
 \maketitle
 \begin{abstract}
 We study de Sitter solutions of type IIA and IIB supergravity on $dS_d\times M_{10-d}$, always \class{} (O$p$-planes and D$p$-branes), with constant dilaton and no warp factor.
-In $d=4$ Andriot conjectured that there is no solution with parallel sources, that is, with one set of O$p$-planes and D$p$-branes. The open cases were $p=4,5,6$. We prove the conjecture in this ansatz for $p=4$ and $p=5$. For $p=6$ we prove it for all Lie algebras except $\so(4)$, $\so(3,1)$ and $\so(2,2)$. For these three we exclude, with a computer-assisted proof, all solutions whose brackets, metric and fluxes are invariant under the orbifold group $\mathbb Z_2\times\mathbb Z_2$; the general case stays open.
+In $d=4$ Andriot conjectured in 2019 that there is no solution with parallel sources, that is, with one set of O$p$-planes and D$p$-branes. The open cases were $p=4,5,6$. We prove the conjecture in this ansatz, which is the one its author had in mind for a proof: for every $p$, every Lie algebra, every left-invariant metric and all constant fluxes.
+For $p=4$ and $p=5$ the proof is by hand. For $p=6$ a proof by hand leaves the algebras $\so(4)$, $\so(3,1)$ and $\so(2,2)$. There an exact weighted sum of three combinations of the Einstein and flux equations reduces the problem to one inequality that contains neither the brackets nor the flux $H$, and this inequality to signs of polynomials in four variables. These signs, and an exact sum-of-squares certificate for a symmetric case, are checked by computer, each with two separate programs.
 We also prove that there is no solution with $d\ge6$ for any source sets along the directions of one orthonormal frame, supersymmetric or not. For $d=5$ we exclude the supersymmetric source configurations left open by Andriot and Horer, and all orthogonal source sets for which the current of each set is closed.
-The proofs combine the Einstein equations along well-chosen directions with the Jacobi identity and a few flux equations; the case $p=5$ also uses T-duality to $p=4$. The polynomial identities behind them were checked in exact arithmetic with two separate programs. The computer-assisted part is an exact sum-of-squares certificate, also checked with two independent programs.
-A formal zero of the smeared equations in $d=5$, which is not a physical solution, shows that the closure hypothesis cannot be dropped. For general compact manifolds and non-constant fluxes the questions stay open. All theorems except the one on this symmetric case are also proved in Lean~4.
+A formal zero of the smeared equations in $d=5$, which is not a physical solution, shows that the closure hypothesis cannot be dropped. For general compact manifolds, fluxes that vary, localised sources, warping and a varying dilaton the questions stay open. The theorems for $p=4$, $p=5$ and $d\ge5$, and the reduction to the three algebras for $p=6$, are also proved in Lean~4; the computer-assisted part is not.
 \end{abstract}
 
 \section{Introduction}
@@ -32,17 +53,21 @@ Then the equations become polynomial equations for finitely many numbers, and ex
 
 \medskip\noindent\textbf{Conjecture 1 of \cite{open}.} ``There is no classical de Sitter solution with parallel sources.''\medskip
 
-\noindent Parallel sources means one set of O$p$/D$p$ with a single $p$. Earlier no-go theorems, in particular those of Andriot and Bl{\aa}b\"ack \cite{AB}, exclude $p=3,7,8$ and strongly constrain $p=4,5,6$; for these three values de Sitter had been excluded only outside a window for one ratio of structure constants \cite{newc,open}.
-A numerical search for solutions with O5-planes found none with a single set \cite{AMW}. A related conjecture says that two intersecting sets are not enough either \cite{chart}. The review \cite{review} of March 2026 lists both conjectures as unproven and reports that an attempt to decide them by linearisation did not reach a conclusion. The conjecture for two sets turns out to be false for the smeared equations: there is a solution on a six-torus with one set of O4-planes and one set of D6-branes, and there are others \cite{two}. They have two source sets, so they do not affect Conjecture 1 or the theorems of this paper.
+\noindent Parallel sources means one set of O$p$/D$p$ with a single $p$. Earlier no-go theorems, in particular those of Andriot and Bl{\aa}b\"ack \cite{AB}, exclude $p=3,7,8$ and strongly constrain $p=4,5,6$; for these three values de Sitter had been excluded only outside a window for one ratio of structure constants \cite{newc,open}. In \cite{newc} semisimple algebras are excluded in a basis in which the structure constants are fully antisymmetric; this fixes the metric up to one scale for each simple factor, and the other metrics were left open. For nilpotent algebras the ratio is zero in every basis, so nilmanifolds were excluded before, for every $p$ \cite[Section 2.2.1]{review}.
+A numerical search for solutions with O5-planes found none with a single set \cite{AMW}. A related conjecture says that two intersecting sets are not enough either \cite{chart}. The review \cite{review} of March 2026 lists both conjectures as unproven and reports that an attempt to decide them by linearisation did not reach a conclusion. The conjecture for two sets turns out to be false for the smeared equations: there is a solution on a six-torus with one set of O4-planes and one set of D6-branes, and there are others \cite{two}. They have two source sets, so they do not contradict Conjecture 1 or the theorems of this paper.
 
 For $d\ge5$, Van Riet \cite{VR} and Andriot and Horer \cite{AH} derived strong restrictions. Andriot and Horer excluded $d\ge8$, $d=7$ in type IIB, and $d=7$ in type IIA for supersymmetric source configurations. For such configurations they reduced $d=6$ and $d=5$ to the few configurations of their Tables 1, 2 and 3. They expected no solution there but had no proof.
 
 \paragraph{Results.} Every result below is about compactifications \class; the precise setting is given in Section \ref{setting}. $\La$ is defined by $R_{\mu\nu}=\La g_{\mu\nu}$, so de Sitter means $\La>0$.
 We call source sets \emph{orthogonal} if every set lies along directions of one common orthonormal frame, and we write $\vol_{\perp_I}$ for the volume form of the directions transverse to the set $I$.
 
+\begin{maintheorem} Consider type IIA or IIB supergravity on $dS_4\times M$, where $M$ is a compact quotient of a six-dimensional Lie group with a left-invariant metric, with constant fluxes $H$ and $F_q$ in the left-invariant frame, constant dilaton and no warp factor. Let the sources be smeared O$p$-planes and D$p$-branes of a single $p$ along one common set of internal directions, with charge equal to tension, and no other sources. If there are O$p$-planes, the brackets, the metric and the fluxes satisfy the O-plane projection of Section \ref{setting}. Then there is no solution with $\La>0$.\end{maintheorem}
+\noindent This is Conjecture 1 of \cite{open} in the ansatz in which that paper proposes to decide it. It is not the conjecture for general compact manifolds, for fluxes that vary, for localised sources, or with warping or a varying dilaton; there the conjecture stays open.
+The proof for $p=6$ is computer-assisted. The Main Theorem collects Theorem \ref{four} for $p=4,5$, Theorem \ref{osixfull} for $p=6$, and the short arguments of Section \ref{othersec} for the other values of $p$, which were known. Theorems \ref{four} to \ref{diag} have the same numbers as in the earlier versions of this paper; Theorem \ref{osixfull} is new.
+
 \begin{theorem}\label{four} In type II supergravity \class, there is no solution with $d=4$ and $\La>0$ whose sources form one set of O4-planes and D4-branes, or one set of O5-planes and D5-branes. So Conjecture 1 of \cite{open} holds in this ansatz for $p=4$ and $p=5$.\end{theorem}
 \begin{theorem}\label{osix} In type IIA supergravity \class, suppose there is a solution with $d=4$ and $\La>0$ whose sources form one set of O6-planes and D6-branes. Then the Lie algebra of the group is $\so(4)$, $\so(3,1)$ or $\so(2,2)$. In the second case the directions along the O6-planes form the subalgebra $\mathfrak{sl}(2,\mathbb R)$. In all three cases $F_6=0$.\end{theorem}
-\noindent So Conjecture 1 holds in this ansatz for $p=6$ whenever the algebra is not semisimple, in particular for all nilpotent and solvable algebras. For the three algebras of the theorem it stays open in general; Theorem \ref{diag} below settles a symmetric case.
+\noindent So Conjecture 1 holds in this ansatz for $p=6$ whenever the algebra is not semisimple, in particular for all solvable algebras; for nilpotent ones this was known \cite{review}. This part is proved by hand and in Lean. The three algebras of the theorem are treated in Theorems \ref{diag} and \ref{osixfull}.
 \begin{theorem}\label{six} In type II supergravity \class, there is no solution with $d\ge6$ and $\La>0$ for any orthogonal source sets, supersymmetric or not.\end{theorem}
 \begin{theorem}\label{five} In type II supergravity \class, there is no solution with $d=5$ and $\La>0$ in each of the following cases.
 \begin{itemize}\setlength{\itemsep}{0pt}
@@ -51,17 +76,19 @@ We call source sets \emph{orthogonal} if every set lies along directions of one 
 \end{itemize}\end{theorem}
 \noindent Condition (b) says that the smeared current of each set is conserved on its own. This holds for a smeared family of closed branes.
 
-\noindent The last theorem treats a symmetric case of what Theorem \ref{osix} leaves open. Let $e_1,\dots,e_6$ be an orthonormal frame with $e_1,e_2,e_3$ transverse to the O6-planes and $e_4,e_5,e_6$ along them. The sign changes $(s_1,s_2,s_3,s_1,s_2,s_3)$ of this frame, with $s_i=\pm1$ and $s_1s_2s_3=1$, form the group $\mathbb Z_2\times\mathbb Z_2$ that is used in toroidal orbifolds.
+\noindent The next theorem treats a symmetric case of what Theorem \ref{osix} leaves open. It is used in the proof of the last theorem. Let $e_1,\dots,e_6$ be an orthonormal frame with $e_1,e_2,e_3$ transverse to the O6-planes and $e_4,e_5,e_6$ along them. The sign changes $(s_1,s_2,s_3,s_1,s_2,s_3)$ of this frame, with $s_i=\pm1$ and $s_1s_2s_3=1$, form the group $\mathbb Z_2\times\mathbb Z_2$ that is used in toroidal orbifolds.
 \begin{theorem}\label{diag} In type IIA supergravity \class, there is no solution with $d=4$ and $\La>0$ whose sources form one set of O6-planes and D6-branes and which is invariant (brackets, metric and fluxes) under the orbifold group $\mathbb Z_2\times\mathbb Z_2$ of such a frame.\end{theorem}
 \noindent The proof, in Section \ref{secdiag}, is computer-assisted: it uses an exact sum-of-squares certificate, which was checked with two independent programs. It also uses Theorem \ref{osix}. Every metric is invariant under the sign changes of its own orthonormal frame; the condition is that the brackets and the fluxes are invariant too.
 On the three algebras of Theorem \ref{osix} this means that the principal axes of the metric are aligned with the axes of the algebra and that $F_4=0$ (Lemma \ref{o6align}). The lengths of the axes are arbitrary.
+\begin{theorem}\label{osixfull} In type IIA supergravity \class, there is no solution with $d=4$ and $\La>0$ whose sources form one set of O6-planes and D6-branes.\end{theorem}
+\noindent By Theorem \ref{osix} only the algebras $\so(4)$, $\so(3,1)$ and $\so(2,2)$ have to be excluded. The proof, in Section \ref{secfull}, holds for all metrics and all constant fluxes on them. It uses Theorem \ref{diag} for metrics that share a principal axis with the algebra, and for all others the signs of polynomials in four letters, which two programs certify, with formulas and arithmetic that were written separately. All other steps are done by hand.
 
 \paragraph{What stays open.} Andriot and Horer did not restrict themselves to group manifolds or constant fluxes \cite[Section 2.1]{AH}. Their general question, on arbitrary compact manifolds and with fluxes that vary, stays open. Our theorems answer it only \class.
 The rows of their tables with O8/D8 are excluded here only in a trivial way: a constant $F_0$ forces every 8-brane contribution to vanish. Solutions with O8-planes in the sense of \cite{AH} need a non-constant $F_0$, and we say nothing about them.
-Conjecture 1 stays open for $p=6$ on the algebras $\so(4)$, $\so(3,1)$ and $\so(2,2)$, namely for metrics that are not aligned with the algebra and for aligned metrics with $F_4\neq0$. It also stays open for all $p$ outside this ansatz where it was open before. We also do not treat branes at angles to the O-planes, NS5-branes, Kaluza--Klein monopoles, warping or a varying dilaton.
+For $d=4$ and one set of sources the question is settled \class. Outside this ansatz our theorems say nothing about Conjecture 1. There a solution with localised O8-planes, a warp factor and a varying dilaton was proposed in \cite{CDT}; if it is confirmed, the conjecture is false in general \cite{open}. It is disputed in \cite{CJ}. We also do not treat branes at angles to the O-planes, NS5-branes, Kaluza--Klein monopoles, S-folds, warping or a varying dilaton, and the equations are the classical ones, without string or loop corrections.
 
 \paragraph{Relation to earlier work.} For $d=6$ with one set of O6/D6 the outcome was known: Dibitetto, Fern\'andez-Melgarejo and Nozawa \cite{DFN} scanned the corresponding six-dimensional gauged supergravity and found only Minkowski critical points.
-New here are the short proof and the extension to sources that are not mutually supersymmetric. For $d=5$, and for $d=4$ with one set of O4/D4 or O5/D5, we found no earlier proof. For $d=4$ with one set of O6/D6 the vacua with $SO(3)$ symmetry were classified in \cite{DGR}, with no de Sitter point, and the bounds $0<\lambda<1$ of \cite{newc,open} were known; we found no earlier proof of Theorem \ref{osix}. The $SO(3)$-symmetric case of Theorem \ref{diag} is contained in \cite{DGR}.
+New here are the short proof and the extension to sources that are not mutually supersymmetric. For $d=5$, and for $d=4$ with one set of O4/D4 or O5/D5, we found no earlier proof. For $d=4$ with one set of O6/D6 the vacua with $SO(3)$ symmetry were classified in \cite{DGR}, with no de Sitter point, and the bounds $0<\lambda<1$ of \cite{newc,open} were known; we found no earlier proof of Theorem \ref{osix} or Theorem \ref{osixfull}. The $SO(3)$-symmetric case of Theorem \ref{diag} is contained in \cite{DGR}. With one source set the four-dimensional theory is an $\mathcal N=4$ gauged supergravity. Dibitetto, Linares and Roest \cite{DLR} showed that the gauge algebra of such a flux compactification is never semisimple, so that the gaugings for which de Sitter solutions were known do not arise; this does not exclude other de Sitter solutions.
 
 \paragraph{A formal example.} In Section \ref{example} we show that the closure hypothesis in Theorem \ref{five}(b) cannot be dropped. There we give a formal zero of the smeared equations in $d=5$. It is not a de Sitter solution of string theory, for the reasons listed there.
 
@@ -103,6 +130,12 @@ We also use two simple facts.
 \begin{proof}(i) Unimodularity makes $D=\mathrm{ad}_x|_{\mathfrak h}$ traceless, and then $\Ric|_{\mathfrak h}=\half[D,D^T]$. (ii) The left side of (\ref{BI}) has this parity, and the forms $\vol_{\perp_I}$ of different orthogonal sets are linearly independent.
 (iii) $dF_0=\sum\pm t^{(8)}_Ie^{\perp_I}$ and $F_0$ is constant.\end{proof}
 \begin{remark} In (iii) it is enough that the $t^{(8)}_I$ are constant: $F_0$ then has a maximum on the compact manifold $M$, where $dF_0=0$, so all $t^{(8)}_I$ vanish and $F_0$ is constant.\end{remark}
+
+\section{The Main Theorem for $p\neq4,5,6$}\label{othersec}
+Let $d=4$ and let the sources form one set with charge $t$. They fill $dS_4$, so $p\ge3$. Without an O-plane $t\le0$, and (\ref{L1}) gives $4\La=t-\sum|F_q|^2\le0$. So for $\La>0$ an O-plane is present and $t>0$. Insert (\ref{L1}) for $t$ into (\ref{L2}):
+\begin{align*}p=7:&\quad 0=16\La+2|H|^2+2|F_3|^2+4|F_5|^2,\\ p=8:&\quad0=20\La+2|H|^2+2|F_2|^2+4|F_4|^2+6|F_6|^2,\\ p=9:&\quad 0=24\La+2|H|^2+2|F_1|^2+4|F_3|^2+6|F_5|^2 .\end{align*}
+Each excludes $\La>0$. (For $p=9$ also $t=0$ by tadpole cancellation.) For $p=3$ the projection reflects all six internal directions. So the algebra is abelian, $F_1=F_5=0$, and (\ref{L2}) is $|H|=|F_3|$. The Bianchi identity (\ref{BI}) gives $t\le|H||F_3|=|F_3|^2$, so $4\La=t-|F_3|^2\le0$.
+These cases were known, $p=3,7,8$ from \cite{AB}; all four are in \cite[Section 2.2.1]{review}. The cases $p=4,5$ are Theorem \ref{four} and $p=6$ is Theorem \ref{osixfull}. This proves the Main Theorem.
 
 \section{Proof of Theorem \ref{four} for O4-planes}\label{sec4}
 Let $E$ be the unit vector along the O4-planes, so $\g_0=\langle E\rangle$ and $\g_1=\mathbb R^5$. We write $N=N_E$ and $A=A^E$; unimodularity gives $\tr N=0$. (Without an O4-plane, $t\le0$ contradicts (\ref{L1}).) The projection leaves
@@ -266,7 +299,7 @@ where $\mathcal E$ is left minus right side of the Einstein equation with (\ref{
 \subsection{End of the proof}
 We have shown (\ref{o6alg}) with $\det Q\neq0$, $\tr Q<0$ and $F_6=0$. The signature $(+,+,+)$, that is $\so(3,1)$ with compact $\g_0$, is excluded by Lemma \ref{o6neg}, so already by the known condition $\lambda>0$. For the other three the Killing form has signature $(0,6)$, $(3,3)$ and $(4,2)$. \qed
 
-\begin{remark} Dibitetto, Guarino and Roest \cite{DGR} classified all vacua with one set that are invariant under $SO(3)$ and found no de Sitter point. This settles the point of $\so(4)$ where $Q$, $P$ and all fluxes are multiples of the identity. It does not cover squashed $\so(4)$, and it cannot cover $\so(3,1)$ with $\g_0=\mathfrak{sl}(2,\mathbb R)$ or $\so(2,2)$, where $Q$ is indefinite. Theorem \ref{diag} covers a larger symmetric case in all three algebras. Without any symmetry we searched numerically in all three algebras and found no solution, but we have no proof.\end{remark}
+\begin{remark} Dibitetto, Guarino and Roest \cite{DGR} classified all vacua with one set that are invariant under $SO(3)$ and found no de Sitter point. This settles the point of $\so(4)$ where $Q$, $P$ and all fluxes are multiples of the identity. It does not cover squashed $\so(4)$, and it cannot cover $\so(3,1)$ with $\g_0=\mathfrak{sl}(2,\mathbb R)$ or $\so(2,2)$, where $Q$ is indefinite. Theorem \ref{diag} covers a larger symmetric case in all three algebras, and Theorem \ref{osixfull} the general case.\end{remark}
 
 \section{Proof of Theorem \ref{diag}: $\mathbb Z_2\times\mathbb Z_2$ symmetry}\label{secdiag}
 We keep the notation of Section \ref{sec6} and use its results: by Theorem \ref{osix} and its proof, a solution with $\La>0$ has the algebra (\ref{o6alg}) with $\det Q\neq0$, and $F_6=0$, $t>0$, $F_0\neq0$.
@@ -311,19 +344,271 @@ Let the data be diagonal as in (b), with $Q=\mathrm{diag}(q_1,q_2,q_3)$ and $F_4
 Let $z$ be the vector of the $20$ quantities $F_0$, $f_i$, $a_0$, $a_i$, $w_\alpha m_i$ ($\alpha=0,\dots,3$, $i=1,2,3$). We treat $w_0$ as a variable. Let $I$ be the ideal generated by the $14$ equations in the ring of polynomials in $F_0,f_i,a_\alpha,w_\alpha,m_i,\La$ with rational coefficients. The permutations of the three axes, which act on the indices $1,2,3$ of $f,a,w,m$ at the same time, permute the equations. So the average over these six permutations, written $\langle\,\cdot\,\rangle$, maps $I$ to $I$.
 \begin{lemma}\label{o6cert} There are explicit positive definite rational matrices $G_1,\dots,G_{20}$ and vectors $v_1,\dots,v_{20}$ of polynomials in $z$ and $\La$ with integer coefficients such that
 \begin{equation}\La\,|z|^4+\Big\langle\sum_{b\le10}v_b^TG_bv_b+\La\sum_{b>10}v_b^TG_bv_b\Big\rangle\in I .\label{o6sos}\end{equation}\end{lemma}
-\begin{proof}\sloppy The matrices are in the file \texttt{p6\_diag\_certificate.txt} and the vectors in \texttt{p6\_diag\_basis.txt}, in the folder of the programs. The sizes of the $G_b$ are 58, 49, 23, 12, 33, 21, 12, 31, 54, 42 and 9, 2, 9, 17, 9, 11, 7, 5, 1, 6. Two programs without shared code check the statement in exact or rigorous arithmetic.
+\begin{proof}\sloppy The matrices are in the file \texttt{p6\_diag\_certificate.txt} and the vectors in \texttt{p6\_diag\_basis.txt}, in the folder of the programs. The sizes of the $G_b$ are 58, 49, 23, 12, 33, 21, 12, 31, 54, 42 and 9, 2, 9, 17, 9, 11, 7, 5, 1, 6. Two separately written programs check the statement in exact or rigorous arithmetic.
 The first one (\texttt{verify\_p6\_diag\_1.py}) proves positive definiteness by integer elimination with a bound for the rounding, and reduces the polynomial (\ref{o6sos}) to $0$ by subtracting rational multiples of products of a monomial and an equation. The second one (\texttt{verify\_p6\_diag\_2.py}) proves positive definiteness by an $LDL^T$ factorisation in ball arithmetic, computes rational multipliers for $8132$ such products, and expands the resulting identity again from the equations: no term is left.
 In tests both programs rejected certificates in which one entry had been changed.\end{proof}
 \noindent The certificate was found by semidefinite programming and then made rational. How it was found plays no role in the proof.
 \begin{proof}[Proof of Theorem \ref{diag}] An invariant solution gives a real zero of (\ref{z1})--(\ref{z4}) with $\La>0$. Its images under the permutations of the axes are zeros too. At these points the element (\ref{o6sos}) of $I$ vanishes, and all its terms are $\ge0$. So $\La\,|z|^4=0$ and $z=0$. But $F_0$ is an entry of $z$, and $F_0^2\ge6\La>0$. Contradiction.\end{proof}
 \begin{remark} The identity (\ref{o6sos}) does not use $\det Q\neq0$, the sign of $Q$, or $t>0$. These enter only in the reduction to diagonal data with $F_4=F_6=0$. The theorem says nothing about $\La<0$, where solutions exist \cite{DGR}.
-For $\La>0$ two cases stay open: metrics that are tilted against the algebra, $QP\neq PQ$, and aligned metrics, $QP=PQ$, with $F_4\neq0$. Of the nine parameters of $(Q,P)$ up to rotations the aligned metrics have six. So Conjecture 1 of \cite{open} stays open for $p=6$.\end{remark}
+The theorem does not cover metrics that are tilted against the algebra, $QP\neq PQ$, and aligned metrics, $QP=PQ$, with $F_4\neq0$. Of the nine parameters of $(Q,P)$ up to rotations the aligned metrics have six. The general case is the subject of Section \ref{secfull}.\end{remark}
 
 \subsection{O6-planes in four directions}
 The algebras $\so(4)$, $\so(3,1)$ and $\so(2,2)$ do carry de Sitter points in the standard $\mathbb Z_2\times\mathbb Z_2$ orientifold of \cite[Section 5.1]{DHKSVW}, where the brackets, the metric and the fluxes are invariant under $\mathbb Z_2\times\mathbb Z_2$. The products of the orientifold involution with the elements of the orbifold group are again orientifold involutions, so these models have O6-planes in four directions. About orbifolds of this kind it is said in \cite[Section 4.1]{DHKSVW}: ``Any dS critical point we find is then also a dS critical point of the parent $\mathcal N=4$ theory.''
-Theorem \ref{diag} restricts how this sentence can be read. After the projections, smeared sources enter the equations only through the net charge $t_I$ of each direction. If the net charges of the three further directions were all zero, the equations would be those of one set, and a de Sitter point would be an invariant solution with one set. This is impossible. So at every de Sitter point of these $\mathbb Z_2\times\mathbb Z_2$ models at least one of the three further net charges is not zero. Such a charge breaks $\mathcal N=4$ supersymmetry \cite{DGR}. So the parent theory cannot be the $\mathcal N=4$ theory of a single set of O6-planes and D6-branes.
+Our theorems restrict how this sentence can be read. After the projections, smeared sources enter the equations only through the net charge $t_I$ of each direction. If the net charges of the three further directions were all zero, the equations would be those of one set, and a de Sitter point would be an invariant solution with one set. This is impossible by Theorem \ref{diag}, and without the invariance by Theorem \ref{osixfull}. So at every de Sitter point of these $\mathbb Z_2\times\mathbb Z_2$ models at least one of the three further net charges is not zero. Such a charge breaks $\mathcal N=4$ supersymmetry \cite{DGR}. So the parent theory cannot be the $\mathcal N=4$ theory of a single set of O6-planes and D6-branes.
 
 Numerically we find more. On $\so(4)$, with $SO(3)$ symmetry and the same net charge $t'$ in the three further directions, we found eight de Sitter points. All of them have $t'<0$: in the three further directions the D6-branes outweigh the O6-planes. This is a numerical observation and not a proof, and it is not part of the programs that accompany this paper.
+
+\section{Proof of Theorem \ref{osixfull}: O6-planes without symmetry}\label{secfull}
+\subsection{Plan}\label{plan}
+We keep the notation of Section \ref{sec6}. By Theorem \ref{osix} and its proof a solution with $\La>0$ has the algebra (\ref{o6alg}) with $\det Q\neq0$, and $F_6=0$, $t>0$, $F_0\neq0$. The matrix $Q$ describes the algebra, the matrix $P$ the metric on $\g_0$. The proof has five steps.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item For each of the three principal axes of $Q$ there is an exact identity: five terms that cannot be negative, plus one term $T_i$ without a sign, add up to zero (Proposition \ref{axis}). This already excludes $F_4=0$ and every metric that shares an axis with the algebra (Corollary \ref{special}).
+\item In a weighted sum of the three identities the terms $T_i$ combine to a multiple of $|F_4|^2$ and a trilinear rest $E_1$ that vanishes when $F_2$ is ``aligned'' with $P$. The remaining multiple of $|F_4|^2$ is compensated by adding $\rho$ times the trace equation, where $\rho$ is a free number (Lemma \ref{wsum}).
+\item The brackets $Q$ and the flux $H$ enter only through two terms that are not negative if certain conditions hold for three numbers $x_1,x_2,x_3$ made from $P$ (Lemmas \ref{copos} and \ref{hform}).
+\item What is left is one inequality for $F_2$ and $F_4$. It follows from conditions on $2\times2$ matrices whose entries are rational functions of $x_1,x_2,x_3$ (Proposition \ref{crit}).
+\item These conditions are signs of polynomials in four letters $z_0,\dots,z_3\geq0$. They are certified by computer (Lemma \ref{cert}).
+\end{enumerate}
+Steps 1 to 4 and the treatment of the boundary cases (Section \ref{endproof}) are done by hand; only step 5 uses a computer, and step 1 uses Theorem \ref{diag}.
+
+\paragraph{Conventions.} If all structure constants and all fluxes are multiplied by the same number, $\La$, $t$, $P$ and $Q$ are multiplied by its square, and the equations are preserved. They are also preserved by $(F_0,H,F_4)\to-(F_0,H,F_4)$. So we put $F_0=1$. We rotate $e_1,e_2,e_3$ so that $Q=\mathrm{diag}(q_1,q_2,q_3)$; $P$ is then any positive symmetric matrix. $(i,j,k)$ always denotes a cyclic permutation of $(1,2,3)$. We write
+\[b=\phi,\qquad D=\det P,\qquad \Delta_i=P_{jj}P_{kk}-P_{jk}^2,\qquad \beta=|F_2|^2=\tr(bP^{-1}b^T),\qquad f=|F_4| ,\]
+and $|H'|^2=\tr(\mathcal HP\mathcal H^T)/D$, $f^2=\tr(\chi P\chi^T)/D$. By (\ref{o6BI}) $\mathcal H=\tr b\,Q-bQ-Qb^T$ and $h=\tr b-t$.
+
+The $F_4$ equation says that $\tr Y=0$ and that $YQ$ is antisymmetric, where $Y=\chi P/D$; see (\ref{o6F4}). Since $\det Q\ne0$, this means that there is a vector $w$ with
+\begin{equation}\chi P/D=-Q[w],\qquad [w]_{kn}=\varepsilon_{knl}w_l ,\label{wdef}\end{equation}
+and $F_4=0$ if and only if $w=0$. (For an antisymmetric matrix, $M[v]M^T=[(\cof M)v]$.) Put $C=\chi+\cof b$. The matrix $Q\,\cof b+\mathcal Hb^T$ is symmetric for every $b$, so the last condition in (\ref{o6BI}) says that $QC$ is symmetric. By (\ref{wdef}), $\chi$ is orthogonal to all matrices $C'$ with $QC'$ symmetric: $\tr\big(C'(Q[w])^T\big)=-\tr(QC'[w])=0$. So
+\begin{equation}f^2=\min\{\,|\cof b-C|^2:\ QC\text{ symmetric}\,\},\qquad |X|^2:=\tr(XPX^T)/D .\label{minC}\end{equation}
+
+\subsection{Three identities}\label{secaxis}
+Let $\theta_i=q_j^2+q_k^2-6q_jq_k$ and
+\[K=\frac1{2D}\Big(\sum_i\theta_i\Delta_i+(\tr PQ)^2\Big),\qquad \zeta_i=\frac{P_{ii}\Delta_i-D}{D},\qquad N=bP^{-1},\qquad \mathcal Y=\mathcal HP/D .\]
+$K$ is the part of the curvature that is quadratic in $Q$: the scalar curvature of $M$ is $-\half\tr P-2\,\tr Q-K$. Let $\mu_i$ be the value of the quadratic form of the inverse of the $(j,k)$ block of $P$ on $(P_{ij},P_{ik})$. Then $D=\Delta_i(P_{ii}-\mu_i)$, so $\zeta_i=\mu_i/(P_{ii}-\mu_i)\ge0$, and $\zeta_i=0$ if and only if $P_{ij}=P_{ik}=0$.
+\begin{proposition}\label{axis} Every solution satisfies, for each $i$,
+\begin{equation}R^\La_i+R^K_i+R^{2}_i+R^{H}_i+R^{4}_i+T_i=0,\qquad T_i=2w_i\,(q_jb_{ij}b_{ki}-q_kb_{ik}b_{ji}),\label{ax}\end{equation}
+where
+\begin{align*}
+R^\La_i&=2\La\zeta_i,\qquad\qquad R^K_i=2K\zeta_i-(\theta_jP_{ik}^2+\theta_kP_{ij}^2)/D,\\
+R^2_i&=P_{jj}N_{ij}^2+P_{kk}N_{ik}^2+2P_{jk}N_{ij}N_{ik}+P_{ii}(N_{ji}^2+N_{ki}^2),\\
+R^H_i&=P_{ii}\big(P_{kk}\mathcal Y_{ij}^2+P_{jj}\mathcal Y_{ik}^2-2P_{jk}\mathcal Y_{ij}\mathcal Y_{ik}\big)+\sum_{a=j,k}\big(\Delta_i\mathcal Y_{ai}^2+(P_{ik}\mathcal Y_{aj}-P_{ij}\mathcal Y_{ak})^2\big),\\
+R^4_i&=q_i^2P_{ii}\big(P_{jj}w_j^2+P_{kk}w_k^2+2P_{jk}w_jw_k\big)+\Delta_i(q_j^2w_k^2+q_k^2w_j^2)+w_i^2(q_j^2P_{ij}^2+q_k^2P_{ik}^2).
+\end{align*}
+$R^K_i,R^2_i,R^H_i,R^4_i$ are not negative, and $R^\La_i\ge0$ if $\La\ge0$.\end{proposition}
+\begin{proof} \emph{Origin.} Fix $Q$, $t$, $\La$ and consider the function
+\[V(P,b)=\half\tr P+K+\half|H'|^2+\half(\tr b-t)^2+\half\,\tr(bP^{-1}b^T)+\half\min_{QC=(QC)^T}|\cof b-C|^2-\La\log\det P .\]
+$P$ is the metric on $\g_0$ in the fixed basis $E^k$. The first two terms are, up to a constant, minus the scalar curvature, whose first variation on a unimodular group is $-\langle\Ric,\delta g\rangle$. The other terms are the energies of $H$, $F_2$, $F_4$ and a term that produces $\La$. So the variation of $V$ with respect to $P$ is the Einstein equation on $\g_0$, which with (\ref{o6tr}) reads $\Ric(Y,Y)=\La+\half|\iota_YH|^2+\half\sum_q|\iota_YF_q|^2$,
+and the variation with respect to $b$ is the $H$ equation. (The minimum over $C$ is the $F_4$ equation, and by the minimum property $C$ may be held fixed in the variation.) At a solution $V$ is stationary.
+
+We use the following variation. Call an entry of $P$ or $b$ \emph{odd} if exactly one of its two indices is $i$, multiply the odd entries by $s$, and take $\frac{d}{ds}$ at $s=1$. The terms $\tr P$ and $\tr b$ do not change. As $Q$ is diagonal, the odd entries of $\mathcal H$ are multiplied by $s$ too, and if the odd entries of $C$ are multiplied by $s$, $QC$ stays symmetric; so we may take this family for $C$.
+
+\emph{The term $\La$.} $\det P(s)=\Delta_i(P_{ii}-s^2\mu_i)$, so the derivative of $-\La\log\det P$ is $2\La\zeta_i$, and the derivative of $1/D$ is $2\zeta_i/D$.
+
+\emph{The term $K$.} $\Delta_i$ and $\tr PQ$ do not change, and $\Delta_j=P_{kk}P_{ii}-s^2P_{ki}^2$; this gives $R^K_i$. It is not negative: $K$ can be written as $\half\sum_a(q_b-q_c)^2(P^{-1})_{aa}+\frac1D\big(\tr(PQPQ)-\half(\tr PQ)^2\big)$, with $(a,b,c)$ cyclic. The functions $(P(s)^{-1})_{aa}$ are convex and even in $s$ for $|s|\le1$, because $P(s)$ is positive there ($\det P(s)=\Delta_i(P_{ii}-s^2\mu_i)>0$) and linear in $s$ and $P(-s)$ is $P(s)$ up to a change of the sign of one basis vector; so their derivative at $s=1$ is $\ge0$.
+For the second part let $P_2,Q_2$ be the $(j,k)$ blocks, $\nu=P_2^{-1}(P_{ij},P_{ik})^T$, $l_1\le l_2$ the eigenvalues of $P_2Q_2$, which are real, and $r=\Delta_i(q_k\nu_j^2+q_j\nu_k^2)/\mu_i$ (if $\mu_i=0$ the derivative is zero). The Cayley--Hamilton theorem for $P_2Q_2$ gives $(P_{ij},P_{ik})\,Q_2\,(P_{ij},P_{ik})^T=\mu_i(l_1+l_2-r)$, and the derivative of the second part becomes
+\[\frac{2\Delta_i\mu_i}{D^2}\Big(\half\big(P_{ii}q_i+l_1+l_2-2r\big)^2+2(r-l_1)(l_2-r)\Big).\]
+Finally $r$ is the quotient of the quadratic forms of $Q_2$ and $P_2^{-1}$ at the vector $(\nu_k,-\nu_j)$, so $l_1\le r\le l_2$.
+
+\emph{The term $F_2$.} The derivative of $\half\tr(bP^{-1}b^T)$ is $\tr(b'N^T)-\half\tr(NP'N^T)$ with the odd parts $b',P'$ of $b,P$. With $b=NP$ the terms with $N_{ii}$, $N_{jj}$, $N_{kk}$ and $N_{jk}$, $N_{kj}$ cancel, and $R^2_i$ remains.
+
+\emph{Row forms.} Let $g$ be a row vector, let $G=\half gPg^T/D$ and $\eta=gP/D$, so that $g=\eta\,\cof P$ and $2G=\eta\,(\cof P)\,\eta^T$. When the odd entries of $P$ and a part $g'$ of $g$ are multiplied by $s$, the derivative of $G$ is $g'\eta^T-\half\eta\,(\cof P)'\eta^T$. Here $(\cof P)'$ has the entries $0$ at $(i,i)$, $(\cof P)_{ij}$ and $(\cof P)_{ik}$ at $(i,j)$ and $(i,k)$, and $-2P_{ik}^2$, $-2P_{ij}^2$, $2P_{ij}P_{ik}$ in the block $(j,k)$. Inserting this gives
+\begin{equation}\begin{aligned}&P_{ii}(P_{kk}\eta_j^2+P_{jj}\eta_k^2-2P_{jk}\eta_j\eta_k)&&\text{if $g'=(0,g_j,g_k)$, as for the row $i$ of $\mathcal H$ or $\chi$},\\ &\Delta_i\eta_i^2+(P_{ik}\eta_j-P_{ij}\eta_k)^2&&\text{if $g'=(g_i,0,0)$, as for the rows $j$ and $k$}.\end{aligned}\label{row}\end{equation}
+Both are not negative. For $H$ the sum over the rows is $R^H_i$.
+
+\emph{The term $F_4$.} Here $\half|\chi|^2$ with $\chi=C-\cof b$. The odd entries of $\cof b$ are linear in the odd entries of $b$, and its even entries are a constant plus $s^2$ times those of $\cof b_{\rm odd}$, where $b_{\rm odd}$ is the odd part of $b$. So the derivative is the sum of (\ref{row}) over the rows of $\chi$, with $\eta$ the rows of $-Q[w]$, which is $R^4_i$, plus $-2\langle\chi,\cof b_{\rm odd}\rangle=2\,\tr\big(Q[w](\cof b_{\rm odd})^T\big)$. The even entries of $\cof b_{\rm odd}$ with different indices are $b_{ij}b_{ki}$ at $(j,k)$ and $b_{ik}b_{ji}$ at $(k,j)$, so the last term is $T_i$.\end{proof}
+\begin{corollary}\label{special} Let $\La>0$. There is no solution (a) with $F_4=0$; (b) for which $P$ and $Q$ have a common eigenvector.\end{corollary}
+\begin{proof} \emph{Step 1: there is no solution with $w_i=0$ for some $i$.} Then $T_i=0$, so all terms in (\ref{ax}) vanish. $R^\La_i=0$ gives $P_{ij}=P_{ik}=0$. The first part of $R^4_i$ is a positive form in $(w_j,w_k)$ and $q_i\ne0$, so $w_j=w_k=0$. Now $w=0$, and the same argument for $j$ gives $P_{jk}=0$. So $P$ is diagonal, and $R^2_i=0$ for all $i$ makes $b$ diagonal. Then $\mathcal H$ is diagonal and $\chi=0$. The solution is invariant under $\mathbb Z_2\times\mathbb Z_2$ and is excluded by Theorem \ref{diag}. This proves (a).
+
+\emph{Step 2.} In (b) we can choose the axes of $Q$ so that the common eigenvector is $e_i$. So $P_{ij}=P_{ik}=0$. Then $\cof b_{\rm odd}$ is the product of $(b_{ij},b_{ik})$ and $(b_{ji},b_{ki})$, so $|\cof b_{\rm odd}|^2=\xi\xi'$, where $\xi$ is the norm squared of $(b_{ij},b_{ik})$ with the inverse of the block $(j,k)$ of $P$, $\xi'=(b_{ji}^2+b_{ki}^2)/P_{ii}$, and $R^2_i=\xi+\xi'$. So
+$|T_i|\le2f\sqrt{\xi\xi'}\le f\,R^2_i$. By (\ref{o6tr}) $f^2<F_0^2=1$. So (\ref{ax}) gives $R^2_i=0$, then $T_i=0$ and $R^4_i=0$, so $w_j=w_k=0$. This is excluded by step 1.\end{proof}
+\noindent A plane on which two eigenvalues of $Q$ are equal contains a unit vector orthogonal to $w$. So step 1 also excludes every solution for which $Q$ has two equal eigenvalues.
+
+\subsection{Scalar relations}
+\begin{lemma}\label{scal} At a solution with $\La>0$ let $\kappa=10\La/t$. Then
+\begin{gather}h=\kappa-1,\quad |H'|^2+f^2=\kappa\big(2-\tfrac35t\big)-\kappa^2,\quad 1<t<\tfrac{10}3,\quad 0<\kappa<\tfrac75,\quad \La\ge\frac{f^2\,t}{20-6t},\label{sc1}\\
+2K=2f^2+14\La-2\kappa(1-\kappa)+|F_2-\omega|^2,\label{sc2}\\
+t=1+4\La+\beta+f^2,\qquad f\le\beta/\sqrt3,\qquad f^2\big(1+\tfrac\kappa5\big)\le\kappa\big(\tfrac75-\tfrac35\beta\big)-\tfrac95\kappa^2+\tfrac25\kappa^3 .\label{sc3}\end{gather}
+In particular $\beta<7/3$.\end{lemma}
+\begin{proof} The $H$ equation for the variation $\delta B=F_2$ is $|H|^2+ht+|F_2|^2+2f^2=0$: by (\ref{o6BI}) $dF_2=H+t\,\vol_\perp$, and $\half F_2\wedge F_2$ is $F_4$ up to a form orthogonal to $F_4$, by (\ref{minC}). With $t=10\La+|H|^2+|F_2|^2+2f^2$ this gives $ht=-(t-10\La)$. Now $1=6\La+|H|^2+f^2$ gives the second relation in (\ref{sc1}). Its left side is not negative, so $t<\frac{10}3$ and $\kappa\leq2-\frac35t$, and $f^2\le\kappa(2-\frac35t)$ is the last inequality. The first relation in (\ref{sc3}) is (\ref{L1}), so $t>1$.
+The sum of the Einstein equations over $\g_0$ is $\half\tr P-K=3\La+|H'|^2+\half|F_2|^2+f^2$. Twice this relation plus (\ref{o6sum1}), whose left side is $-\tr P-2\,\tr Q$, gives $2\,\tr Q+2K+|H'|^2=6\La$. Insert (\ref{o6bps}) for $\tr Q$, with $1+h=\kappa$, and $|H'|^2$ from (\ref{sc1}); this is (\ref{sc2}).
+By (\ref{minC}) with $C=0$, $f^2\le|\cof b|^2$, which is the second elementary symmetric function of the squared singular values of $bP^{-1/2}$, so $f^2\leq\beta^2/3$. Finally $4\La=\frac25\kappa t$, so $t(1-\frac25\kappa)=1+\beta+f^2$; multiply $f^2\le\kappa(2-\frac35t)-\kappa^2$ by $1-\frac25\kappa>0$.\end{proof}
+
+\subsection{Adapted letters and the weighted sum}
+Let $\Pi=P_{12}P_{23}P_{31}$ and $\omega_i=P_{ii}P_{jk}^2-\Pi$. Suppose $\Pi\ne0$ and put $\varepsilon=\mathrm{sign}\,\Pi$ and
+\[c_i=\omega_i/|\Pi|,\qquad p_i=c_i+\varepsilon,\qquad u_i=|P_{ij}P_{ik}/P_{jk}|^{1/2}.\]
+After a change of the signs of the $e_i$, which leaves $Q$ and $\Pi$ unchanged,
+\begin{equation}P_{ij}=\varepsilon\,u_iu_j\quad(i\ne j),\qquad P_{ii}=p_i\,u_i^2 .\label{letters}\end{equation}
+So $P$ is $\mathrm{diag}(c_iu_i^2)$ plus $\varepsilon$ times a matrix of rank one. If all $c_i\neq0$ we put
+\begin{equation}x_i=\frac1{c_i},\quad r_i=1+\varepsilon x_i=x_ip_i,\quad S=\sum x_i,\quad \mathsf e=\frac{S}{1+\varepsilon S};\quad\text{then } D=|\Pi|\,c_1c_2c_3(1+\varepsilon S).\label{xdef}\end{equation}
+\begin{lemma}\label{regions} Let $P$ be positive and $\Pi\neq0$. Then $p_i>0$, and up to a permutation of the axes exactly one of the following holds.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(N)] $\varepsilon=-1$, all $x_i>0$ and $S<1$.
+\item[(P)] $\varepsilon=1$ and all $x_i>0$.
+\item[(M)] $\varepsilon=1$ and $x_1<0<x_2,x_3$, $1+S<0$.
+\item[(Z)] $\varepsilon=1$, $c_1=0$ and $c_2,c_3>0$.
+\end{itemize}
+In the first three cases $\mathsf e>0$.\end{lemma}
+\begin{proof} $P_{ii}>0$ is $p_i>0$. For $\varepsilon=-1$ this is $c_i>1$, and $D>0$ is $S<1$. For $\varepsilon=1$ the $2\times2$ minors give $p_ip_j>1$, so at most one $p_i$ is $\le1$, that is, at most one $c_i$ is $\le0$. If $c_1<0<c_2,c_3$, then $D>0$ gives $1+S<0$.\end{proof}
+\noindent In the letters
+\begin{equation}m_{ki}=\frac{N_{ki}u_i}{x_i}\ (k\ne i),\qquad \ell_k=\frac{\varepsilon\,b_{kk}}{p_ku_k},\qquad y_{ki}=\frac{q_kw_iu_ku_i}{x_i}\ (k\neq i)\label{mhy}\end{equation}
+all $u_i$ disappear from the terms with $F_2$ and $F_4$. We write $m_k=(m_{ki},m_{kj})$ and $y_i=(y_{ij},y_{ik})$. From $b=NP$ one gets, for $(i,j,k)$ cyclic or anticyclic,
+\begin{equation}b_{ki}/u_i=\nu_{ki}+\ell_k,\qquad \nu_{ki}=\frac{(1+\varepsilon(x_i+x_k))\,m_{ki}+\varepsilon x_j\,m_{kj}}{r_k},\qquad \nu_{ki}-\nu_{kj}=m_{ki}-m_{kj}.\label{nudef}\end{equation}
+\begin{lemma}\label{wsum} Let all $c_i\ne0$. For every real number $\rho$ every solution satisfies
+\begin{equation}\begin{aligned}0={}&\mathcal C_\rho+\mathcal H_c+A+\sum_iB_i(y_i)-2\varepsilon f^2+E_1+4\La\,\mathsf e\\&+\rho\,\big[\,2f^2+14\La-2\kappa(1-\kappa)+|F_2-\omega|^2\big],\end{aligned}\label{W}\end{equation}
+with the following terms.
+
+(1) $A=\sum_kA_k(m_k)$ is $\sum_ic_iR^2_i$, and $x_kA_k=(x_i+x_k)r_i\,m_{ki}^2+(x_j+x_k)r_j\,m_{kj}^2+2\varepsilon x_ix_j\,m_{ki}m_{kj}$.
+
+(2) $\sum_iB_i(y_i)$ is $\sum_ic_iR^4_i$, and $f^2=\sum_iF_i(y_i)$, with
+\begin{align*}B_i&=x_j\Big[\frac{r_ir_j}{x_i^2}+1+\frac{1+\varepsilon(x_i+x_j)}{x_ix_k}\Big]y_{ij}^2+x_k\Big[\frac{r_ir_k}{x_i^2}+1+\frac{1+\varepsilon(x_i+x_k)}{x_ix_j}\Big]y_{ik}^2+\frac{2\varepsilon r_ix_jx_k}{x_i^2}\,y_{ij}y_{ik},\\
+x_iF_i&=x_j(1+\varepsilon(x_i+x_j))\,y_{ij}^2+x_k(1+\varepsilon(x_i+x_k))\,y_{ik}^2+2\varepsilon x_jx_k\,y_{ij}y_{ik}.\end{align*}
+
+(3) $\beta=\sum_k|b_k|^2$ with $|b_k|^2=p_k\ell_k^2+\frac1{r_k}\big[x_i(1+\varepsilon(x_i+x_k))m_{ki}^2+x_j(1+\varepsilon(x_j+x_k))m_{kj}^2+2\varepsilon x_ix_jm_{ki}m_{kj}\big]$.
+
+(4) $E_1=2\sum_iy_i\cdot\big(G_i(\ell_k;m_j)+G_i'(\ell_j;m_k)+N_i(m_j,m_k)\big)$, with the vectors, in the order $(y_{ij},y_{ik})$,
+\[G_i=\ell_k\binom{-r_j\,\nu_{ji}}{r_k(m_{jk}-m_{ji})},\qquad G'_i=\ell_j\binom{r_j(m_{ki}-m_{kj})}{r_k\,\nu_{ki}},\qquad N_i=\binom{-r_j\,\nu_{kj}\nu_{ji}}{r_k\,\nu_{jk}\nu_{ki}} .\]
+
+(5) With $\alpha=2\mathsf e-\rho$, $\hat q_i=u_i^2q_i$ and $\tau_i=u_j^2u_k^2\theta_i$,
+\[\mathcal C_\rho=\sum_ic_iR^K_i-2\rho K=\frac\alpha D\Big[\big(\textstyle\sum_ip_i\hat q_i\big)^2+\sum_ip_jp_kk_i\,\tau_i\Big],\qquad k_i=\frac{1+\varepsilon(x_j+x_k)-(x_j+x_k)/\alpha}{r_jr_k}.\]
+
+(6) $\mathcal H_c=\sum_ic_iR^H_i=\frac1D\sum_ag_aT_ag_a^T$ with $g_a=(\mathcal H_{a1}u_1,\mathcal H_{a2}u_2,\mathcal H_{a3}u_3)$ and symmetric matrices $T_a$: for $\{a,l,m\}=\{1,2,3\}$ they have the entries $(T_a)_{aa}=2\mathsf ep_a$, $(T_a)_{al}=\varepsilon(2\mathsf e+c_a+c_l)$, $(T_a)_{ll}=p_l(2\mathsf e+c_a+c_l)$, $(T_a)_{lm}=\varepsilon(2\mathsf e+c_1+c_2+c_3)$.\end{lemma}
+\begin{proof} Take $\sum_ic_i$ times (\ref{ax}) and add $\rho$ times ($2K$ minus $2K$), the second one written as in (\ref{sc2}). By (\ref{letters}) $\zeta_i=(c_j+c_k)|\Pi|/D$, so $\sum_ic_i\zeta_i=2\mathsf e$; this gives the term $4\La\mathsf e$.
+
+(5): $\sum_ic_iR^K_i-2\rho K=2\alpha K-\frac1D\sum_i(c_j+c_k)\tau_i$, because $\theta_iP_{jk}^2=\tau_i$; insert $\theta_i\Delta_i=(p_jp_k-1)\tau_i$ in $K$.
+
+(1) and (3): collect the terms with the row $k$ of $N$ in $\sum_ic_iR^2_i$ and in $\tr(NPN^T)$; for (3) use $b_{kk}$ in place of $N_{kk}$.
+
+(2): the terms with $q_i^2$ in $\sum_ac_aR^4_a$ are, with $y'_{ij}=x_jy_{ij}$, $c_ip_i(p_jy_{ij}'^2+p_ky_{ik}'^2+2\varepsilon y'_{ij}y'_{ik})+c_j\big((p_ip_k-1)y_{ik}'^2+y_{ij}'^2\big)+c_k\big((p_ip_j-1)y_{ij}'^2+y_{ik}'^2\big)$, and $f^2=\sum_i[(p_ip_j-1)y_{ij}'^2+(p_ip_k-1)y_{ik}'^2+2\varepsilon c_iy'_{ij}y'_{ik}]$ by (\ref{wdef}).
+
+(4): By (\ref{minC}) $f^2=-\langle\chi,\cof b\rangle=\tr(Q[w](\cof b)^T)=\sum_iw_i\big[q_j(b_{ij}b_{ki}-b_{ii}b_{kj})-q_k(b_{ik}b_{ji}-b_{ii}b_{jk})\big]$. So $E_1:=\sum_ic_iT_i+2\varepsilon f^2$ is
+\[E_1=2\sum_iw_i\big[q_j(p_ib_{ij}b_{ki}-\varepsilon b_{ii}b_{kj})-q_k(p_ib_{ik}b_{ji}-\varepsilon b_{ii}b_{jk})\big].\]
+Now insert (\ref{nudef}) and $b_{ii}=\varepsilon p_iu_i\ell_i$: the products $\ell_i\ell_k$ and $\ell_i\ell_j$ cancel, and $p_ix_i=r_i$.
+
+(6): For the row $g$ of $\mathcal H$ with index $a$ and the axis $i$, every term of $gPg^T$ is multiplied by $1$ or by $s^2$. So the derivative of $\half gPg^T/D$ is $\zeta_i\,gPg^T/D$ plus $\frac1D$ times the sum of the terms that are multiplied by $s^2$. Sum over $i$ with the weights $c_i$.\end{proof}
+\noindent So $\La$, $Q$ and $H$ are now separated from $F_2$ and $F_4$: $Q$ occurs only in $\mathcal C_\rho$ and, through $w$, in the free letters $y_i$. All these formulas, and Proposition \ref{axis}, are also checked in exact arithmetic (Section \ref{progfull}).
+
+\subsection{The terms with $Q$ and with $H$}
+\begin{lemma}\label{copos} Let $\rho<2\mathsf e$. Then $\mathcal C_\rho\ge0$ for all $q_i$ and $u_i$ if for $i=1,2,3$
+\begin{equation}0\le k_i\le1,\quad k_i\le2(k_j+k_k)+4\sqrt{k_jk_k(1-k_i)},\quad \sum k_a\le2+2\sqrt{\textstyle\prod(1-k_a)} .\label{C}\end{equation}\end{lemma}
+\begin{proof} We have $\alpha>0$ and $\tau_i=u_j^2u_k^2(q_j^2+q_k^2)-6\hat q_j\hat q_k$, so $\tau_i\ge-4\hat q_j\hat q_k$, and $\tau_i\ge8|\hat q_j\hat q_k|$ if $\hat q_j\hat q_k<0$. Put $Z_i=p_i|\hat q_i|\ge0$. If all $\hat q_i$ have the same sign, the bracket in (5) is at least $\sum Z_i^2+2\sum_i(1-2k_i)Z_jZ_k$. If only $\hat q_i$ has the other sign, it is at least $\sum Z_a^2+2(1-2k_i)Z_jZ_k+2(4k_k-1)Z_iZ_j+2(4k_j-1)Z_iZ_k$.
+A symmetric $3\times3$ matrix with diagonal entries $1$ and off-diagonal entries $a_1,a_2,a_3\ge-1$ gives a form that is not negative for $Z\ge0$ if and only if $1+a_1+a_2+a_3+\sqrt{2(1+a_1)(1+a_2)(1+a_3)}\ge0$ \cite{Ha}. For the two forms this is (\ref{C}).\end{proof}
+\begin{lemma}\label{hform} $\mathcal H_c\ge0$ in the cases (N) and (P), and in the case (M) if the matrices $T_1,T_2,T_3$ are positive semidefinite.\end{lemma}
+\begin{proof} In (N) and (P) $c_i>0$ and $R^H_i\ge0$.\end{proof}
+\begin{lemma}\label{Apos} $A>0$ if $(m_{ki})\neq0$.\end{lemma}
+\begin{proof} In (N) and (P) $c_i>0$ and the $R^2_i$ together contain all $N_{ki}$. In (M) let $v=-1-S>0$, so $x_1=-(1+x_2+x_3+v)$. The form $A_1$ is positive, because $(x_a+x_1)/x_1>0$ for $a=2,3$ and $(1+x_2)(1+x_3)(1+x_2+v)(1+x_3+v)>x_2^2x_3^2$. For $A_2$, $(x_2+x_3)r_3>0$, and the determinant is positive if
+\[(x_2+x_3)(1+x_3)\cdot(1+x_3+v)(x_2+x_3+v)>x_3^2(1+x_2+x_3+v)^2 .\]
+This holds because the two factors on the left are $x_3(1+x_2+x_3)+x_2$ and $(x_3+v)(1+x_2+x_3+v)+x_2$, and $(x_3+v)(1+x_2+x_3)\ge x_3(1+x_2+x_3+v)$. $A_3$ is the mirror image.\end{proof}
+\noindent In the same way $F_i$ and $|b_k|^2$ are positive forms, since they are parts of $|F_4|^2$ and $|F_2|^2$.
+
+\subsection{A criterion in three letters}\label{seccrit}
+We now fix $x$ in one of the regions (N), (P), (M) and a number $\rho$ with $0\le\rho\le\mathsf e$. For a positive form $M$ on $\mathbb R^2$ let $|G|^2_{M^{-1}}$ be the dual form, so $2|y\cdot G|\le M(y)+|G|^2_{M^{-1}}$. Let
+\begin{align*}M_i^\circ&=B_i-2\varepsilon F_i+\tfrac43\rho F_i,\\ M_i(t)&=(10-3t)(B_i-2\varepsilon F_i)+\big[(10+t)\rho+2t\,\mathsf e\big]F_i\qquad(\tfrac{10}9\le t\le\tfrac{10}3).\end{align*}
+Let $K_0$ and $\mathsf N$ be positive numbers, $t_1=1.6547$, and let $\psi(t)$ be the continuous function with $\psi(\frac{10}9)=1/(0.45\,\mathsf N)$, $\psi=1/\mathsf N$ on $[t_1,\frac{10}3]$, and linear on $[\frac{10}9,t_1]$. The numbers $t\in\{\frac{10}9,t_1,\frac{10}3\}$ are called nodes. For $i=1,2,3$ let $0<\lambda_i\le1$ and $0\le\varpi_i\le1$. We consider the conditions, for all values of the letters,
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(L)] $|G_i(\ell_k;m_j)|^2_{F_i^{-1}}\le\lambda_i\mathsf e\,p_k\ell_k^2\,A_j(m_j)$ and $|G_i'(\ell_j;m_k)|^2_{F_i^{-1}}\le\lambda_i\mathsf e\,p_j\ell_j^2\,A_k(m_k)$;
+\item[(K)] $5.8\,M_i^\circ\ge\lambda_i\mathsf e\,F_i$, and $\psi(t)M_i(t)\ge\lambda_i\mathsf e\,F_i$ at the three nodes;
+\item[(R)] if $\varpi_i>0$: $\varpi_i^2\,|N_i(m_j,m_k)|^2_{F_i^{-1}}\le K_0^2\,A_j(m_j)A_k(m_k)$;
+\item[(J)] if $\varpi_i<1$: for fixed $m_j$ the trace of the form $b_k\mapsto|G_i(\ell_k;m_j)+\half(1-\varpi_i)N_i(m_j,m_k)|^2_{M^{-1}}$, taken with respect to the form $|b_k|^2$ of Lemma \ref{wsum}(3), is $\le5.8\,A_j(m_j)$ for $M=M_i^\circ$ and $\le\psi(t)A_j(m_j)$ for $M=M_i(t)$ at the three nodes; and the same with $G'_i$ and $j,k$ interchanged.
+\end{itemize}
+Let $\mu(t)=(10-3t)\psi(t)$, and let $\hat\mu(\beta)=5.8$ for $\beta\le\frac19$, $\hat\mu(\beta)=\mu(1+\beta)$ for $\frac19<\beta<\frac73$. The pair $(K_0,\mathsf N)$ is called \emph{admissible} if
+\begin{equation}\Sigma(\beta,f):=\tfrac43\,\beta\,\hat\mu(\beta)+\tfrac2{\sqrt3}K_0f<1\label{S}\end{equation}
+for all $(\beta,f)$ with $0\le\beta\le\frac73$ that satisfy the two inequalities for $f$ in (\ref{sc3}) with some $\kappa\in[0,\frac32]$.
+Finally let $\sigma=\frac43\rho$ for $\beta\le\frac19$ and $\sigma=\big[(11+\beta)\rho+2(1+\beta)\mathsf e\big]/(7-3\beta)$ for $\beta>\frac19$, and
+\begin{equation}\Phi=A+\sum_i\big(B_i-2\varepsilon F_i+\sigma F_i\big)(y_i)+E_1 .\label{Phi}\end{equation}
+\begin{proposition}\label{crit} (a) If (L), (K), (R), (J) hold for all $i$ with the same pair $(K_0,\mathsf N)$, then $\Phi\ge(1-\Sigma(\beta,f))\,A$ for all $m,\ell,y$ with $\beta<\frac73$. If $m=0$, then $\Phi\ge\min_i\lambda_i\,\mathsf e f^2/\hat\mu(\beta)$.
+
+(b) If a solution with $\La>0$ belongs to $x$, $\mathcal C_\rho\ge0$ and $\mathcal C_{2\rho/3}\geq0$ for all $q_i,u_i$, and $\mathcal H_c\ge0$, then $\Phi\le0$.\end{proposition}
+\begin{proof} (a) Let $a_j=A_j(m_j)^{1/2}$, $\eta_k=|b_k|$, $f_i=F_i(y_i)^{1/2}$ and $M_i=B_i-2\varepsilon F_i+\sigma F_i$. First we show that for $\mu=\hat\mu(\beta)$
+\begin{equation}M_i\ge\frac{\lambda_i\mathsf e}\mu F_i,\label{one}\end{equation}
+and that (J) holds with $M=M_i$ and the bound $\mu A_j$. For $\beta\le\frac19$ this is (K) and (J) for $M_i^\circ$. For $\beta>\frac19$ let $t=1+\beta$; then $M_i=M_i(t)/(10-3t)$. The form $M_i(t)$ is linear in $t$ and $1/\psi(t)$ is convex on $[\frac{10}9,t_1]$ and constant on $[t_1,\frac{10}3]$, so $M_i(t)-\lambda_i\mathsf eF_i/\psi(t)$ is concave in $t$ on each interval and is $\ge0$ there because it is at the nodes. The inverse of a positive form that is linear in $t$ is convex in $t$ and $\psi(t)$ is linear on each interval, so the bound in (J) also holds between the nodes.
+
+Now split $N_i=\varpi_iN_i+\half(1-\varpi_i)N_i+\half(1-\varpi_i)N_i$. By (R), $2|y_i\cdot\varpi_iN_i|\le2K_0f_ia_ja_k$. For the rest we claim
+\begin{equation}2\,\big|y_i\cdot(G_i+G'_i+(1-\varpi_i)N_i)\big|\le M_i(y_i)+\mu\,(\eta_ka_j+\eta_ja_k)^2 .\label{two}\end{equation}
+If $\varpi_i=1$, (L) and $p_k\ell_k^2\leq\eta_k^2$ give $|G_i+G_i'|_{F_i^{-1}}\le(\lambda_i\mathsf e)^{1/2}(\eta_ka_j+\eta_ja_k)$, so the left side is at most $\frac{\lambda_i\mathsf e}\mu f_i^2+\mu(\eta_ka_j+\eta_ja_k)^2$; use (\ref{one}). If $\varpi_i<1$, then $G_i+\half(1-\varpi_i)N_i$ is linear in $b_k$ for fixed $m_j$, and a square is at most the trace times $|b_k|^2$; so by (J) its norm for $M_i^{-1}$ is at most $\mu^{1/2}\eta_ka_j$, the norm of the mirror image is at most $\mu^{1/2}\eta_ja_k$, and (\ref{two}) follows.
+Two elementary inequalities finish the estimate. With $|\eta|^2=\beta$ and $|a|^2=A$,
+\[\sum_i(\eta_ka_j+\eta_ja_k)^2=|\eta|^2|a|^2+(\eta\cdot a)^2-2\sum\eta_j^2a_j^2\le\tfrac43|\eta|^2|a|^2,\qquad \Big(\sum_ia_j^2a_k^2\Big)^{1/2}\le\tfrac1{\sqrt3}|a|^2,\]
+the first because $(\eta\cdot a)^2\le3\sum\eta_j^2a_j^2$. So $\sum_i2K_0f_ia_ja_k\le\frac2{\sqrt3}K_0fA$, and $|E_1|\le\sum_iM_i(y_i)+\Sigma(\beta,f)A$. If $m=0$, then $E_1=0$ and $A=0$; use (\ref{one}).
+
+(b) Let $\rho'=\frac23\rho$ if $\beta\le\frac19$ and $\rho'=\rho$ otherwise, and use (\ref{W}) with $\rho'$. We drop $\mathcal C_{\rho'}$, $\mathcal H_c$, $\rho'|F_2-\omega|^2$ and $2\rho'\kappa^2$. The remaining terms with $\La$ are $\La\,(4\mathsf e+\rho'(14-\frac{20}t))$. The bracket is positive. This is clear if $t\ge\frac{10}7$. Otherwise, for $\beta\le\frac19$, $\rho'\leq\frac23\mathsf e$ gives the lower bound $\frac{40}3\mathsf e(1-\frac1t)>0$, and for $\beta>\frac19$, $\rho'\le\mathsf e$ and $t>1+\beta>\frac{10}9$ give $\mathsf e(18-\frac{20}t)>0$. So we can insert $\La\ge f^2t/(20-6t)$. Together with $2\rho'f^2$ this gives
+\begin{equation}2\rho'f^2+\La\Big(4\mathsf e+\rho'\big(14-\tfrac{20}t\big)\Big)\ \ge\ \frac{(10+t)\rho'+2t\,\mathsf e}{10-3t}\,f^2\ \ge\ \sigma f^2 .\label{sig}\end{equation}
+The last step: the fraction grows with $t$. For $\beta>\frac19$ use $t\geq1+\beta$. For $\beta\le\frac19$ use $t\ge1$: the fraction is at least $\frac{11}7\cdot\frac23\rho+\frac27\mathsf e\ge(\frac{22}{21}+\frac6{21})\rho=\frac43\rho$. So (\ref{W}) gives $0\ge\Phi$.\end{proof}
+
+\subsection{The constants and the certificate}\label{seccert}
+We choose $\rho$ as follows. In (N), and in (M) if $\mathsf e\ge3$, $\rho=\frac23\mathsf e$. In (P)
+\[\rho=\mathsf e\Big(1-\frac1\dd\Big),\qquad\dd=3+s+\frac{11s}{s+9/4},\qquad s=\text{sum of the two smaller }x_i .\]
+In (M), if $\mathsf e\le3$, with $v=-1-S>0$ and $s=x_2+x_3$,
+\[\rho=\mathsf e\,(1-\dd'),\qquad \dd'=\frac{v^2+v+4sv^2/(2v+s)}{(1+v)\big((s+v)(1+s)+2v\big)+11sv^2/(s+9/4)} .\]
+We write (M1) and (M2) for the parts $\mathsf e\ge3$ and $\mathsf e\le3$ of (M). The pairs $(K_0,\mathsf N)$ are taken from the list
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{l|ccccccccccccccc}
+$K_0$&$0.8$&$1$&$\sqrt{5/4}$&$1.135$&$1.15$&$1.17$&$1.19$&$1.21$&$1.24$&$1.27$&$1.3$&$1.35$&$1.42$&$1.5$&$1.6$\\
+$\mathsf N$&$7.40$&$8.24$&$8.90$&$8.99$&$9.10$&$9.23$&$9.37$&$9.51$&$9.74$&$9.98$&$10.24$&$10.75$&$11.61$&$12.78$&$14.70$\end{tabular}\end{center}
+the numbers $\lambda_i$ from a finite list in $[\frac1{10},1]$, and $\varpi_i\in\{0,\half,1\}$.
+\begin{lemma}[computer-assisted]\label{cert} (i) All $15$ pairs are admissible. (ii) For every $x$ in (P), (M1), (M2), (N): $0\le\rho\le\mathsf e$, (\ref{C}) holds for $\rho$ and for $\frac23\rho$, the matrices $T_a$ are positive semidefinite in (M), and there are a pair from the list and numbers $\lambda_i,\varpi_i$ from the lists above for which (L), (K), (R), (J) hold. In (P) the pair $(\sqrt{5/4},8.90)$ and $\varpi_i=1$ suffice for all $x$.\end{lemma}
+\begin{proof}\sloppy (i) is an inequality in one variable for $\beta\le t_1-1$ and in the two variables $(\beta,\kappa)$ for $\beta\ge t_1-1$; both programs prove it with exact fractions. The largest value of $\Sigma$ that we found on a grid is $0.998$.
+
+(ii) \emph{Letters.} Let $z_0,z_1,z_2,z_3\ge0$ and $z=(z_0,\dots,z_3)\neq0$. The four regions are the images of the open orthant under
+\begin{align*}&\text{(P)}&x_i&=\frac{z_i}{z_0},&&\text{(N)}&x_i&=\frac{z_i}{z_0+z_1+z_2+z_3},\\ &\text{(M1)}&(v,x_2,x_3)&=\frac{(z_0,z_2,z_3)}{2z_0+z_1},&&\text{(M2)}&(v,x_2,x_3)&=\frac{(z_0+z_1,z_2,z_3)}{2z_1}.\end{align*}
+Here $\mathsf e=1+1/v$ in (M), so (M1) is $v\le\frac12$ and (M2) is $v\ge\half$. (The value $v=\half$ belongs to the face $z_1=0$ in (M1) and to the face $z_0=0$ in (M2). The programs include the faces, so both choices of $\rho$ are certified there.) All conditions become signs of polynomials with integer coefficients, homogeneous in $z$, for given constants: a $2\times2$ form is positive semidefinite if its two diagonal entries and its determinant are $\ge0$. For the $3\times3$ matrices $T_a$ we have $(T_a)_{aa}=2\mathsf ep_a>0$. The first program proves that the determinant and the two $2\times2$ principal minors that contain this entry are $\ge0$; this is enough, by the Schur complement. The second program proves that the three leading minors in the order $(m,l,a)$ are $\ge0$. This is enough too: none of them vanishes identically (at $x=(-\frac{17}4,1,2)$ all are positive), so $T_a$ is positive definite on a dense subset of (M), and by continuity positive semidefinite on (M). In (J) the inverse of $M$ is written with the determinant of $M$, which is positive by (K).
+In (R) the programs prove the stronger condition in which $|N_i|^2$ is replaced by its trace over $m_k$ with respect to $A_k$, or over $m_j$ with respect to $A_j$. The square roots in (\ref{C}) are removed as follows. Let $\{p,q\}=\{j,k\}$, $\sigma_i=2(k_j+k_k)-k_i$, $c\in\{4,12\}$ and
+\[\varsigma=k_1+k_2+k_3-2,\qquad \Xi=4(1-k_1)(1-k_2)(1-k_3)-\varsigma^2,\qquad \ell_*=\frac{1+\varepsilon S}{2r_1r_2r_3}\ge0 .\]
+The second condition in (\ref{C}) holds if $\sigma_i\ge0$, or $16k_jk_k(1-k_i)\ge\sigma_i^2$, or
+\begin{equation}\sigma_i\ge-c\,k_p\ \text{ and }\ 16k_q(1-k_i)\ge c^2k_p;\label{opt1}\end{equation}
+in the last case $\sigma_i^2\le c^2k_p^2\le16k_pk_q(1-k_i)$ where $\sigma_i<0$. The third condition holds if $\varsigma\le0$, or $\Xi\ge0$, or
+\begin{equation}\Xi\ge\ell_*\,\varsigma .\label{opt2}\end{equation}
+
+\emph{Symmetry.} A permutation of the axes permutes the conditions; an odd one also exchanges the two halves of (L) and of (J). So in (N) one of the six orderings of $x_1,x_2,x_3$ is enough, in (M) one of the two orderings of $x_2,x_3$, and in (P) the conditions for $i=1$ alone, for all orderings.
+
+\emph{Boxes.} The orthant is cut into the $24$ orderings of the four letters. In an ordering we put $z=(1,\varrho_1,\varrho_1\varrho_2,\varrho_1\varrho_2\varrho_3)$ with $\varrho\in[0,1]^3$. For a box in $[0,1]^3$ the program chooses constants by a numerical calculation at the centre of the box, and also at points very near to the faces $\varrho_a=0$ if the box touches them, and then proves for these constants that every polynomial is $\ge0$ on the whole box, because its Bernstein coefficients on the box are. If this fails, the box is cut into two. This choice is not trusted: it only decides which conditions are proved. The points near the faces are needed. In (N), if $z_1\ge z_2\ge z_3\ge z_0$, the form of (R) that the programs use for $i=3$ asks, to leading order at $\varrho_2=\varrho_3=0$, for $K_0^2\ge4\varrho_2^2/\varrho_3$. So no box that contains this corner can be closed with $\varpi_3=1$, although its centre may show a large margin; there $\varpi_3=0$ is used. If $z_1\ge z_2\ge z_0\ge z_3$, then (R) for $i=1,2$ asks at $\varrho_1=\varrho_2=0$ for $K_0^2\ge2+2\varrho_3$, which exceeds the largest $K_0^2=2.56$ for $\varrho_3>0.28$; there $\varpi_i=\half$ or $0$ is used. The region is certified when no box is left.
+
+\emph{Result.} With the first and with the second program every region is certified; no box stays open.
+\begin{center}\small\begin{tabular}{lcccc}
+&(P)&(M1)&(M2)&(N)\\ orderings&$24$&$12$&$12$&$4$\\
+boxes, first program&\CertRun{P1}&\CertRun{M11}&\CertRun{M21}&\CertRun{N1}\\
+boxes, second program&\CertRun{P2}&\CertRun{M12}&\CertRun{M22}&\CertRun{N2}\end{tabular}\end{center}
+(The numbers of boxes are those of the division into parts in the workflow of Section \ref{progfull}.) The computer time on a public machine was \CertRun{time1} for the first and \CertRun{time2} for the second program.\end{proof}
+\paragraph{Why ``$\geq0$'' is enough.} The programs prove inequalities with $\ge$, also on the faces of the orthant, where $x$ is no longer a metric. Nothing has to be strict there, because Proposition \ref{crit} is applied at one point $x$ at a time, and no limit in $x$ is needed for it. The strict sign at this point comes from two other places: from $\Sigma(\beta,f)<1$, which does not contain $x$, and from $A>0$ for $m\ne0$ (Lemma \ref{Apos}).
+
+\subsection{End of the proof and the boundary cases}\label{endproof}
+\begin{proof}[Proof of Theorem \ref{osixfull}] Suppose there is a solution with $\La>0$. We go through the possibilities for $P$.
+
+\emph{At least two of $P_{12},P_{23},P_{31}$ are zero.} Then $P$ has one of the axes $e_i$ of $Q$ as an eigenvector: excluded by Corollary \ref{special}(b).
+
+\emph{$\Pi\neq0$ and all $c_i\ne0$.} By Lemma \ref{regions} we are, up to a permutation of the axes, in (N), (P) or (M). By Lemma \ref{cert} and Lemmas \ref{copos}, \ref{hform} all hypotheses of Proposition \ref{crit} hold, so $0\ge\Phi\ge(1-\Sigma)A$ with $\Sigma<1$. By Lemma \ref{Apos} $m=0$. Then $0\ge\Phi\ge\frac1{10}\mathsf ef^2/\hat\mu$, so $F_4=0$: excluded by Corollary \ref{special}(a).
+
+\emph{The two boundary cases.} There remain (Z), that is $\Pi>0$ and $c_1=0<c_2,c_3$, and the case that exactly one off-diagonal entry vanishes, say $P_{23}=0\ne P_{12}P_{31}$. We treat both as limits. Let $P_\delta$ be $P$ with
+\[P_{11}\ \text{replaced by}\ P_{11}+\delta\ \text{in the first case},\qquad P_{23}=0\ \text{replaced by}\ \pm\delta\ \text{in the second},\]
+where $\delta>0$ is small and the sign is chosen such that $\Pi<0$. All other letters $b,Q,w$ stay as they are in the solution. Then $P_\delta$ is positive. In the first case $\omega_1=\delta P_{23}^2>0$ and $\omega_2,\omega_3>0$ do not change, so $P_\delta$ belongs to (P). In the second case all $\omega_i>0$ and $\Pi<0$, so $P_\delta$ belongs to (N).
+
+With these $b,Q,w$ the matrix $P_\delta$ does not belong to a solution. This is not needed: Proposition \ref{crit}(a) holds for all letters, and for $P_\delta$ we define $A,B_i,F_i,E_1$ and $f^2=\sum_iF_i$ by the formulas (1), (2), (4) of Lemma \ref{wsum}. Written with $P,b,Q,w$, the last one is
+\[|\Pi|E_1=2\sum_iw_i\big[q_j(P_{ii}P_{jk}^2\,b_{ij}b_{ki}-\Pi\,b_{ii}b_{kj})-q_k(P_{ii}P_{jk}^2\,b_{ik}b_{ji}-\Pi\,b_{ii}b_{jk})\big].\]
+Multiply $\Phi$, $A$ and (\ref{W}) by $|\Pi|$. The products $|\Pi|A=\sum\omega_iR^2_i$, $|\Pi|\sum B_i=\sum\omega_iR^4_i$, $|\Pi|E_1$, $|\Pi|\mathcal C_\rho$, $|\Pi|\mathcal H_c$ and
+\[|\Pi|\,\mathsf e=(\omega_1\omega_2+\omega_2\omega_3+\omega_3\omega_1)/\det P\]
+are continuous in $P$ also at $\delta=0$ when they are written with $P,b,Q,w$, and so is $|\Pi|\rho$: in the first case $\mathsf e\to1$ and $\rho\to1-1/\mathsf d$ with $s=x_2+x_3$, in the second $\rho=\frac23\mathsf e$. At $\delta=0$ both $\omega_2\omega_3>0$, so $|\Pi|\mathsf e$ has a positive limit $\mathsf e_0$.
+The numbers $\beta$ and $f$ of $P_\delta$ converge to those of the solution, which satisfy (\ref{sc3}). There are finitely many pairs in the list, so there is $g>0$ with $\Sigma(\beta,f)\le1-g$ for all of them and all small $\delta$. (If the solution has $\beta=\frac19$, we use the first line of the definitions of $\hat\mu$ and $\sigma$ also for the neighbouring values of $\beta$; this is allowed because at the solution $f\le\beta/\sqrt3$, so $\Sigma\le\beta\,(\frac43\cdot5.8+\frac23K_0)\le\frac{8.8}9<1$ for $K_0\le1.6$, because the first line is continuous in $(\beta,f)$, and because (K) and (J) for $M_i^\circ$ do not contain $\beta$.) So Proposition \ref{crit}(a) gives for $\delta\to0$
+\[|\Pi|\Phi\ \ge\ g\,\big(\omega_2R^2_2+\omega_3R^2_3\big)\qquad\text{at the solution}.\]
+On the other hand (\ref{W}) multiplied by $|\Pi|$ holds at the solution also for $\delta=0$: it is the sum of $\omega_i$ times (\ref{ax}) plus $|\Pi|\rho$ times ($2K$ minus $2K$), and $|\Pi|E_1=\sum_i\omega_iT_i+2\Pi f^2$ there, because $f^2=\tr(Q[w](\cof b)^T)$ at a solution. No $c_i\neq0$ is needed for this. Moreover $|\Pi|\mathcal C_{\rho}\geq0$ and $|\Pi|\mathcal C_{2\rho/3}\ge0$ hold in the limit, $\mathcal H_c\ge0$ because $\omega_i\ge0$, and the proof of Proposition \ref{crit}(b), multiplied by $|\Pi|$, gives $|\Pi|\Phi\le0$. So $R^2_2=R^2_3=0$. These two terms together contain all six off-diagonal entries of $N$, so $N=bP^{-1}$ is diagonal at the solution. Now we use the family $P_\delta$ once more, but with the matrix $b$ replaced by $NP_\delta$, where $N$ is this fixed diagonal matrix. It converges to $b$, and $m=0$ along the family, so Proposition \ref{crit}(a) gives $|\Pi|\Phi\ge\frac1{10}\mathsf e_0f^2/\hat\mu(\beta)$ in the limit. So $F_4=0$: excluded by Corollary \ref{special}(a).\end{proof}
+\begin{remark} If $m=0$ and $F_4=0$, the terms with $\La$ in (\ref{W}) are positive and give a contradiction directly. So Theorem \ref{diag}, and with it the sum-of-squares certificate, is needed only for metrics that share an axis with the algebra. For $\La<0$ the argument fails at the first step, as it must, because solutions exist \cite{DGR}: there $R^\La_i<0$.\end{remark}
+
+\subsection{Two corners by hand}\label{seccorner}
+At two places the conditions (\ref{C}) hold with equality or nearly so, and then no small box can be closed with the simple alternatives $\sigma_i\ge0$, $16k_jk_k(1-k_i)\ge\sigma_i^2$, $\varsigma\le0$, $\Xi\geq0$. This is why the programs also use (\ref{opt1}) and (\ref{opt2}). The next lemma proves the two conditions by hand. It explains the difficulty and is a check of the programs, but the proof does not need it.
+\begin{lemma}\label{corner} (i) In (N), for $\rho=\frac23\mathsf e$ and for $\rho=\frac49\mathsf e$, the third condition in (\ref{C}) holds. At $S=1$ both sides are equal for every $x$. (ii) In (P), if $x_1$ is the largest of the $x_i$ and $\rho$ is as in Section \ref{seccert}, the second condition in (\ref{C}) holds for $i=1$.\end{lemma}
+\begin{proof} (i) Let $e_2,e_3$ be the elementary symmetric functions of $x$, $R=r_1r_2r_3$, $T=1-S$, $\alpha=c\,\mathsf e$ with $c=\frac43$ or $c=\frac{14}9$, $a=1/\alpha=T/(cS)$ and $\gamma=\frac2c(1-\frac{e_2}S)-1$. Then
+\[R\varsigma=2e_3-T\gamma,\qquad R^2\Xi=4\big[2a\,e_2e_3+a^2(e_2^2+Se_3)+a^3(Se_2-e_3)\big]+T\gamma\,(4e_3-T\gamma).\]
+Let $\varsigma>0$, so $T\gamma<2e_3$. If $\gamma\ge0$, all terms of $R^2\Xi$ are $\ge0$. If $\gamma<0$, then $c=\frac{14}9$, because $e_2\le\frac13S^2$ and $S<1$ give $\gamma>0$ for $c=\frac43$, and $\gamma\ge-\frac17$ for $c=\frac{14}9$; and $\gamma<0$ means $e_2/S>\frac29$. So $8a\,e_2e_3\ge\frac87Te_3\ge4T|\gamma|e_3$ and $4a^2e_2^2\ge\frac4{49}T^2\ge T^2\gamma^2$. For $T=0$ the formulas give $\Xi=0$ and $\varsigma>0$, so $\varsigma=2\prod(1-k_i)^{1/2}$.
+
+(ii) Let $s=x_2+x_3$, $p=x_2x_3$, $g=\frac{11s}{s+9/4}$, $\dd=3+s+g$. Then $\alpha=\mathsf e(1+\frac1\dd)$ and
+\[(\dd+1)R\,\sigma_1=s(5+s)+g(s-1)+4p-g\,x_1+\tfrac\dd S(s^2+3s-4p)\ge-g\,x_1,\]
+because $4p\le s^2$ and $s(5+s)+g(s-1)=s(s^2+18.25s+0.25)/(s+\frac94)$. Also $(\dd+1)R\,k_2=r_2\big(1+x_1+x_3+\dd(1-\frac{x_1+x_3}S)\big)\ge r_2x_1$, in the same way $(\dd+1)Rk_3\geq r_3x_1$, and $r_2r_3(1-k_1)=s+p-\frac{s}{\dd+1}(1-\frac\dd S)\ge s\,\frac\dd{\dd+1}$. So if $\sigma_1<0$,
+\[(\dd+1)^2R^2\big(16k_2k_3(1-k_1)-\sigma_1^2\big)\ge x_1^2\Big[\frac{16\,s\,\dd}{\dd+1}-g^2\Big],\]
+which is $\ge0$ if $16\frac\dd{\dd+1}(s+\frac94)^2\ge121s$. For $s\le\frac9{20}$ the left side is at least $12\cdot\frac{81}{16}=60.75$ and the right side at most $54.45$. For $s\ge\frac9{20}$ we have $\dd+1\ge6.283$ and $(s+\frac94)^2\ge9s$, so the left side is at least $144(1-\frac1{6.283})s>121s$.\end{proof}
+
+\subsection{The programs, the controls, and what has no control}\label{progfull}
+The programs are in the folder \texttt{programs/one\_set\_o6}. A public workflow runs all of them; its last job succeeds only if every part of every region ends with exit code $0$. A time limit counts as ``not proved''.
+
+\texttt{prove1.py} uses the letters $\nu,\ell,m,y$ of this section, integer polynomials, and Bernstein coefficients in double precision with a proved bound for the rounding error of each coefficient. In \texttt{prove2.py} the formulas, the polynomials and the test of a sign on a box were written separately. The loop over the orderings and the boxes, the division into parts and the command line follow the same plan in both programs, in places line by line; an error there would not be found by comparing the two. \texttt{prove2.py} starts from $b=NP$ and builds the matrices of (L), (K), (R), (J) by inserting unit vectors into $E_1$, uses rational functions with greatest common divisors and factorisation, and exact integer Bernstein coefficients, and it has its own list of numbers $\lambda_i$. In its mode \texttt{match} it compares its matrices with the formulas of Lemma \ref{wsum} exactly at random points. Both programs use the same formulas for $\rho$, for $k_i$ and for $T_a$.
+\texttt{check\_identities.py} checks at random rational points, in exact arithmetic and starting from the ten-dimensional equations on the six-dimensional Lie algebra, Proposition \ref{axis}, the relations used in Lemma \ref{scal}, all formulas of Lemma \ref{wsum} and the formulas of Lemma \ref{corner}.
+
+\emph{Controls.} With a wrong constant a correct program must fail. In (P) the first program fails, as it must, if $K_0^2$ is multiplied by $0.7$, if $\rho$ is multiplied by $1.5$, or if the bound in (L) is multiplied by $0.8$, and so does the second program if $K_0^2$ is multiplied by $0.7$. In (M1) and (N) the same changes, in (M2) the first and the third, and in (M1) also a factor $1.5$ in the entries $(T_a)_{lm}$, are tested for the first program on the boxes around one point where a condition is then false, and the first change also for the second program; around the same points the unchanged programs succeed. If one sign in $E_1$ is changed, the second program stops because the products $\ell_i\ell_k$ do not cancel. In \texttt{check\_identities.py} the identities fail without $T_i$, without $E_1$, or with the other sign of $f^2$.
+
+\emph{What has no control.} The condition (J), which is needed only in a small part of (M1) and (N), is tested for the first program only: around one point in each of these regions it fails if the bound in (J) is multiplied by $0.1$. A factor $0.5$ is not detected there. The full runs in (M1), (M2) and (N) have no control for the whole region. The reduction to polynomials in both programs follows this section; an error in Proposition \ref{crit} or in the list of conditions would not be found by the programs. It can only be found by reading.
 
 \section{Proof of Theorem \ref{six}}
 By Lemma \ref{facts}(iii), 8-branes play no role.
@@ -427,13 +712,13 @@ What the proposition does show is that the smeared equations alone do not imply 
 For the point $s_{6666}^+1$ of the same paper all four forms are closed. We make no further claim about these points.
 
 \section{Computer calculations}
-The equations were programmed twice, without shared code. Program A uses the ten-dimensional equations and exterior algebra. Program B takes the first variation of the $d$-dimensional potential with explicit tensors. The two agree on random data that do not solve the equations, for $d=4,5,6$ and with all internal fluxes switched on.
+The equations were programmed twice, separately. Program A uses the ten-dimensional equations and exterior algebra. Program B takes the first variation of the $d$-dimensional potential with explicit tensors. The two agree on random data that do not solve the equations, for $d=4,5,6$ and with all internal fluxes switched on.
 Both are also satisfied by known solutions: to the digits given, by three $dS_4$ points and one $AdS_4$ point published in \cite{chart}, and to machine precision by the nearly K\"ahler $AdS_4$ solution of massive IIA supergravity on $SU(2)\times SU(2)$ \cite{BC,LT}.
 The three $dS_4$ points have $F_5=F_6=0$. The $AdS_4$ point of \cite{chart} has $F_5\ne0$, and the equations fail when the sign of $F_5$ is reversed. The nearly K\"ahler solution has $H$, $F_0$, $F_2$, $F_4$ and $F_6$ all non-zero, and of the eight sign choices for $H$, $F_4$, $F_6$ only one solves the equations.
 
 The polynomial identities used above were verified in exact rational arithmetic with the equations of either program. These are the Jacobi systems, (\ref{L1})--(\ref{p5}), (\ref{R0}), the contracted Einstein and flux equations of the proofs, (\ref{final}), (\ref{UW}), (\ref{tr}), the identities in Lemmas \ref{l3} and \ref{l4}, and the statement on linear combinations in Lemma \ref{l2}.
 For Theorem \ref{osix} they are the Jacobi identities of (\ref{o6alg}), the Bianchi identities (\ref{o6BI}), the identity (\ref{o6bps}), the identity for $\tr(\delta\,\mathcal E)$ at the end of the proof of Proposition \ref{o6sing} for each rank of $Q$, and the last identity of Section \ref{sec6}. These were checked at random rational data (program \texttt{check\_p6.py}).
-For Theorem \ref{diag} the program \texttt{check\_p6\_diag.py} computes all equations for diagonal data as polynomials, with the equations of either program, and shows that they span the same space as the $14$ equations (\ref{z1})--(\ref{z4}). It also checks the formulas in the proof of Lemma \ref{o6align} at random rational data. The certificate of Lemma \ref{o6cert} is checked by \texttt{verify\_p6\_diag\_1.py} and \texttt{verify\_p6\_diag\_2.py}. It is too long to be checked by hand, so Theorem \ref{diag} is the only theorem of this paper whose proof depends on a computer calculation.
+For Theorem \ref{diag} the program \texttt{check\_p6\_diag.py} computes all equations for diagonal data as polynomials, with the equations of either program, and shows that they span the same space as the $14$ equations (\ref{z1})--(\ref{z4}). It also checks the formulas in the proof of Lemma \ref{o6align} at random rational data. The certificate of Lemma \ref{o6cert} is checked by \texttt{verify\_p6\_diag\_1.py} and \texttt{verify\_p6\_diag\_2.py}. It is too long to be checked by hand. The programs for Theorem \ref{osixfull} are described in Section \ref{progfull}. So the proofs of Theorems \ref{diag} and \ref{osixfull}, and with them the case $p=6$ of the Main Theorem, depend on computer calculations; those of Theorems \ref{four}, \ref{osix}, \ref{six} and \ref{five} do not.
 The case distinctions, the parity arguments and the inequalities were done by hand and are given in full above. The programs are in the folder \texttt{programs} of \url{https://github.com/arhancanli/quantavane-classical-de-sitter}.
 
 \section{Formal proof in Lean}\label{lean}
@@ -444,7 +729,7 @@ Theorem \ref{osix} is stated there as follows: the Killing form of a solution wi
 Some proofs in Lean are shorter than ours. For $\det Q=0$ all ranks of $Q$ are treated at once, in a basis in which $Q$ is diagonal, and the step $[\g_1,\g_1]=\g_0$ needs no classification of three-dimensional algebras. For $p=5$ the T-dual data are shown to satisfy the equations of the case $p=4$.
 
 The definitions follow Section \ref{setting}. That the hypotheses are not contradictory is also proved: there are solutions with $\La=0$ on tori (\texttt{minkowski\_O4}, \texttt{minkowski\_O6\_d5}), and with the same definitions there are solutions with $\La>0$ and two source sets \cite{two}.
-Theorem \ref{diag} is not in Lean; it rests on the reduction and the certificate of Section \ref{secdiag}. Proposition \ref{formal} is not in Lean either, nor Proposition \ref{o6sing} for $\La<0$. The files and a public log of a build from the sources, with a replay through Lean's kernel, are in the repository.
+Theorem \ref{diag} is not in Lean; it rests on the reduction and the certificate of Section \ref{secdiag}. Theorem \ref{osixfull} is not in Lean either: neither the part of Section \ref{secfull} that is done by hand nor the certificate of Lemma \ref{cert}. So the Main Theorem is proved in Lean for $p=4$ and $p=5$ only; the short arguments of Section \ref{othersec} are not formalised. Also not in Lean are Proposition \ref{formal} and Proposition \ref{o6sing} for $\La<0$. The files and a public log of a build from the sources, with a replay through Lean's kernel, are in the repository.
 
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
@@ -456,15 +741,19 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{open} D.~Andriot, \emph{Open problems on classical de Sitter solutions}, Fortsch.\ Phys.\ 67 (2019) 1900026, \href{https://arxiv.org/abs/1902.10093}{arXiv:1902.10093}.
 \bibitem{newc} D.~Andriot, \emph{New constraints on classical de Sitter: flirting with the swampland}, Fortsch.\ Phys.\ 67 (2019) 1800103, \href{https://arxiv.org/abs/1807.09698}{arXiv:1807.09698}.
 \bibitem{chart} D.~Andriot, L.~Horer and P.~Marconnet, \emph{Charting the landscape of (anti-) de Sitter and Minkowski solutions of 10d supergravities}, JHEP 06 (2022) 131, \href{https://arxiv.org/abs/2201.04152}{arXiv:2201.04152}.
-\bibitem{two} A.~Canli, \emph{De Sitter solutions of the smeared type II equations with two intersecting source sets}, preprint, version 2.1 (2026), \url{https://github.com/arhancanli/quantavane-two-source-de-sitter}.
+\bibitem{two} A.~Canli, \emph{De Sitter solutions of the smeared type II equations with two intersecting source sets}, preprint, version 3.3 (2026), \url{https://github.com/arhancanli/quantavane-two-source-de-sitter}.
 \bibitem{AMW} D.~Andriot, P.~Marconnet and T.~Wrase, \emph{New de Sitter solutions of 10d type IIB supergravity}, \href{https://arxiv.org/abs/2005.12930}{arXiv:2005.12930}.
 \bibitem{VR} T.~Van Riet, \emph{On classical de Sitter solutions in higher dimensions}, Class.\ Quant.\ Grav.\ 29 (2012) 055001, \href{https://arxiv.org/abs/1111.3154}{arXiv:1111.3154}.
 \bibitem{AH} D.~Andriot and L.~Horer, \emph{(Quasi-) de Sitter solutions across dimensions and the TCC bound}, JHEP 01 (2023) 020, \href{https://arxiv.org/abs/2208.14462}{arXiv:2208.14462}.
 \bibitem{DFN} G.~Dibitetto, J.~J.~Fern\'andez-Melgarejo and M.~Nozawa, \emph{6D (1,1) gauged supergravities from orientifold compactifications}, JHEP 05 (2020) 015, \href{https://arxiv.org/abs/1912.04142}{arXiv:1912.04142}.
 \bibitem{BC} K.~Behrndt and M.~Cveti\v{c}, \emph{General $\mathcal N=1$ supersymmetric flux vacua of (massive) type IIA string theory}, Phys.\ Rev.\ Lett.\ 95 (2005) 021601, \href{https://arxiv.org/abs/hep-th/0403049}{hep-th/0403049}.
 \bibitem{LT} D.~L\"ust and D.~Tsimpis, \emph{Supersymmetric $AdS_4$ compactifications of IIA supergravity}, JHEP 02 (2005) 027, \href{https://arxiv.org/abs/hep-th/0412250}{hep-th/0412250}.
+\bibitem{Ha} K.~P.~Hadeler, \emph{On copositive matrices}, Linear Algebra Appl.\ 49 (1983) 79.
 \bibitem{Mi} J.~Milnor, \emph{Curvatures of left invariant metrics on Lie groups}, Adv.\ Math.\ 21 (1976) 293.
 \bibitem{DGR} G.~Dibitetto, A.~Guarino and D.~Roest, \emph{Charting the landscape of $N=4$ flux compactifications}, JHEP 03 (2011) 137, \href{https://arxiv.org/abs/1102.0239}{arXiv:1102.0239}.
+\bibitem{DLR} G.~Dibitetto, R.~Linares and D.~Roest, \emph{Flux compactifications, gauge algebras and de Sitter}, Phys.\ Lett.\ B 688 (2010) 96, \href{https://arxiv.org/abs/1001.3982}{arXiv:1001.3982}.
+\bibitem{CDT} C.~C\'ordova, G.~B.~De Luca and A.~Tomasiello, \emph{Classical de Sitter solutions of ten-dimensional supergravity}, \href{https://arxiv.org/abs/1812.04147}{arXiv:1812.04147}.
+\bibitem{CJ} N.~Cribiori and D.~Junghans, \emph{No classical (anti-)de Sitter solutions with O8-planes}, Phys.\ Lett.\ B 793 (2019) 54, \href{https://arxiv.org/abs/1902.08209}{arXiv:1902.08209}.
 \bibitem{DHKSVW} U.~H.~Danielsson, S.~S.~Haque, P.~Koerber, G.~Shiu, T.~Van Riet and T.~Wrase, \emph{De Sitter hunting in a classical landscape}, Fortschr.\ Phys.\ 59 (2011) 897, \href{https://arxiv.org/abs/1103.4858}{arXiv:1103.4858}.
 \end{thebibliography}
 \end{document}

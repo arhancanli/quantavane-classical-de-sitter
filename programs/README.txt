@@ -1,6 +1,9 @@
-Programs for "No-go theorems for classical de Sitter solutions on group manifolds: one set of O4-, O5- or O6-planes, and higher dimensions"
+Programs for "There are no classical de Sitter solutions with parallel sources on group manifolds with constant fluxes, and no-go theorems in higher dimensions"
 (all results: group manifolds with constant fluxes and smeared sources)
-Arhan Canli, Quantavane, preprint, version 1.3 of 23 December 2026
+Arhan Canli, Quantavane, preprint, version 2.0 of 23 December 2026
+
+The programs for one set of O6-planes without symmetry (Theorem 6) are in the folder one_set_o6, with their own README.txt.
+This file is about the other programs.
 
 Needs Python 3 with numpy and python-flint (tested with python-flint 0.9.0). Each command runs in a few seconds and under 60 MB,
 except verify_p6_diag_1.py (about 10 s) and verify_p6_diag_2.py (about 1 minute, 90 MB).

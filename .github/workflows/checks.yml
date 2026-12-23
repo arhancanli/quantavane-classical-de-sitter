@@ -19,6 +19,7 @@ jobs:
           - {cmd: 'identities_d5_d6.py B', last: 'bad 0'}
           - {cmd: 'check_p6_diag.py A', last: 'bad 0'}
           - {cmd: 'check_p6_diag.py B', last: 'bad 0'}
+          - {cmd: 'example_d5.py 18', last: 'properties computed'}
           - {cmd: 'verify_p6_diag_1.py', last: 'certificate valid'}
           - {cmd: 'verify_p6_diag_2.py', last: 'certificate confirmed'}
     steps:
@@ -27,6 +28,7 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install numpy python-flint
       - run: |
+          set -o pipefail
           cd programs
           python ${{ matrix.cmd }} | tee out.txt
           tail -1 out.txt | grep -q '${{ matrix.last }}'

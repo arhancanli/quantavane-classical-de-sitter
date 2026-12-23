@@ -121,4 +121,5 @@ if __name__=='__main__':
     # signs in the box
     print('F0>0,t>0,det CB>0,tr CB<0:',bool(X[names.index('F0')]>0),bool(X[names.index('t')]>0),*[bool(q>0) for q in (lambda M:(M[0][0]*M[1][1]-M[0][1]*M[1][0],-(M[0][0]+M[1][1])))(CB(dict(zip(names,X))))])
     print('RESULT formal zero, frequency ratio %d, interval test passed:'%r,ok)
+    if not ok: sys.exit('RESULT interval test FAILED')
     import example_properties; example_properties.report(v)
