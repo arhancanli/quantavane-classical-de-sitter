@@ -1,6 +1,6 @@
 # There are no classical de Sitter solutions with parallel sources on group manifolds with constant fluxes
 
-**Arhan Canli** (Quantavane). Preprint, version 2.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 2.2, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Can string theory give a universe that expands in an accelerated way, as ours does, already at the classical level? Andriot conjectured in 2019
 ([arXiv 1902.10093](https://arxiv.org/abs/1902.10093), Conjecture 1) that the simplest set-ups, with one family of parallel orientifold planes and D-branes, never do. The open cases were p = 4, 5, 6.
@@ -61,6 +61,7 @@ AI tools were used for assistance in all parts of this work: finding and writing
 Nobody outside the project has checked it yet.
 
 ## Versions
+- **2.2** (24 December 2026): wording only; no statement, proof, number or program is changed.
 - **2.1** (24 December 2026): Section 13, spaces that are homogeneous transverse to the sources, with programs in `programs/transverse`. The sentences about what stays open are corrected. All other theorems, their proofs and the numbers of their equations are those of version 2.0.
 - **2.0** (23 December 2026): the theorem for p = 6 on so(4), so(3,1) and so(2,2), and with it the conjecture for every p on group manifolds with constant fluxes.
 

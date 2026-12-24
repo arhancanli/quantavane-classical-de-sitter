@@ -18,7 +18,7 @@
 \newcommand{\Mt}{\widetilde M}\newcommand{\Gh}{\widehat G}\newcommand{\gh}{\hat{\mathfrak g}}\newcommand{\kk}{\mathfrak k}
 \newcommand{\ad}{\operatorname{ad}}\newcommand{\Ad}{\operatorname{Ad}}\newcommand{\diver}{\operatorname{div}}\newcommand{\hyp}{\textup{(Refl)}}
 \newcommand{\versiondate}{24 December 2026}
-\date{Preprint, version 2.1, \versiondate}
+\date{Preprint, version 2.2, \versiondate}
 % Numbers of boxes and times of the workflow "One set of O6-planes".
 \usepackage{xcolor}
 \makeatletter
@@ -271,7 +271,7 @@ In particular $\tr Q<0$ if $\La>0$.\end{lemma}
 \begin{proof} Here $\sum_{\g_1}\Ric=-\tr P-2\tr Q$, so (\ref{o6sum1}) reads
 $\tr P+2\tr Q=12\La+|H'|^2+|F_2|^2+2|F_4|^2+3|F_6|^2$.
 Also $|\omega|^2=\tr P$ and $\langle F_2,\omega\rangle=\tr\phi=t+F_0h$ by (\ref{o6BI}), so $\tr P=|F_2-\omega|^2-|F_2|^2+2t+2F_0h$. Insert $t$ and $2F_0h=(F_0+h)^2-F_0^2-h^2$ from (\ref{o6tr}).\end{proof}
-\noindent The ratio $\lambda$ of structure constants used by Andriot is $\lambda=-2\,\tr Q/\tr P$ for these algebras. So $\tr Q<0$ is his condition $\lambda>0$, and (\ref{o6sum1}) gives his condition $\lambda<1$ \cite{newc,open}. New here is that (\ref{o6bps}) is an equality.
+\noindent The ratio $\lambda$ of structure constants used by Andriot is $\lambda=-2\,\tr Q/\tr P$ for these algebras. So $\tr Q<0$ is Andriot's condition $\lambda>0$, and (\ref{o6sum1}) gives the condition $\lambda<1$ used there \cite{newc,open}. New here is that (\ref{o6bps}) is an equality.
 
 \subsection{The case $\det Q=0$}
 \begin{proposition}\label{o6sing} Let $\g$ be one of the algebras (\ref{o6alg}) with $\det Q=0$. Then there is no solution with $\La\neq0$, $t\ne0$ and $F_0\neq0$.\end{proposition}
@@ -914,7 +914,7 @@ Theorem \ref{diag} is not in Lean; it rests on the reduction and the certificate
 AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
 
 \section*{Versions}
-Version 2.0 (23 December 2026) added Theorem \ref{osixfull}, and with it the Main Theorem for $p=6$. Version 2.1 (24 December 2026) adds Section \ref{secrefl} with Theorem \ref{refl} and its programs, and corrects the sentences about what stays open; the other theorems, their proofs and the numbers of their equations are unchanged. The sections on the programs and on Lean are now Sections \ref{seccomp} and \ref{lean}.
+Version 2.0 (23 December 2026) added Theorem \ref{osixfull}, and with it the Main Theorem for $p=6$. Version 2.1 (24 December 2026) adds Section \ref{secrefl} with Theorem \ref{refl} and its programs, and corrects the sentences about what stays open; the other theorems, their proofs and the numbers of their equations are unchanged. The sections on the programs and on Lean are now Sections \ref{seccomp} and \ref{lean}. Version 2.2 (24 December 2026): wording only; no statement, proof, number or program is changed.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{MN} J.~Maldacena and C.~Nu\~nez, \emph{Supergravity description of field theories on curved manifolds and a no go theorem}, Int.\ J.\ Mod.\ Phys.\ A 16 (2001) 822, \href{https://arxiv.org/abs/hep-th/0007018}{hep-th/0007018}.
