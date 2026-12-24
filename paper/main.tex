@@ -17,8 +17,8 @@
 \newcommand{\so}{\mathfrak{so}}\newcommand{\cof}{\operatorname{cof}}
 \newcommand{\Mt}{\widetilde M}\newcommand{\Gh}{\widehat G}\newcommand{\gh}{\hat{\mathfrak g}}\newcommand{\kk}{\mathfrak k}
 \newcommand{\ad}{\operatorname{ad}}\newcommand{\Ad}{\operatorname{Ad}}\newcommand{\diver}{\operatorname{div}}\newcommand{\hyp}{\textup{(Refl)}}
-\newcommand{\versiondate}{24 December 2026}
-\date{Preprint, version 3.0, \versiondate}
+\newcommand{\versiondate}{25 December 2026}
+\date{Preprint, version 3.1, \versiondate}
 % Numbers of boxes and times of the workflow "One set of O6-planes".
 \usepackage{xcolor}
 \makeatletter
@@ -40,7 +40,7 @@
 \maketitle
 \begin{abstract}
 We study de Sitter solutions of type IIA and IIB supergravity on $dS_d\times M_{10-d}$, where $M_{10-d}$ is a group manifold with constant fluxes and smeared sources (O$p$-planes and D$p$-branes), with constant dilaton and no warp factor.
-In $d=4$ Andriot conjectured in 2019 that there is no solution with parallel sources, that is, with one set of O$p$-planes and D$p$-branes. The open cases were $p=4,5,6$. We prove the conjecture in this ansatz, which is the one its author had in mind for a proof: for every $p$, every Lie algebra, every left-invariant metric and all constant fluxes.
+In $d=4$ Andriot conjectured in 2019 that there is no solution with parallel sources, that is, with one set of O$p$-planes and D$p$-branes. The open cases were $p=4,5,6$. We prove the conjecture in this ansatz, which is the one its author had in mind for a proof: for every $p$, every Lie algebra, every left-invariant metric and all constant fluxes that satisfy the orientifold projection.
 For $p=4$ and $p=5$ the proof is by hand. For $p=6$ a proof by hand leaves the algebras $\so(4)$, $\so(3,1)$ and $\so(2,2)$. There an exact weighted sum of three combinations of the Einstein and flux equations reduces the problem to one inequality that contains neither the brackets nor the flux $H$, and this inequality to signs of polynomials in four variables. These signs, and an exact sum-of-squares certificate for a symmetric case, are checked by computer, each with two separate programs.
 In $d=4$ we extend the result to compact six-manifolds whose universal cover has, at every point, an isometry that acts like the orientifold projection there; this is a symmetry assumption, homogeneity transverse to the planes, which ``smeared'' does not imply, and for $p=6$ the extension rests on the same computer certificate.
 On group manifolds we also prove that there is no solution with $d\ge6$ for any source sets along the directions of one orthonormal frame, supersymmetric or not. For $d=5$ we exclude the supersymmetric source configurations left open by Andriot and Horer, and all orthogonal source sets for which the current of each set is closed.
@@ -67,7 +67,7 @@ For $d\ge5$, Van Riet \cite{VR} and Andriot and Horer \cite{AH} derived strong r
 We call source sets \emph{orthogonal} if every set lies along directions of one common orthonormal frame, and we write $\vol_{\perp_I}$ for the volume form of the directions transverse to the set $I$.
 
 \begin{maintheorem} Consider type IIA or IIB supergravity on $dS_4\times M$, where $M$ is a compact quotient of a six-dimensional Lie group with a left-invariant metric, with constant fluxes $H$ and $F_q$ in the left-invariant frame, constant dilaton and no warp factor. Let the sources be smeared O$p$-planes and D$p$-branes of a single $p$ along one common set of internal directions, with charge equal to tension, and no other sources. If there are O$p$-planes, the brackets, the metric and the fluxes satisfy the O-plane projection of Section \ref{setting}. Then there is no solution with $\La>0$.\end{maintheorem}
-\noindent This is Conjecture 1 of \cite{open} in the ansatz in which that paper proposes to decide it. It is not the conjecture for general compact manifolds, for fluxes that vary, for localised sources, or with warping or a varying dilaton. For $p=4,5,6$ Theorem \ref{refl} covers some spaces that are not group manifolds, under a symmetry assumption, and for $p=4$ Theorem \ref{tA} covers fields that vary, if the source densities are smooth and the planes lie along an isometry; otherwise the conjecture stays open there.
+\noindent The projection cannot be dropped for $p=5$: see Example~8 of \cite{CaP}. This is Conjecture 1 of \cite{open} in the ansatz in which that paper proposes to decide it. It is not the conjecture for general compact manifolds, for fluxes that vary, for localised sources, or with warping or a varying dilaton. For $p=4,5,6$ Theorem \ref{refl} covers some spaces that are not group manifolds, under a symmetry assumption, and for $p=4$ Theorem \ref{tA} covers fields that vary, if the source densities are smooth and the planes lie along an isometry; otherwise the conjecture stays open there.
 The proof for $p=6$ is computer-assisted. The Main Theorem collects Theorem \ref{four} for $p=4,5$, Theorem \ref{osixfull} for $p=6$, and the short arguments of Section \ref{othersec} for the other values of $p$, which were known. Theorems \ref{four} to \ref{diag} have the same numbers as in the earlier versions of this paper; Theorem \ref{osixfull} was added in version 2.0, Theorem \ref{refl} in version 2.1, and Theorems \ref{tA} and \ref{tB} in version 3.0.
 
 \begin{theorem}\label{four} In type II supergravity \class, there is no solution with $d=4$ and $\La>0$ whose sources form one set of O4-planes and D4-branes, or one set of O5-planes and D5-branes. So Conjecture 1 of \cite{open} holds in this ansatz for $p=4$ and $p=5$.\end{theorem}
@@ -944,7 +944,7 @@ The zero set of $K$ is a union of closed submanifolds of codimension at least tw
 Let $N$ be the sum on the right-hand side of (\ref{v:B}) without the factor $\frac14$. Then $N=\int_Mw\sum t_I\,\mathrm{dvol}$. Integrate the first equation of (\ref{v:eq}) with $w$, and use $x+y\ge2\sqrt{xy}$ and the Cauchy--Schwarz inequality:
 \[N\ \ge\ 4\La\!\int_M\!e^{2A-2\phi}+\int_M\!e^{4A}|F_q|^2\ \ge\ 4\sqrt\La\Big(\int_M\!e^{2A-2\phi}\int_M\!e^{4A}|F_q|^2\Big)^{1/2}\ \ge\ 4\sqrt\La\int_M\!e^{3A-\phi}|F_q| .\]
 This is (\ref{v:B}), and (\ref{v:B0}) follows for $q=0$. If all $p_I=6$, let $\langle\cdot\rangle_w$ be the integral with $w$. The two equations (\ref{v:eq}) give
-\[N=10\La\langle e^{-2A}\rangle_w+\langle|H|^2+|E_2|^2+2|E_4|^2+3|E_6|^2\rangle_w,\qquad\langle|E_0|^2\rangle_w=6\La\langle e^{-2A}\rangle_w+\langle|H|^2+|E_4|^2+2|E_6|^2\rangle_w .\]
+\[\begin{aligned}N&=10\La\langle e^{-2A}\rangle_w+\langle|H|^2+|E_2|^2+2|E_4|^2+3|E_6|^2\rangle_w,\\\langle|E_0|^2\rangle_w&=6\La\langle e^{-2A}\rangle_w+\langle|H|^2+|E_4|^2+2|E_6|^2\rangle_w .\end{aligned}\]
 Comparing coefficients, $\frac3{50}N^2\ge\La\langle e^{-2A}\rangle_w\langle|E_0|^2\rangle_w\ge\La\big(\int_Me^{3A-\phi}|F_0|\big)^2$.\qed
 
 \section{Computer calculations}\label{seccomp}
@@ -977,7 +977,7 @@ Theorem \ref{diag} is not in Lean; it rests on the reduction and the certificate
 AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
 
 \section*{Versions}
-Version 2.0 (23 December 2026) added Theorem \ref{osixfull}, and with it the Main Theorem for $p=6$. Version 2.1 (24 December 2026) adds Section \ref{secrefl} with Theorem \ref{refl} and its programs, and corrects the sentences about what stays open; the other theorems, their proofs and the numbers of their equations are unchanged. Version 2.2 (24 December 2026): wording only; no statement, proof, number or program is changed. Version 3.0 (24 December 2026) adds Section \ref{secvar} with Theorems \ref{tA} and \ref{tB} and a program, and corrects the sentences about what stays open; all other theorems, their proofs and the numbers of their equations are unchanged. The sections on the programs and on Lean, which had the numbers 14 and 15, are now Sections \ref{seccomp} and \ref{lean}.
+Version 2.0 (23 December 2026) added Theorem \ref{osixfull}, and with it the Main Theorem for $p=6$. Version 2.1 (24 December 2026) adds Section \ref{secrefl} with Theorem \ref{refl} and its programs, and corrects the sentences about what stays open; the other theorems, their proofs and the numbers of their equations are unchanged. Version 2.2 (24 December 2026): wording only; no statement, proof, number or program is changed. Version 3.0 (24 December 2026) adds Section \ref{secvar} with Theorems \ref{tA} and \ref{tB} and a program, and corrects the sentences about what stays open; all other theorems, their proofs and the numbers of their equations are unchanged. Version 3.1 (25 December 2026): wording only; the abstract now names the orientifold projection, which the Main Theorem assumes. The sections on the programs and on Lean, which had the numbers 14 and 15, are now Sections \ref{seccomp} and \ref{lean}.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{MN} J.~Maldacena and C.~Nu\~nez, \emph{Supergravity description of field theories on curved manifolds and a no go theorem}, Int.\ J.\ Mod.\ Phys.\ A 16 (2001) 822, \href{https://arxiv.org/abs/hep-th/0007018}{hep-th/0007018}.
@@ -1014,6 +1014,7 @@ Version 2.0 (23 December 2026) added Theorem \ref{osixfull}, and with it the Mai
 \bibitem{BMNNQ} C.~P.~Burgess, A.~Maharana, L.~van Nierop, A.~A.~Nizami and F.~Quevedo, \emph{On brane back-reaction and de Sitter solutions in higher-dimensional supergravity}, \href{https://arxiv.org/abs/1109.0532}{arXiv:1109.0532}.
 \bibitem{GJZ} F.~F.~Gautason, D.~Junghans and M.~Zagermann, \emph{Cosmological constant, near brane behavior and singularities}, \href{https://arxiv.org/abs/1301.5647}{arXiv:1301.5647}.
 \bibitem{DGMMT} K.~Dasgupta, R.~Gwyn, E.~McDonough, M.~Mia and R.~Tatar, \emph{de Sitter vacua in type IIB string theory: classical solutions and quantum corrections}, \href{https://arxiv.org/abs/1402.5112}{arXiv:1402.5112}.
+\bibitem{CaP} A.~Canli, \emph{Parallel orientifold planes and classical de Sitter space: conditions on a general compact manifold, and the role of the projection}, preprint, version 2.0, 25 December 2026, \href{https://github.com/arhancanli/quantavane-de-sitter-parallel-planes}{\nolinkurl{github.com/arhancanli/quantavane-de-sitter-parallel-planes}}.
 \bibitem{Jt} D.~Junghans, \emph{Tachyons in classical de Sitter vacua}, \href{https://arxiv.org/abs/1603.08939}{arXiv:1603.08939}.
 \bibitem{Jth} D.~Junghans, \emph{Backreaction of localised sources in string compactifications}, PhD thesis (2013), \href{https://arxiv.org/abs/1309.5990}{arXiv:1309.5990}.
 \bibitem{AMT} D.~Andriot, P.~Marconnet and D.~Tsimpis, \emph{Warp factor and the gravitational wave spectrum}, \href{https://arxiv.org/abs/2103.09240}{arXiv:2103.09240}.
