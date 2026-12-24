@@ -1,8 +1,9 @@
 Programs for "There are no classical de Sitter solutions with parallel sources on group manifolds with constant fluxes, and no-go theorems in higher dimensions"
-(all results except Theorem 31: group manifolds with constant fluxes and smeared sources)
-Arhan Canli, Quantavane, preprint, version 2.1 of 24 December 2026
+(all results except Theorems 31, 37 and 38: group manifolds with constant fluxes and smeared sources)
+Arhan Canli, Quantavane, preprint, version 3.0 of 24 December 2026
 
 The programs for one set of O6-planes without symmetry (Theorem 6) are in the folder one_set_o6, with their own README.txt.
+The program for Section 14 (Theorems 37 and 38, varying warp factor and dilaton) is varying/check_varying.py, with a README.txt in its folder.
 The programs for Theorem 31 (Section 13, spaces that are homogeneous transverse to the sources) are in the folder transverse, with their own
 README.txt.
 This file is about the other programs.

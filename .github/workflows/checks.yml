@@ -22,6 +22,7 @@ jobs:
           - {cmd: 'example_d5.py 18', last: 'properties computed'}
           - {cmd: 'verify_p6_diag_1.py', last: 'certificate valid'}
           - {cmd: 'verify_p6_diag_2.py', last: 'certificate confirmed'}
+          - {cmd: 'varying/check_varying.py', last: 'RESULT ALL CHECKS PASSED'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
